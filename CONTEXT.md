@@ -168,6 +168,13 @@ This repository is public. Never put resume content, keys, emails or anything fr
 - **Where it sits:** stacked on `cloud/choose-for-me` (published, no pull request yet) as `cloud/ai-score-all`, since both change the same page and docs. Merge Find roles for me first, then this.
 - **Checked:** 196 tests (195 pass, 1 skipped as before; new: 8 at a time, batches saved as they end, the time limit, a failed save settling what was paid, progress readable only by its owner, no keyword number on the board). Breaking the keyword stripping, the 8 at a time, the time limit, the running-only progress write or the settle on failure each failed a test. `check-hosted` 49 of 49 on dev with a fake OpenRouter ($0): A's first check AI-scored all 73 roles that passed, A read its progress while it ran ("AI-scoring 73 of 73"), and B could not. The page in a browser with sample data: the cover screen's count and bar, waiting roles, the paused and AI-off notes, phone width. Not yet: a real check on the preview (about $0.05 to $0.10 for a first board).
 - **Left as it was:** the saved board keeps the best 150 roles, so with more than 150 passing, the lowest waiting ones are counted but not listed.
+- **Merged Nov 24** (pull requests #7 and #8, merges `320b4a2` and `5681eb7`).
+
+### Nov 24: production had no OpenRouter key
+- **Seen (Jordan):** after the merge, a check showed every role at "0 match" under Little overlap.
+- **Why the 0s:** Jordan's tab still ran the page from before the merge, which shows a missing number as 0. The new server sends no number for a role without an AI fit, so every role looked like a 0.
+- **Why no AI fits:** production had no `OPENROUTER_API_KEY`, so the server treated AI as off: the check ranked by words only, and Find roles for me picked by words. The page said so in two places ("Free, and takes a few seconds" under Check my list; "These come from matching words in your resume" under the picks). Earlier notes said the key was "already set there", but no real AI check had run in production to prove it. Jordan added the key for Production in Vercel.
+- **So it shows from outside next time:** `/api/health` now also says `aiScoring: "on"` or `"off"`, from the same test the check uses (a key is set and not blank). It never returns the key. Shipping steps 6 and 8 in AGENTS.md now check it. A new test covers a missing, empty and blank key.
 
 ## Open questions
 
