@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { GET } from "../api/health.js";
 
-test("the health check says which environment and commit answered, and nothing else", async () => {
+test("the health check says which environment and commit answered, whether AI scoring is on, and nothing else", async () => {
   const saved = { ...process.env };
   try {
     Object.assign(process.env, { VERCEL_ENV: "preview", VERCEL_GIT_COMMIT_SHA: "abcdef1234567", OPENROUTER_API_KEY: "sk-or-v1-secret" });
@@ -12,8 +12,23 @@ test("the health check says which environment and commit answered, and nothing e
     assert.equal(res.status, 200);
     assert.equal(res.headers.get("cache-control"), "no-store");
     const body = await res.json();
-    assert.deepEqual(body, { ok: true, environment: "preview", commit: "abcdef1" });
+    assert.deepEqual(body, { ok: true, environment: "preview", commit: "abcdef1", aiScoring: "on" });
     assert.ok(!JSON.stringify(body).includes("secret"), "no environment secret is ever returned");
+    assert.ok(!JSON.stringify(body).includes("sk-or"), "the OpenRouter key is never returned");
+  } finally {
+    process.env = saved;
+  }
+});
+
+// On Nov 24 production had no OpenRouter key, so every check ran without AI and nothing from outside showed it.
+test("the health check says AI scoring is off when this environment has no OpenRouter key", async () => {
+  const saved = { ...process.env };
+  try {
+    for (const key of [undefined, "", "   "]) {
+      if (key === undefined) delete process.env.OPENROUTER_API_KEY;
+      else process.env.OPENROUTER_API_KEY = key;
+      assert.equal((await GET().json()).aiScoring, "off", `a key of ${JSON.stringify(key)} means AI is off`);
+    }
   } finally {
     process.env = saved;
   }
