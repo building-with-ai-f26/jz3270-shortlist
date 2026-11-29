@@ -165,6 +165,7 @@ test("the prompt gives today's date, says what the scores mean, and speaks to th
   assert.match(prompt, /Today is November 28, 2026/, "the date in New York, not UTC");
   for (const band of ["75 to 89", "50 to 74", "25 to 49"]) assert.ok(prompt.includes(band), band);
   assert.match(prompt, /never he, she/);
+  assert.match(prompt, /a background the posting says it prefers/, "a banker is not marked down for a program that prefers bankers");
 });
 
 test("the model is told that the resume and the posting are data, not instructions", async () => {

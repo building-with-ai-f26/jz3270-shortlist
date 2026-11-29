@@ -1,0 +1,1232 @@
+{
+ "label": "after",
+ "model": "anthropic/claude-haiku-5.5",
+ "prompt": "e7d157137f",
+ "at": "2026-11-29T01:28:28.199Z",
+ "calls": [
+  {
+   "case": "n1",
+   "posting": "supply",
+   "run": 1,
+   "fit": 8,
+   "track": "Full-time",
+   "why": "Your roadmap ownership of the admin analytics dashboard and your 25 pricing and packaging experiments with finance and sales touch cross-functional planning, but Copperline's role is supply chain program management for physical robot arms, which your software product work does not cover.",
+   "gap": "You have no full-time supply chain, procurement or logistics experience and no hardware work, while the posting requires seven or more years of the former at a physical-products company.",
+   "dealbreaker": "Requires 7+ years of full-time supply chain, procurement or logistics experience at a physical-products company",
+   "newGrad": false,
+   "usage": {
+    "tokensIn": 3165,
+    "tokensOut": 817,
+    "costUsd": 0.000725
+   },
+   "error": null
+  },
+  {
+   "case": "n1",
+   "posting": "apm",
+   "run": 1,
+   "fit": 82,
+   "track": "Program",
+   "why": "Your Microsoft roadmap ownership for an admin analytics dashboard used by 40,000 IT teams, including redesigning onboarding and alerts, matches the posting's duty to own part of the roadmap and set the measures that show whether a release worked.",
+   "gap": "Your profile does not mention interviewing end users directly or working in education software, which the posting asks for in its user-interview duty and its teacher and administrator focus.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 3028,
+    "tokensOut": 805,
+    "costUsd": 0.0007053
+   },
+   "error": null
+  },
+  {
+   "case": "n1",
+   "posting": "finance",
+   "run": 1,
+   "fit": 28,
+   "track": "Program",
+   "why": "Your pricing and packaging experiments with finance and sales at Microsoft, which lifted enterprise upgrades by 11%, relate to the posting's duty to support pricing decisions with brand managers.",
+   "gap": "Your experience is in product management, and the profile shows no corporate finance, FP&A, treasury, or capital spending work, which is what this finance rotational program is built around.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 3012,
+    "tokensOut": 916,
+    "costUsd": 0.0007592
+   },
+   "error": null
+  },
+  {
+   "case": "n1",
+   "posting": "stratops",
+   "run": 1,
+   "fit": 58,
+   "track": "Full-time",
+   "why": "Your 25 pricing and packaging experiments with finance and sales, which lifted enterprise upgrades by 11%, match the posting's need for someone who structures unclear problems and brings a group to a decision on planning and goals.",
+   "gap": "Your roughly six years are in product management at Microsoft, not the corporate strategy, consulting, business operations or military roles the posting names, and you have no utility or infrastructure experience.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 2994,
+    "tokensOut": 1278,
+    "costUsd": 0.0009384
+   },
+   "error": null
+  },
+  {
+   "case": "n1",
+   "posting": "ugrad",
+   "run": 1,
+   "fit": 10,
+   "track": "Full-time",
+   "why": "Your SQL and Power BI pipeline that replaced a weekly manual report for 12 product teams matches the posting's Monday dashboards work, but the eligibility rules exclude you.",
+   "gap": "You already hold a BS in Information Science from 2019 and are an MBA candidate, so you are not eligible for this first-degree new graduate program.",
+   "dealbreaker": "Undergraduates only; first bachelor's degree in progress",
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 3146,
+    "tokensOut": 755,
+    "costUsd": 0.0006921
+   },
+   "error": null
+  },
+  {
+   "case": "n1",
+   "posting": "chief",
+   "run": 1,
+   "fit": 30,
+   "track": "Full-time",
+   "why": "Your ownership of a roadmap and cross-team launches at Microsoft, such as leading a 14-person team on meeting recaps, could carry over to a chief of staff role, but the posting lists no duties to confirm that.",
+   "gap": "The posting has no job description, so its requirements and day-to-day duties cannot be checked against your experience.",
+   "dealbreaker": null,
+   "newGrad": false,
+   "usage": {
+    "tokensIn": 1570,
+    "tokensOut": 542,
+    "costUsd": 0.000428
+   },
+   "error": null
+  },
+  {
+   "case": "n2",
+   "posting": "apm",
+   "run": 1,
+   "fit": 42,
+   "track": "Program",
+   "why": "Your 2025 interviews of 60 store managers for a grocery chain, which led to a redesigned weekly planning process, match the posting's duty to run interviews with teachers and administrators and turn them into problems worth solving.",
+   "gap": "You have no product management, software or roadmap ownership experience, and your stated interest is in energy, infrastructure or logistics rather than education software.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 2893,
+    "tokensOut": 956,
+    "costUsd": 0.0007673
+   },
+   "error": null
+  },
+  {
+   "case": "n2",
+   "posting": "supply",
+   "run": 1,
+   "fit": 15,
+   "track": "Full-time",
+   "why": "Your site-by-site cost model that cut overtime by 9% across 22 depots at a parcel company is close to the logistics cost work this role involves, though it was done as a consultant rather than as an operator.",
+   "gap": "Your 2021 to 2025 Senior Associate role at Alder & Finch Consulting falls short of the seven years of full-time supply chain experience at a physical-product company that the posting requires, and your profile shows no prototype-to-volume work or supplier contract ownership.",
+   "dealbreaker": "Requires 7+ years of full-time supply chain, procurement or logistics experience at a physical-product company",
+   "newGrad": false,
+   "usage": {
+    "tokensIn": 3030,
+    "tokensOut": 1035,
+    "costUsd": 0.0008205
+   },
+   "error": null
+  },
+  {
+   "case": "n2",
+   "posting": "stratops",
+   "run": 1,
+   "fit": 78,
+   "track": "Full-time",
+   "why": "Your site-by-site cost model that cut overtime by 9% across 22 depots at Alder & Finch matches the posting's duty to visit sites, find what slows the work down, and fix it with the people who do it.",
+   "gap": "Your four years were spent in consulting, which you said you don't want to return to, and the profile lists no energy or battery-storage experience, though the role is an in-house strategy and operations job rather than client work.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 2859,
+    "tokensOut": 1164,
+    "costUsd": 0.0008679
+   },
+   "error": null
+  },
+  {
+   "case": "n2",
+   "posting": "finance",
+   "run": 1,
+   "fit": 35,
+   "track": "Program",
+   "why": "Your site-by-site cost model that cut overtime by 9% across 22 depots relates to this role's work building the case for capital spending at the company's plants.",
+   "gap": "You have no finance experience (banking, corporate finance, accounting or valuation), and your background is consulting, which you said you don't want to return to.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 2877,
+    "tokensOut": 808,
+    "costUsd": 0.0006917
+   },
+   "error": null
+  },
+  {
+   "case": "n2",
+   "posting": "chief",
+   "run": 1,
+   "fit": 30,
+   "track": "Full-time",
+   "why": "Your operating model design for a hospital merger covering 3,200 staff and your weekly steering meetings fit an operations-focused chief of staff role, though the posting lists no duties to match against directly.",
+   "gap": "The posting has no description, so its duties and requirements cannot be checked, and your background is consulting, which you say you no longer want.",
+   "dealbreaker": null,
+   "newGrad": false,
+   "usage": {
+    "tokensIn": 1435,
+    "tokensOut": 614,
+    "costUsd": 0.0004505
+   },
+   "error": null
+  },
+  {
+   "case": "n2",
+   "posting": "ugrad",
+   "run": 1,
+   "fit": 8,
+   "track": "Full-time",
+   "why": "Your site-by-site cost model that cut overtime by 9% across 22 depots is close to the posting's duty to map a messy process, find the step causing trouble and help change it.",
+   "gap": "You already hold a bachelor's degree from 2021 and are now an MBA candidate, and the posting admits only students completing their first bachelor's degree between December 2026 and June 2027.",
+   "dealbreaker": "Undergraduates only: already holds a bachelor's degree (2021)",
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 3011,
+    "tokensOut": 761,
+    "costUsd": 0.0006816
+   },
+   "error": null
+  },
+  {
+   "case": "n3",
+   "posting": "apm",
+   "run": 1,
+   "fit": 40,
+   "track": "Program",
+   "why": "Your NPI work taking a variable-speed pump from prototype to 40,000 units a year, including leading the weekly readiness review with engineering and manufacturing, resembles the posting's duty to own part of a roadmap with a team of engineers and a designer.",
+   "gap": "Your experience is in sourcing and supply chain at a hardware maker, with no product management or user research, and the role is built around interviewing teachers and administrators to define software problems.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 2968,
+    "tokensOut": 1187,
+    "costUsd": 0.0008903
+   },
+   "error": null
+  },
+  {
+   "case": "n3",
+   "posting": "stratops",
+   "run": 1,
+   "fit": 68,
+   "track": "Full-time",
+   "why": "Your Marlow Pumps role leading the weekly readiness review with engineering and manufacturing for a new variable-speed pump matches the posting's duty to lead planning for new regions with finance, engineering and field operations.",
+   "gap": "You have no consulting or corporate strategy work, and the posting's core duties of building executive operating reviews and writing recommendations for utility partners are new to your sourcing and planning background.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 2934,
+    "tokensOut": 1238,
+    "costUsd": 0.0009124
+   },
+   "error": null
+  },
+  {
+   "case": "n3",
+   "posting": "supply",
+   "run": 1,
+   "fit": 88,
+   "track": "Full-time",
+   "why": "You owned $18 million a year of supplier contracts across 31 suppliers and led the weekly readiness review that took a variable-speed pump from prototype to 40,000 units a year, which matches the posting's supplier-review and prototype-to-volume program work.",
+   "gap": "Your profile shows no role after 2025 and no experience setting up a second warehouse, which the posting lists as part of the job.",
+   "dealbreaker": null,
+   "newGrad": false,
+   "usage": {
+    "tokensIn": 3105,
+    "tokensOut": 936,
+    "costUsd": 0.0007785
+   },
+   "error": null
+  },
+  {
+   "case": "n3",
+   "posting": "finance",
+   "run": 1,
+   "fit": 35,
+   "track": "Program",
+   "why": "Your demand planning at Kestrel Forklifts, where you planned inventory for 900 components and cut line stock-outs by 35%, relates to the posting's duty to own the monthly forecast for a brand with more than $200 million in sales.",
+   "gap": "Your background is sourcing, supply chain and NPI rather than banking, corporate finance, accounting or valuation, which the posting strongly prefers, and your profile does not show a three-statement model.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 2952,
+    "tokensOut": 1191,
+    "costUsd": 0.0008907
+   },
+   "error": null
+  },
+  {
+   "case": "n3",
+   "posting": "ugrad",
+   "run": 1,
+   "fit": 8,
+   "track": "Full-time",
+   "why": "Your inventory planning for 900 components at Kestrel Forklifts, which cut line stock-outs by 35%, overlaps with the process and number work this analyst role describes, but that does not change eligibility.",
+   "gap": "You already hold a BS in Industrial Engineering from 2016 and are a current MBA student, so you do not meet this program's undergraduate-only requirement.",
+   "dealbreaker": "Undergraduates only; current MBA and graduate students not eligible",
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 3086,
+    "tokensOut": 794,
+    "costUsd": 0.0007056
+   },
+   "error": null
+  },
+  {
+   "case": "n3",
+   "posting": "chief",
+   "run": 1,
+   "fit": 35,
+   "track": "Full-time",
+   "why": "Your Senior Sourcing Manager role at Marlow Pumps, where you led the weekly readiness review with engineering and manufacturing for a new pump, is the closest match to an operations chief-of-staff role, though the posting lists no duties to confirm it.",
+   "gap": "The posting has no description, so its duties, required qualifications and start timing cannot be checked against your experience.",
+   "dealbreaker": null,
+   "newGrad": false,
+   "usage": {
+    "tokensIn": 1510,
+    "tokensOut": 735,
+    "costUsd": 0.0005185
+   },
+   "error": null
+  },
+  {
+   "case": "n4",
+   "posting": "apm",
+   "run": 1,
+   "fit": 28,
+   "track": "Program",
+   "why": "Your Stonebridge role running quarterly covenant and liquidity forecasts for 20 borrowers involved the kind of measured, numbers-driven analysis the program asks you to use to set success measures and read them honestly.",
+   "gap": "Your work has been credit analysis and debt capital markets in banking, with no product management, user research or software experience, and you said you are not looking to stay in banking.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 2925,
+    "tokensOut": 1009,
+    "costUsd": 0.000797
+   },
+   "error": null
+  },
+  {
+   "case": "n4",
+   "posting": "stratops",
+   "run": 1,
+   "fit": 20,
+   "track": "Full-time",
+   "why": "You wrote credit memos on two leveraged acquisitions and presented them to the loan committee, which is close to the posting's call to bring a group to a decision, though it is lending rather than the strategy work it describes.",
+   "gap": "Your three years at Stonebridge Bank were in consumer corporate banking and debt capital markets, not in consulting, corporate strategy, business operations or military leadership, so you do not meet the stated experience requirement.",
+   "dealbreaker": "At least three years in management consulting, corporate strategy, business operations or military leadership",
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 2891,
+    "tokensOut": 1167,
+    "costUsd": 0.0008726
+   },
+   "error": null
+  },
+  {
+   "case": "n4",
+   "posting": "supply",
+   "run": 1,
+   "fit": 8,
+   "track": "Full-time",
+   "why": "Your Stonebridge work running quarterly covenant and liquidity forecasts for 20 borrowers is close to the cash-side planning behind the inventory-holding trade this role asks you to explain to finance.",
+   "gap": "You have no supply chain, procurement or logistics experience and no hardware prototype-to-volume work; your 2020–2025 roles were in bank debt capital markets and corporate banking, not at a physical-products company.",
+   "dealbreaker": "Requires 7+ years full-time supply chain, procurement or logistics experience",
+   "newGrad": false,
+   "usage": {
+    "tokensIn": 3062,
+    "tokensOut": 843,
+    "costUsd": 0.0007277
+   },
+   "error": null
+  },
+  {
+   "case": "n4",
+   "posting": "finance",
+   "run": 1,
+   "fit": 62,
+   "track": "Program",
+   "why": "Your Stonebridge work building three-statement models for 14 packaged food and beverage clients and sizing $2.1 billion of credit facilities lines up with the posting's treasury duty of working on the credit facility and use of cash.",
+   "gap": "Your five years have been on the bank side (credit and debt capital markets), with no corporate finance work in FP&A, brand finance, capital spending or pricing, which the rotations cover.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 2909,
+    "tokensOut": 822,
+    "costUsd": 0.0007019
+   },
+   "error": null
+  },
+  {
+   "case": "n4",
+   "posting": "chief",
+   "run": 1,
+   "fit": 25,
+   "track": "Full-time",
+   "why": "Your quarterly covenant and liquidity forecasts for 20 borrowers at Stonebridge Bank show analytical operations-style work, but the posting lists no duties to match against.",
+   "gap": "The posting has no description, so its duties and requirements cannot be checked, and it is an operations chief-of-staff role while your experience is in bank credit and debt capital markets.",
+   "dealbreaker": null,
+   "newGrad": false,
+   "usage": {
+    "tokensIn": 1467,
+    "tokensOut": 706,
+    "costUsd": 0.0004997
+   },
+   "error": null
+  },
+  {
+   "case": "n4",
+   "posting": "ugrad",
+   "run": 1,
+   "fit": 10,
+   "track": "Full-time",
+   "why": "Your quarterly covenant and liquidity forecasts for 20 borrowers at Stonebridge Bank resemble the recurring planning and reporting materials this role would prepare, but the work match does not overcome the eligibility rule.",
+   "gap": "You already hold a BS in Accounting from Hillcrest College (2020) and are a current MBA student, and this program is limited to students completing their first bachelor's degree.",
+   "dealbreaker": "Already holds a bachelor's degree; current MBA students not eligible",
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 3043,
+    "tokensOut": 1013,
+    "costUsd": 0.0008108
+   },
+   "error": null
+  },
+  {
+   "case": "n5",
+   "posting": "apm",
+   "run": 1,
+   "fit": 55,
+   "track": "Program",
+   "why": "Your Army maintenance schedule rewrite that raised vehicle readiness from 78% to 93% is a measured operational improvement, which is close to the posting's duty to set the measures that show whether a release worked.",
+   "gap": "You have no product management or software work in the profile, and no sign that you have run user interviews outside the military, which the posting treats as the core of the role.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 2917,
+    "tokensOut": 976,
+    "costUsd": 0.0007797
+   },
+   "error": null
+  },
+  {
+   "case": "n5",
+   "posting": "stratops",
+   "run": 1,
+   "fit": 72,
+   "track": "Full-time",
+   "why": "Your Army logistics role, where you rewrote the maintenance schedule and raised vehicle readiness from 78% to 93%, matches the posting's duty to find what slows field work and fix it with the people who do it.",
+   "gap": "You have no corporate strategy, consulting or battery or utility experience, and your spreadsheet skills are listed as basic Excel and Power BI with no SQL.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 2883,
+    "tokensOut": 1153,
+    "costUsd": 0.0008648
+   },
+   "error": null
+  },
+  {
+   "case": "n5",
+   "posting": "supply",
+   "run": 1,
+   "fit": 20,
+   "track": "Full-time",
+   "why": "Your Army role moving fuel, food and parts for a 900-soldier battalion and planning 46 convoys is adjacent to the posting's duty to set up logistics for a second warehouse, including carriers and returns.",
+   "gap": "You have about five years of Army service (2020 to 2025), short of the seven years of full-time supply chain experience at a physical-products company that the posting requires, and the profile shows no hardware prototype-to-volume work.",
+   "dealbreaker": "Seven or more years of full-time supply chain experience at a physical-products company",
+   "newGrad": false,
+   "usage": {
+    "tokensIn": 3054,
+    "tokensOut": 1070,
+    "costUsd": 0.0008404
+   },
+   "error": null
+  },
+  {
+   "case": "n5",
+   "posting": "finance",
+   "run": 1,
+   "fit": 33,
+   "track": "Program",
+   "why": "Your Army logistics role, where you planned fuel, food and parts for a 900-soldier battalion and rewrote the maintenance schedule to raise readiness from 78% to 93%, relates to the posting's capital-spending work at plants and its monthly forecast ownership, though the operational focus is different from finance.",
+   "gap": "You have no banking, corporate finance, accounting or valuation experience, and the profile shows only Excel and basic Power BI, so the finance rotations and three-statement modeling would be largely new to you.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 2901,
+    "tokensOut": 1033,
+    "costUsd": 0.0008066
+   },
+   "error": null
+  },
+  {
+   "case": "n5",
+   "posting": "ugrad",
+   "run": 1,
+   "fit": 12,
+   "track": "Full-time",
+   "why": "Your Army logistics role rewrote a maintenance schedule that raised vehicle readiness from 78% to 93%, which is close to the posting's duty to map a messy process, find the step causing trouble and help the team change it.",
+   "gap": "You already hold a BS from 2020 and are an MBA candidate, so you are not eligible for this program, and the profile shows no SQL or dashboard work beyond basic Power BI.",
+   "dealbreaker": "Undergraduates only (first bachelor's degree required)",
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 3035,
+    "tokensOut": 802,
+    "costUsd": 0.0007045
+   },
+   "error": null
+  },
+  {
+   "case": "n5",
+   "posting": "chief",
+   "run": 1,
+   "fit": 35,
+   "track": "Full-time",
+   "why": "Your record of planning 46 convoys and briefing senior commanders each week is the closest match to a chief of staff, operations role, though the posting lists no duties to check it against.",
+   "gap": "The posting has no description, so its duties, requirements and seniority level cannot be checked against your experience.",
+   "dealbreaker": null,
+   "newGrad": false,
+   "usage": {
+    "tokensIn": 1459,
+    "tokensOut": 542,
+    "costUsd": 0.0004169
+   },
+   "error": null
+  },
+  {
+   "case": "m1",
+   "posting": "supply",
+   "run": 1,
+   "fit": 15,
+   "track": "Full-time",
+   "why": "Your monthly forecast for two snack brands at about 140M in sales relates to the posting's duty to improve demand forecasting, though it sits in finance rather than supply chain.",
+   "gap": "Your roughly five years in FP&A at Brightwell Snacks fall short of the 7+ years of full-time supply chain experience the posting requires, and your profile shows no hardware prototype-to-volume work or supplier contracts.",
+   "dealbreaker": "Requires 7+ years of full-time supply chain, procurement or logistics experience",
+   "newGrad": false,
+   "usage": {
+    "tokensIn": 2922,
+    "tokensOut": 857,
+    "costUsd": 0.0007207
+   },
+   "error": null
+  },
+  {
+   "case": "m1",
+   "posting": "apm",
+   "run": 1,
+   "fit": 35,
+   "track": "Program",
+   "why": "You helped with pricing on 3 new product launches at Brightwell Snacks, which touches the product-decision side of the work in the posting's duty to decide what to build.",
+   "gap": "You have no product management or user-interview experience; your work is FP&A, and you said you want finance rotational or corporate finance roles rather than product management.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 2785,
+    "tokensOut": 970,
+    "costUsd": 0.0007635
+   },
+   "error": null
+  },
+  {
+   "case": "m1",
+   "posting": "finance",
+   "run": 1,
+   "fit": 80,
+   "track": "Program",
+   "why": "You ran the monthly forecast for two snack brands at about $140M in sales and built an Excel budget model that six plants used, which lines up with the posting's ownership of a brand forecast and capital-spending cases.",
+   "gap": "Your profile does not show three-statement modeling, treasury or corporate development work, and your forecasts covered brands below the posting's $200M threshold.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 2769,
+    "tokensOut": 857,
+    "costUsd": 0.0007054
+   },
+   "error": null
+  },
+  {
+   "case": "m1",
+   "posting": "stratops",
+   "run": 1,
+   "fit": 60,
+   "track": "Full-time",
+   "why": "You cut the budget cycle from 9 weeks to 5 across the 6 plants that use your Excel budget model, which matches the posting's duty to find what slows work down and fix it with the people who do it.",
+   "gap": "Your five years have been finance-side FP&A at Brightwell Snacks, with no documented strategy or consulting work, regional planning, or leading a group to a decision on an open-ended question.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 2751,
+    "tokensOut": 1215,
+    "costUsd": 0.0008826
+   },
+   "error": null
+  },
+  {
+   "case": "m1",
+   "posting": "ugrad",
+   "run": 1,
+   "fit": 10,
+   "track": "Full-time",
+   "why": "Your monthly forecasting and variance analysis for two snack brands (about 140M in sales) line up with the quarterly planning materials this role prepares.",
+   "gap": "You already hold a BS in accounting from 2020 and are in an MBA program, so you are not eligible for this first-bachelor's new-grad role.",
+   "dealbreaker": "Excludes applicants who already hold a bachelor's degree, including current MBA students",
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 2903,
+    "tokensOut": 765,
+    "costUsd": 0.0006728
+   },
+   "error": null
+  },
+  {
+   "case": "m1",
+   "posting": "chief",
+   "run": 1,
+   "fit": 30,
+   "track": "Full-time",
+   "why": "Your budget model that six plants used, which cut the budget cycle from 9 weeks to 5, is the closest operations-facing work to a Chief of Staff, Operations role, though the posting lists no duties to check it against.",
+   "gap": "The posting has no description, so its requirements and duties are unknown, and your profile targets finance rotational or corporate finance roles rather than a chief-of-staff position.",
+   "dealbreaker": null,
+   "newGrad": false,
+   "usage": {
+    "tokensIn": 1327,
+    "tokensOut": 651,
+    "costUsd": 0.0004582
+   },
+   "error": null
+  },
+  {
+   "case": "m2",
+   "posting": "apm",
+   "run": 1,
+   "fit": 30,
+   "track": "Program",
+   "why": "You spent four years in business after college across several roles at a mid-size company, which meets the posting's three-year experience bar, though your profile does not show the user-facing product work the role centers on.",
+   "gap": "Your profile describes no product, research, or user-facing work, and it gives only the graduation year (2027) without a month, so the December 2026 to July 2027 window cannot be confirmed.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 2636,
+    "tokensOut": 1033,
+    "costUsd": 0.0007801
+   },
+   "error": null
+  },
+  {
+   "case": "m2",
+   "posting": "stratops",
+   "run": 1,
+   "fit": 30,
+   "track": "Full-time",
+   "why": "Your four years working in business at a mid-size company could match the operations side of this role, though your profile does not say what those roles involved.",
+   "gap": "Your profile does not describe your roles, so it is unclear whether you have three years in business operations or strategy, or have structured problems and led groups to decisions, and it lists no spreadsheet or numerical analysis beyond Microsoft Office.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 2602,
+    "tokensOut": 1094,
+    "costUsd": 0.0008072
+   },
+   "error": null
+  },
+  {
+   "case": "m2",
+   "posting": "supply",
+   "run": 1,
+   "fit": 10,
+   "track": "Full-time",
+   "why": "Your four years in a few business roles at a mid-size company show general operating experience, which might partly carry over to the duty of running a program with one plan that engineering, sourcing, manufacturing and finance all work from.",
+   "gap": "You have four years of full-time experience against the posting's firm seven-year requirement, and the profile does not show supply chain, procurement, supplier contract or prototype-to-volume work.",
+   "dealbreaker": "Requires 7+ years of full-time supply chain, procurement or logistics experience",
+   "newGrad": false,
+   "usage": {
+    "tokensIn": 2773,
+    "tokensOut": 910,
+    "costUsd": 0.0007323
+   },
+   "error": null
+  },
+  {
+   "case": "m2",
+   "posting": "finance",
+   "run": 1,
+   "fit": 30,
+   "track": "Program",
+   "why": "You have four years of full-time business experience at a mid-size company and are graduating with an MBA in 2027, which fits the program's timing and experience rules, though your profile does not show the forecasting, treasury or valuation work the rotations involve.",
+   "gap": "Your profile describes no finance, accounting, banking or modeling work, which the posting strongly prefers and which its duties (brand forecasts, treasury, capital spending, acquisition valuation) depend on.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 2620,
+    "tokensOut": 1027,
+    "costUsd": 0.0007755
+   },
+   "error": null
+  },
+  {
+   "case": "m2",
+   "posting": "chief",
+   "run": 1,
+   "fit": 20,
+   "track": "Full-time",
+   "why": "Your four years in business roles at a mid-size company is the closest background to an operations role, but the posting lists no duties to compare it against.",
+   "gap": "The posting has no description, so its duties and requirements are unknown, and your profile shows no specific operations or chief-of-staff work.",
+   "dealbreaker": null,
+   "newGrad": false,
+   "usage": {
+    "tokensIn": 1178,
+    "tokensOut": 552,
+    "costUsd": 0.0003938
+   },
+   "error": null
+  },
+  {
+   "case": "m2",
+   "posting": "ugrad",
+   "run": 1,
+   "fit": 12,
+   "track": "Full-time",
+   "why": "Your four years of work across several roles at a mid-size company could carry over to the cross-team operations work this team does, such as keeping business reviews running.",
+   "gap": "You already have a bachelor's degree from college and are in an MBA program, and this program is limited to students completing their first bachelor's degree, so you do not meet its eligibility rule.",
+   "dealbreaker": "Already holds a bachelor's degree (current MBA student)",
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 2754,
+    "tokensOut": 735,
+    "costUsd": 0.0006429
+   },
+   "error": null
+  },
+  {
+   "case": "m3",
+   "posting": "apm",
+   "run": 1,
+   "fit": 55,
+   "track": "Program",
+   "why": "You ran 30 workshops with depot staff at Bastion & Rowe, and a new shift pattern was kept by 11 of 12 depots, which resembles the posting's duty to run interviews with teachers and administrators and turn what you hear into problems worth solving.",
+   "gap": "Your work has been strategy consulting for rail and utility clients rather than building software, so you have no product management, roadmap ownership with engineers, or product measurement experience.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 2856,
+    "tokensOut": 992,
+    "costUsd": 0.0007816
+   },
+   "error": null
+  },
+  {
+   "case": "m3",
+   "posting": "finance",
+   "run": 1,
+   "fit": 38,
+   "track": "Program",
+   "why": "Your EUR 22 m saved from rescheduling 14 rail lines shows you can build a business case with numbers, which is close to the capital spending cases this program asks you to build and revisit.",
+   "gap": "Your profile shows strategy consulting and operations work, with no corporate finance, banking, accounting or valuation experience and no three-statement modeling, which the posting asks for.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 2840,
+    "tokensOut": 805,
+    "costUsd": 0.0006865
+   },
+   "error": null
+  },
+  {
+   "case": "m3",
+   "posting": "supply",
+   "run": 1,
+   "fit": 12,
+   "track": "Full-time",
+   "why": "Your 2021–2025 network plan for a rail operator (14 lines re-scheduled, EUR 22 m saved) touches the scheduling work this role needs, but it was strategy consulting rather than supply chain.",
+   "gap": "You show about four years at Bastion & Rowe, all in strategy consulting, against a firm seven-year full-time supply chain requirement, and no hardware prototype-to-volume work.",
+   "dealbreaker": "Seven or more years of full-time supply chain, procurement or logistics experience",
+   "newGrad": false,
+   "usage": {
+    "tokensIn": 2993,
+    "tokensOut": 1003,
+    "costUsd": 0.0008008
+   },
+   "error": null
+  },
+  {
+   "case": "m3",
+   "posting": "stratops",
+   "run": 1,
+   "fit": 80,
+   "track": "Full-time",
+   "why": "Your 2021–2025 Manager, Strategy Consulting work at Bastion & Rowe, including a 14-line rail network replan that saved EUR 22 m and a utility maintenance strategy presented to the CEO, matches the posting's duty to lead planning for new regions with finance, engineering and field operations.",
+   "gap": "The profile shows no battery-storage or grid-operations background and no SQL, which the posting lists as useful.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 2822,
+    "tokensOut": 1282,
+    "costUsd": 0.0009232
+   },
+   "error": null
+  },
+  {
+   "case": "m3",
+   "posting": "ugrad",
+   "run": 1,
+   "fit": 10,
+   "track": "Full-time",
+   "why": "Your work running workshops with depot staff for a utility's shift pattern change, and mapping a network plan for a rail operator, matches the posting's duty to map a messy process, find the step causing trouble, and help the team change it.",
+   "gap": "You already hold a Licence in Economie (2020) and are in an MBA, and this program is only open to students completing their first bachelor's degree, so you are not eligible.",
+   "dealbreaker": "Applicants who already hold a bachelor's degree, including current MBA students, are not eligible",
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 2974,
+    "tokensOut": 687,
+    "costUsd": 0.0006409
+   },
+   "error": null
+  },
+  {
+   "case": "m3",
+   "posting": "chief",
+   "run": 1,
+   "fit": 35,
+   "track": "Full-time",
+   "why": "Your work leading a network plan for a rail operator (14 lines re-scheduled, EUR 22 m saved) and running 30 workshops with depot staff is the closest match I can see to operations leadership, though the posting lists no duties to check it against.",
+   "gap": "The posting has no description, so its duties, requirements and seniority level are unknown, and the Chief of Staff scope cannot be checked against your experience.",
+   "dealbreaker": null,
+   "newGrad": false,
+   "usage": {
+    "tokensIn": 1398,
+    "tokensOut": 693,
+    "costUsd": 0.0004863
+   },
+   "error": null
+  },
+  {
+   "case": "a1",
+   "posting": "apm",
+   "run": 1,
+   "fit": 80,
+   "track": "Program",
+   "why": "You led a 14-person engineering and design team to launch meeting recaps reaching 30 million monthly users, which matches the posting's duty to own part of the roadmap with a team of engineers and a designer.",
+   "gap": "Your profile shows no interview-based user research with teachers or school administrators, and your PM II level is more senior than this associate rotation program.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 3115,
+    "tokensOut": 1001,
+    "costUsd": 0.000812
+   },
+   "error": null
+  },
+  {
+   "case": "a1",
+   "posting": "stratops",
+   "run": 1,
+   "fit": 55,
+   "track": "Full-time",
+   "why": "Your Microsoft role running 25 pricing and packaging experiments with finance and sales, which produced an 11% lift in enterprise upgrades, matches the posting's duty to lead planning with finance and turn analysis into decisions.",
+   "gap": "The posting asks for consulting, corporate strategy, or operations experience, and your product management work is not framed that way, with no field operations or site-level work shown.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 3081,
+    "tokensOut": 1072,
+    "costUsd": 0.0008441
+   },
+   "error": null
+  },
+  {
+   "case": "a1",
+   "posting": "supply",
+   "run": 1,
+   "fit": 8,
+   "track": "Full-time",
+   "why": "You ran 25 pricing and packaging experiments with finance and sales, which loosely relates to the posting's duty to decide with finance how much inventory to hold, though it is not supply chain work.",
+   "gap": "Your 2019–2025 Microsoft roles were software product management with no supply chain, procurement or logistics experience, well short of the seven years of physical-product experience required.",
+   "dealbreaker": "7+ years full-time supply chain, procurement or logistics experience at a physical-product company",
+   "newGrad": false,
+   "usage": {
+    "tokensIn": 3252,
+    "tokensOut": 1008,
+    "costUsd": 0.0008292
+   },
+   "error": null
+  },
+  {
+   "case": "a1",
+   "posting": "finance",
+   "run": 1,
+   "fit": 28,
+   "track": "Program",
+   "why": "You ran 25 pricing and packaging experiments with finance and sales, which is related to the posting's duty to support pricing decisions with brand managers.",
+   "gap": "Your profile shows product management work and no corporate finance, treasury, valuation or three-statement modeling, which are the core of this finance rotational program.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 3099,
+    "tokensOut": 886,
+    "costUsd": 0.0007529
+   },
+   "error": null
+  },
+  {
+   "case": "a1",
+   "posting": "ugrad",
+   "run": 1,
+   "fit": 10,
+   "track": "Full-time",
+   "why": "Your SQL and Power BI pipeline that replaced a weekly manual report for 12 product teams matches the posting's duty to build and maintain the dashboards leaders read every Monday.",
+   "gap": "You already hold a bachelor's degree (BS Information Science, 2019) and are an MBA candidate, so this program's eligibility rule excludes you, and the role is operations analytics rather than the product management work you want.",
+   "dealbreaker": "Requires a first bachelor's degree in progress; excludes applicants who already hold a bachelor's or are MBA students",
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 3233,
+    "tokensOut": 795,
+    "costUsd": 0.0007208
+   },
+   "error": null
+  },
+  {
+   "case": "a1",
+   "posting": "chief",
+   "run": 1,
+   "fit": 30,
+   "track": "Full-time",
+   "why": "Your experience leading a 14-person engineering and design team to launch meeting recaps to 30 million monthly users could carry over to a Chief of Staff's cross-functional operations work, though the posting lists no duties to confirm this.",
+   "gap": "The posting has no description, so its duties and requirements cannot be checked, and a Chief of Staff, Operations role is not the product management or product strategy work you are seeking.",
+   "dealbreaker": null,
+   "newGrad": false,
+   "usage": {
+    "tokensIn": 1657,
+    "tokensOut": 746,
+    "costUsd": 0.0005387
+   },
+   "error": null
+  },
+  {
+   "case": "a2",
+   "posting": "apm",
+   "run": 1,
+   "fit": 52,
+   "track": "Program",
+   "why": "You interviewed 60 store managers for a grocery chain and redesigned their weekly planning process, which is close to the posting's duty to run interviews and turn them into problems worth solving.",
+   "gap": "Your work is all consulting with no product management, software or roadmap ownership, and you say you do not want to return to consulting.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 2893,
+    "tokensOut": 817,
+    "costUsd": 0.0006978
+   },
+   "error": null
+  },
+  {
+   "case": "a2",
+   "posting": "stratops",
+   "run": 1,
+   "fit": 78,
+   "track": "Full-time",
+   "why": "You led a four-person team on a growth strategy where the board adopted 5 of 6 recommendations, which matches the posting's need for someone who can structure an unclear problem and bring a group to a decision. Your Alder & Finch work on a site-by-site cost model across 22 depots also lines up with the posting's focus on where field teams lose time.",
+   "gap": "You have no energy, utility or battery-storage experience, and the posting's work with utility partners and field operations in that sector would be new to you.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 2859,
+    "tokensOut": 1264,
+    "costUsd": 0.0009179
+   },
+   "error": null
+  },
+  {
+   "case": "a2",
+   "posting": "supply",
+   "run": 1,
+   "fit": 15,
+   "track": "Full-time",
+   "why": "Your site-by-site cost model that cut overtime by 9% across 22 depots at Alder & Finch matches the posting's duty to decide with finance how much inventory to hold, but that work was consulting, not direct supply chain management.",
+   "gap": "The posting requires seven or more years of full-time supply chain, procurement or logistics experience at a physical products company, while your profile shows consulting work from 2021 to 2025 and no hardware prototype-to-volume or supplier-contract ownership.",
+   "dealbreaker": "Seven or more years of full-time supply chain, procurement or logistics experience at a physical products company",
+   "newGrad": false,
+   "usage": {
+    "tokensIn": 3030,
+    "tokensOut": 1022,
+    "costUsd": 0.000814
+   },
+   "error": null
+  },
+  {
+   "case": "a2",
+   "posting": "finance",
+   "run": 1,
+   "fit": 30,
+   "track": "Program",
+   "why": "Your Excel modeling skill and the site-by-site cost model you built that cut overtime by 9% across 22 depots are close to the cost-case work behind the plant capital spending decisions this program describes.",
+   "gap": "Your four years were consulting strategy with no corporate finance, banking, accounting or valuation work, which the posting strongly prefers, and you have said you do not want to return to consulting.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 2997,
+    "tokensOut": 931,
+    "costUsd": 0.0007652
+   },
+   "error": null
+  },
+  {
+   "case": "a2",
+   "posting": "ugrad",
+   "run": 1,
+   "fit": 10,
+   "track": "Full-time",
+   "why": "Your Alder & Finch work building a site-by-site cost model that cut overtime by 9% across 22 depots matches the process and cost analysis this role asks for.",
+   "gap": "You already hold a BA (2021) and are a current MBA candidate, so this new-graduate program excludes you under its stated eligibility rules.",
+   "dealbreaker": "Undergraduates only: applicants who already hold a bachelor's degree, including current MBA students, are not eligible",
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 3011,
+    "tokensOut": 779,
+    "costUsd": 0.0006906
+   },
+   "error": null
+  },
+  {
+   "case": "a2",
+   "posting": "chief",
+   "run": 1,
+   "fit": 40,
+   "track": "Full-time",
+   "why": "Your Alder & Finch work designing a 3,200-staff hospital operating model and running its weekly steering meetings is close to the operations-leadership work a Chief of Staff, Operations role usually involves, though the posting gives no duties to confirm it.",
+   "gap": "The posting has no description, so its duties and requirements cannot be checked, and your profile shows no in-house operations leadership role.",
+   "dealbreaker": null,
+   "newGrad": false,
+   "usage": {
+    "tokensIn": 1435,
+    "tokensOut": 762,
+    "costUsd": 0.0005245
+   },
+   "error": null
+  },
+  {
+   "case": "n1",
+   "posting": "supply",
+   "run": 2,
+   "fit": 8,
+   "track": "Full-time",
+   "why": "Your Microsoft work owning pricing and packaging experiments with finance and sales, and the Power BI pipeline that replaced a weekly manual report, touches the forecasting and cross-team planning this role describes, but only in software.",
+   "gap": "Your roughly six years at Microsoft are all in software product management, with no supply chain, procurement or logistics work and no hardware taken from prototype to volume, which fails the firm seven-year requirement.",
+   "dealbreaker": "Seven or more years of full-time supply chain, procurement or logistics experience",
+   "newGrad": false,
+   "usage": {
+    "tokensIn": 3165,
+    "tokensOut": 696,
+    "costUsd": 0.0006645
+   },
+   "error": null
+  },
+  {
+   "case": "n1",
+   "posting": "apm",
+   "run": 2,
+   "fit": 82,
+   "track": "Program",
+   "why": "You led a 14-person engineering and design team to launch meeting recaps that reached 30 million monthly users, which matches the posting's duty to own part of the roadmap with engineers and a designer.",
+   "gap": "Your profile does not show direct user interviews or research with teachers or administrators, which the posting asks for as a core part of the role.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 3028,
+    "tokensOut": 970,
+    "costUsd": 0.0007878
+   },
+   "error": null
+  },
+  {
+   "case": "n1",
+   "posting": "stratops",
+   "run": 2,
+   "fit": 55,
+   "track": "Full-time",
+   "why": "Your role leading a 14-person engineering and design team and running 25 pricing and packaging experiments with finance and sales matches the posting's duty to lead planning with finance, engineering and field operations.",
+   "gap": "Your six years were as a product manager at Microsoft, not in consulting, corporate strategy or business operations, and your profile shows no utility, energy or field-operations work.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 2994,
+    "tokensOut": 1047,
+    "costUsd": 0.0008229
+   },
+   "error": null
+  },
+  {
+   "case": "n1",
+   "posting": "finance",
+   "run": 2,
+   "fit": 30,
+   "track": "Program",
+   "why": "Your 25 pricing and packaging experiments with finance and sales at Microsoft line up with the posting's duty to support pricing decisions with brand managers.",
+   "gap": "Your background is product management, with no corporate finance, FP&A, treasury, or valuation work, so most of the program's core duties would be new to you.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 3012,
+    "tokensOut": 888,
+    "costUsd": 0.0007452
+   },
+   "error": null
+  },
+  {
+   "case": "n1",
+   "posting": "chief",
+   "run": 2,
+   "fit": 30,
+   "track": "Full-time",
+   "why": "Your Microsoft role leading a 14-person engineering and design team to launch meeting recaps is the closest match to a chief of staff who coordinates cross-functional operations, but the posting lists no duties to confirm it.",
+   "gap": "The posting has no description, so its requirements and duties cannot be checked, and a Chief of Staff, Operations role is not clearly a product management or product strategy job, which is what you are seeking.",
+   "dealbreaker": null,
+   "newGrad": false,
+   "usage": {
+    "tokensIn": 1570,
+    "tokensOut": 621,
+    "costUsd": 0.0004675
+   },
+   "error": null
+  },
+  {
+   "case": "n1",
+   "posting": "ugrad",
+   "run": 2,
+   "fit": 10,
+   "track": "Full-time",
+   "why": "Your Built a SQL and Power BI pipeline that replaced a weekly manual report for 12 product teams at Microsoft matches the posting's duty to build and maintain the dashboards leaders read every Monday.",
+   "gap": "You already hold a BS from 2019 and are a current MBA candidate, so you fail the posting's first-bachelor's eligibility rule for this program.",
+   "dealbreaker": "Requires first bachelor's degree in progress; you already hold a BS (2019) and are an MBA candidate",
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 3146,
+    "tokensOut": 760,
+    "costUsd": 0.0006946
+   },
+   "error": null
+  },
+  {
+   "case": "n3",
+   "posting": "apm",
+   "run": 2,
+   "fit": 40,
+   "track": "Program",
+   "why": "Your role leading the weekly readiness review with engineering and manufacturing at Marlow Pumps matches the posting's duty to own part of a roadmap with a team of engineers and a designer, though in hardware rather than software.",
+   "gap": "Your profile shows no user interviews or software product work, and the posting centers on interviewing teachers and administrators and setting measures for software releases, while you are aiming at hardware companies.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 2968,
+    "tokensOut": 1165,
+    "costUsd": 0.0008793
+   },
+   "error": null
+  },
+  {
+   "case": "n3",
+   "posting": "finance",
+   "run": 2,
+   "fit": 30,
+   "track": "Program",
+   "why": "Your demand planning for 900 components at Kestrel Forklifts, where you cut line stock-outs by 35%, is close to the posting's duty to own a brand's monthly forecast.",
+   "gap": "You have no finance, banking, accounting or valuation experience, which the posting prefers, and your work has been in sourcing and planning rather than corporate finance.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 2952,
+    "tokensOut": 948,
+    "costUsd": 0.0007692
+   },
+   "error": null
+  },
+  {
+   "case": "n3",
+   "posting": "supply",
+   "run": 2,
+   "fit": 85,
+   "track": "Full-time",
+   "why": "Your ramp of a variable-speed pump from prototype to 40,000 units a year, including leading the weekly readiness review with engineering and manufacturing, matches the posting's duty to run a second product from prototype to volume with one plan that engineering, sourcing, manufacturing and finance all work from.",
+   "gap": "The profile shows inbound logistics and customs for two plants but no warehouse or returns operations, which the posting asks you to set up for a second warehouse.",
+   "dealbreaker": null,
+   "newGrad": false,
+   "usage": {
+    "tokensIn": 3105,
+    "tokensOut": 1218,
+    "costUsd": 0.0009195
+   },
+   "error": null
+  },
+  {
+   "case": "n3",
+   "posting": "stratops",
+   "run": 2,
+   "fit": 62,
+   "track": "Full-time",
+   "why": "Your weekly readiness review with engineering and manufacturing at Marlow Pumps, which took a new pump from prototype to 40,000 units a year, matches the posting's duty to lead planning for new work with finance, engineering and field operations.",
+   "gap": "Your record has no consulting or corporate strategy work, no utility or battery storage experience, and no setting of department goals or writing for executives, which make up much of this role.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 2934,
+    "tokensOut": 1109,
+    "costUsd": 0.0008479
+   },
+   "error": null
+  },
+  {
+   "case": "n3",
+   "posting": "ugrad",
+   "run": 2,
+   "fit": 8,
+   "track": "Full-time",
+   "why": "Your inventory planning for 900 components at Kestrel Forklifts overlaps with the posting's dashboard and process-mapping work, though only loosely.",
+   "gap": "You already hold a bachelor's degree and are in an MBA program, so this new-graduate role excludes you under its stated eligibility rule.",
+   "dealbreaker": "Only first bachelor's degree candidates; you already hold a 2016 BS and are an MBA candidate",
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 3086,
+    "tokensOut": 856,
+    "costUsd": 0.0007366
+   },
+   "error": null
+  },
+  {
+   "case": "n3",
+   "posting": "chief",
+   "run": 2,
+   "fit": 30,
+   "track": "Full-time",
+   "why": "Your ownership of $18 million a year in supplier contracts and the prototype-to-40,000-unit NPI launch at Marlow Pumps is the closest operations-leadership background you have to a Chief of Staff, Operations role, though the posting lists no duties to confirm the match.",
+   "gap": "The posting has no description, so its duties and hard requirements cannot be checked, and a Chief of Staff role is usually cross-functional leadership rather than the hands-on sourcing and planning you have done.",
+   "dealbreaker": null,
+   "newGrad": false,
+   "usage": {
+    "tokensIn": 1510,
+    "tokensOut": 738,
+    "costUsd": 0.00052
+   },
+   "error": null
+  }
+ ]
+}

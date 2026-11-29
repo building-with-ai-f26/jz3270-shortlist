@@ -43,10 +43,11 @@ HOW TO SCORE
 3. A hard requirement marked "no" is a dealbreaker. Location is never one, because the candidate's own location filter already let this role through; a location that does not match is a gap.
 4. Give the fit on this scale:
    90 to 100: meets every hard requirement and has done nearly the same work.
-   75 to 89: meets every hard requirement and has done closely related work.
+   75 to 89: meets every hard requirement, and their main experience is closely related work or a background the posting says it prefers.
    50 to 74: meets every hard requirement and has done adjacent work that carries over.
    25 to 49: no dealbreaker, but most of the work would be new, or the role is not the kind they want.
    0 to 24: a dealbreaker, or unrelated work.
+   A training or rotational program teaches its work, so judge it by the background it asks for, not by whether they have done each rotation.
    With no description, or with a profile too thin to judge, stay under 50 and say in "gap" what is missing.
 5. Write "why" and "gap" to the candidate as "you", never he, she, or a name. State only facts that are in the profile or the posting, with their numbers as written.
 
