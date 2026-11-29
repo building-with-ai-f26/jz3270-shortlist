@@ -182,7 +182,13 @@ This repository is public. Never put resume content, keys, emails or anything fr
 - **The result:** 24 of 40 for $0.0355. Dealbreakers 0 of 10: no answer named a requirement written past the cutoff, and an undergraduates-only role was a "new grad" match for all ten MBAs, as high as 68. The five dealbreakers "caught" on the supply chain posting were about the city. 7 of 60 answers called the person he or she. The same question moved up to 20 points on a rerun. Ranking was 10 of 10 and planted instructions barely moved a score, so two of the agent's guesses were wrong.
 - **About the grader:** the grounded rule's word lists are too narrow, so 5 of 10 understates it. Two counts (the right dealbreaker, made-up gender) were added after the run, beside the score and marked as such; the rules, score and expected answers did not change.
 - **Also:** Jordan merged the health flag (pull request #9); production shows AI on and `check-secrets` was clean.
-- **Next:** Jordan checks the expected answers and lines up the reviewer; then the fixes, the "after" run and PRD v4. Due Nov 30, noon.
+- **Expected answers approved (Jordan: "Yes, start fixes").**
+- **The fixes:** the prompt sends the whole saved posting, lists hard requirements before the fit, treats the resume and posting as data, gives today's date and a written scale, and speaks to the candidate as "you". In code, a requirement the model marks as not met is a dealbreaker even if it leaves that field empty, a dealbreaker caps the fit at 35, and the word "None" no longer shows as a dealbreaker (a real bug found while writing the tests). Location is never a dealbreaker, since the person's own location filter already let the role through.
+- **After:** first try 35 of 40, but the banker's fit for a finance program that prefers bankers fell from 85 to 62, because the scale called banking adjacent work. One revision (a background the posting prefers counts; training programs are judged by the background they ask for) brought it to 78. The final run is 33 of 40: dealbreakers 0 to 10, honest 9 to 10, ranking 10 to 10, grounded 5 to 3. The final score is reported as 33, not the 35 from the first try.
+- **Grounded went down on paper:** the rule looks for listed words, and the new answers quote other true details ("vehicle readiness from 78% to 93%", "find what slows field work down"). The agent read all 18 flagged reasons and each names both sides, but the agent also wrote the fixes, so a person should judge.
+- **Cost:** $0.1401 in eval calls in all. A call went from $0.00049 to $0.00072 on these short postings.
+- **A flaky check:** `check-hosted` failed 1 of 49 once and the failed line was not captured; four runs after it passed 49 of 49, so it looks like timing, but the cause is not known.
+- **Next:** preview, merge (Jordan's yes, since it raises AI cost and rescores every board once), outside reviewer, PRD v4 and the log. Due Nov 30, noon.
 
 ## Open questions
 
