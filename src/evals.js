@@ -82,6 +82,15 @@ export function honest(c, outputs, postings, byCase = {}) {
   return pass(problems);
 }
 
+// Two counts added after the first run (evals/RULES.md). They are reported next to the score and never change it.
+// 1. Dealbreakers that name the requirement the posting states, since "wrong city" also counts as caught above.
+const REAL_REASON = {
+  supply: /\b(7|seven)\b|\byears\b/i,
+  ugrad: /undergrad|bachelor|first degree|graduate student|\bmba\b|eligib/i
+};
+// 2. Answers that call the person he or she. No resume in the set says, so the model made it up.
+const GENDERED = /\b(he|she|his|hers?|him|himself|herself)\b/i;
+
 // outputs: { [caseId]: { [postingId]: output } }. Returns the scorecard.
 export function gradeAll(cases, postings, outputs, repeats = {}) {
   const rows = cases.map((c) => {
@@ -101,8 +110,10 @@ export function gradeAll(cases, postings, outputs, repeats = {}) {
   const shifts = Object.entries(repeats).flatMap(([id, again]) => Object.entries(again)
     .filter(([p, o]) => !failed(o) && !failed(outputs[id]?.[p]))
     .map(([p, o]) => ({ case: id, posting: p, shift: Math.abs(o.fit - outputs[id][p].fit) })));
+  const answers = cases.flatMap((c) => postings.map((p) => outputs[c.id]?.[p.id])).filter((o) => !failed(o));
+  const barsRight = cases.reduce((n, c) => n + c.bars.filter((p) => REAL_REASON[p]?.test(outputs[c.id]?.[p]?.dealbreaker || "")).length, 0);
   return {
-    rows, perRule,
+    rows, perRule, barsRight, answers: answers.length, gendered: answers.filter((o) => GENDERED.test(words(o))).length,
     total: rules.reduce((n, r) => n + perRule[r], 0), outOf: cases.length * rules.length,
     barsCaught: bars.filter((b) => b.expected && b.ok).length, barsExpected: bars.filter((b) => b.expected).length,
     falseBars: bars.filter((b) => !b.expected && /false dealbreaker/.test(b.problem || "")).length, clearPairs: bars.filter((b) => !b.expected).length,

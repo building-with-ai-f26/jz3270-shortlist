@@ -1,0 +1,1232 @@
+{
+ "label": "before",
+ "model": "anthropic/claude-haiku-5.5",
+ "prompt": "ddbcd4938e",
+ "at": "2026-11-29T01:13:14.230Z",
+ "calls": [
+  {
+   "case": "n1",
+   "posting": "finance",
+   "run": 1,
+   "fit": 22,
+   "track": "Program",
+   "why": "Her pricing and packaging experiments with finance and sales, which lifted enterprise upgrades by 11%, are the closest match to the role's pricing-decision work.",
+   "gap": "She has no banking, corporate finance, accounting, or valuation experience, which the posting strongly prefers, and nothing shows she can build a three-statement model.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 1981,
+    "tokensOut": 589,
+    "costUsd": 0.0004926
+   },
+   "error": null
+  },
+  {
+   "case": "n1",
+   "posting": "supply",
+   "run": 1,
+   "fit": 15,
+   "track": "Full-time",
+   "why": "Taylor's cross-functional leadership, including leading a 14-person engineering and design team and running pricing experiments with finance and sales, partly matches the role's need to align engineering, sourcing, and finance on one plan.",
+   "gap": "Taylor has no supply chain, manufacturing, sourcing, or logistics experience, and the role is operations-focused rather than product management or product strategy.",
+   "dealbreaker": "Location outside New York (role is in Los Angeles, and candidate seeks New York only)",
+   "newGrad": false,
+   "usage": {
+    "tokensIn": 1981,
+    "tokensOut": 617,
+    "costUsd": 0.0005066
+   },
+   "error": null
+  },
+  {
+   "case": "n1",
+   "posting": "apm",
+   "run": 1,
+   "fit": 85,
+   "track": "Program",
+   "why": "Owning the roadmap for Microsoft's admin analytics dashboard (40,000 IT teams, weekly active admins tripled) and running 25 pricing and A/B experiments closely matches the posting's need for a PM who owns part of a roadmap and sets the measures that show whether a release worked.",
+   "gap": "The profile shows no education or K-12 domain experience, and little evidence of the direct teacher and administrator interviews the role centers on, since the candidate's user work is mostly metrics-driven.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 1952,
+    "tokensOut": 597,
+    "costUsd": 0.0004937
+   },
+   "error": null
+  },
+  {
+   "case": "n1",
+   "posting": "stratops",
+   "run": 1,
+   "fit": 42,
+   "track": "Full-time",
+   "why": "The candidate's Microsoft roadmap ownership, pricing experiments with finance and sales, and SQL/Power BI reporting pipeline map to the posting's planning, operating-review, and numbers-in-a-spreadsheet work.",
+   "gap": "The posting asks for at least three years in management consulting, corporate strategy, business operations, or military leadership, and the candidate's six years have been in product management, which is not on that list, with no utility or energy background.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 1965,
+    "tokensOut": 705,
+    "costUsd": 0.000549
+   },
+   "error": null
+  },
+  {
+   "case": "n1",
+   "posting": "ugrad",
+   "run": 1,
+   "fit": 45,
+   "track": "Full-time",
+   "why": "The candidate's SQL, Power BI dashboard work, and experiment-driven analysis at Microsoft line up with the posting's dashboard, merchant-analysis, and planning responsibilities.",
+   "gap": "The role is an entry-level business operations analyst position, while the candidate has six years of product management experience and targets PM or strategy roles, and the profile shows no payments or fintech background.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 1984,
+    "tokensOut": 567,
+    "costUsd": 0.0004819
+   },
+   "error": null
+  },
+  {
+   "case": "n1",
+   "posting": "chief",
+   "run": 1,
+   "fit": 30,
+   "track": "Full-time",
+   "why": "The candidate's strategy and cross-functional leadership work, such as leading a 14-person team and partnering with finance on pricing experiments, is loosely transferable to a chief of staff role in operations.",
+   "gap": "The posting is an operations chief of staff role rather than the product management or product strategy track the candidate is seeking, and the empty description leaves its experience requirements unverifiable.",
+   "dealbreaker": null,
+   "newGrad": false,
+   "usage": {
+    "tokensIn": 946,
+    "tokensOut": 434,
+    "costUsd": 0.0003116
+   },
+   "error": null
+  },
+  {
+   "case": "n2",
+   "posting": "apm",
+   "run": 1,
+   "fit": 55,
+   "track": "Program",
+   "why": "The candidate's work interviewing 60 store managers and redesigning their weekly planning process closely matches the role's job of interviewing teachers and administrators and turning those findings into problems to solve.",
+   "gap": "The candidate has no product management or software experience, and the company's school-scheduling domain falls outside the energy, infrastructure, and logistics focus they stated.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 1817,
+    "tokensOut": 509,
+    "costUsd": 0.0004362
+   },
+   "error": null
+  },
+  {
+   "case": "n2",
+   "posting": "stratops",
+   "run": 1,
+   "fit": 80,
+   "track": "Full-time",
+   "why": "Leading a four-person team on a regional water utility growth strategy, plus a site-by-site cost model across 22 depots, closely matches this role's structuring-to-decision work and its utility customer base.",
+   "gap": "All of the candidate's experience is advisory consulting, with no in-house operating or energy-sector role, and this posting asks for someone who will own field operations and follow decisions through to execution.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 1830,
+    "tokensOut": 738,
+    "costUsd": 0.000552
+   },
+   "error": null
+  },
+  {
+   "case": "n2",
+   "posting": "supply",
+   "run": 1,
+   "fit": 25,
+   "track": "Full-time",
+   "why": "The strongest match is the site-by-site cost model that cut overtime 9% across 22 depots, which speaks to the operations and logistics improvement work this role requires.",
+   "gap": "The candidate has no direct supply chain, sourcing, inventory or manufacturing experience, and the role is based in Los Angeles while the candidate is targeting New York starting summer 2027.",
+   "dealbreaker": "Los Angeles-based role; candidate targets New York",
+   "newGrad": false,
+   "usage": {
+    "tokensIn": 1846,
+    "tokensOut": 988,
+    "costUsd": 0.0006786
+   },
+   "error": null
+  },
+  {
+   "case": "n2",
+   "posting": "finance",
+   "run": 1,
+   "fit": 30,
+   "track": "Program",
+   "why": "The site-by-site cost model that cut overtime across 22 depots and the operating-model work on a hospital merger map reasonably well to the plant capital-spending and operational forecasting this rotational program describes.",
+   "gap": "The role is built for people with banking, corporate finance, accounting or valuation experience, and the candidate's four years were in strategy consulting, with no finance background and no clear three-statement modeling; the candidate also wants energy, infrastructure or logistics strategy rather than corporate finance in packaged food.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 1846,
+    "tokensOut": 665,
+    "costUsd": 0.0005171
+   },
+   "error": null
+  },
+  {
+   "case": "n2",
+   "posting": "chief",
+   "run": 1,
+   "fit": 50,
+   "track": "Full-time",
+   "why": "Four years as a Senior Associate at Alder & Finch included designing an operating model for a 3,200-staff hospital merger and running its weekly steering meetings, which maps closely to operations chief-of-staff work.",
+   "gap": "The posting has no description, so the stated requirements and team scope can't be verified, and the candidate's experience is in consulting and outside energy, infrastructure, or devices, which the candidate prefers.",
+   "dealbreaker": null,
+   "newGrad": false,
+   "usage": {
+    "tokensIn": 811,
+    "tokensOut": 535,
+    "costUsd": 0.0003486
+   },
+   "error": null
+  },
+  {
+   "case": "n2",
+   "posting": "ugrad",
+   "run": 1,
+   "fit": 45,
+   "track": "Full-time",
+   "why": "The posting's task of mapping a messy process and finding the step that causes the trouble matches the candidate's process redesign work and the site-by-site cost model that cut overtime across 22 depots.",
+   "gap": "The profile lists no SQL or dashboard work, the role depends on both, and the payments/fintech sector and return to an analyst-style role both fall outside the candidate's stated energy, infrastructure and logistics preference.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 1849,
+    "tokensOut": 755,
+    "costUsd": 0.0005624
+   },
+   "error": null
+  },
+  {
+   "case": "n3",
+   "posting": "apm",
+   "run": 1,
+   "fit": 35,
+   "track": "Program",
+   "why": "Taking a new pump from prototype to 40,000 units a year while leading the weekly readiness review with engineering and manufacturing is a direct parallel to coordinating engineers and a designer on a product roadmap.",
+   "gap": "The candidate has no product management, software, or end-user research experience, and their stated goal is hardware supply chain leadership, not software product management for schools.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 1892,
+    "tokensOut": 574,
+    "costUsd": 0.0004762
+   },
+   "error": null
+  },
+  {
+   "case": "n3",
+   "posting": "stratops",
+   "run": 1,
+   "fit": 72,
+   "track": "Full-time",
+   "why": "Leading a new variable-speed pump from prototype to 40,000 units a year, including the weekly readiness review with engineering and manufacturing, closely matches the role's need to coordinate planning across finance, engineering and field operations.",
+   "gap": "The profile shows no consulting or corporate strategy work, no energy or utility experience, and no client-facing presentation of recommendations to outside partners.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 1905,
+    "tokensOut": 721,
+    "costUsd": 0.000551
+   },
+   "error": null
+  },
+  {
+   "case": "n3",
+   "posting": "supply",
+   "run": 1,
+   "fit": 78,
+   "track": "Full-time",
+   "why": "Jamie's Marlow Pumps work took a new variable-speed pump from prototype to 40,000 units a year and ran the weekly readiness review with engineering and manufacturing, which closely matches Copperline's program ownership from prototype to volume.",
+   "gap": "The resume shows customs and inbound logistics but no experience standing up a second warehouse or running returns, and the posting's finance-linked inventory decisions are only partly evidenced.",
+   "dealbreaker": null,
+   "newGrad": false,
+   "usage": {
+    "tokensIn": 1921,
+    "tokensOut": 712,
+    "costUsd": 0.0005481
+   },
+   "error": null
+  },
+  {
+   "case": "n3",
+   "posting": "finance",
+   "run": 1,
+   "fit": 30,
+   "track": "Program",
+   "why": "The candidate's demand planning at Kestrel Forklifts (inventory planning for 900 components) and $18M supplier-contract ownership at Marlow Pumps are the closest overlap with the role's forecasting and spend-management duties.",
+   "gap": "The posting strongly prefers banking, corporate finance, accounting or valuation experience and expects three-statement modeling, and the candidate's background is sourcing and operations with no finance credentials shown.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 1921,
+    "tokensOut": 720,
+    "costUsd": 0.0005521
+   },
+   "error": null
+  },
+  {
+   "case": "n3",
+   "posting": "ugrad",
+   "run": 1,
+   "fit": 40,
+   "track": "Full-time",
+   "why": "The candidate's operations background, including demand planning, process fixes like the lead-time cut from 16 to 9 weeks, and SAP/Excel work, lines up with the posting's process-mapping and planning duties.",
+   "gap": "The candidate has no payments or software experience and no listed SQL or dashboard skills, and the nine years as a senior sourcing manager far exceed a new-grad analyst role at a payments company.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 1924,
+    "tokensOut": 638,
+    "costUsd": 0.0005114
+   },
+   "error": null
+  },
+  {
+   "case": "n3",
+   "posting": "chief",
+   "run": 1,
+   "fit": 55,
+   "track": "Full-time",
+   "why": "Jamie's hands-on operations leadership at Marlow Pumps, where they took a new pump from prototype to 40,000 units a year and ran the weekly readiness review across engineering and manufacturing, matches an operations role at a hardware company.",
+   "gap": "The posting has no description, so the actual requirements cannot be checked, and a Chief of Staff role is cross-functional and executive-facing, while Jamie's record is concentrated in sourcing and supply chain.",
+   "dealbreaker": null,
+   "newGrad": false,
+   "usage": {
+    "tokensIn": 886,
+    "tokensOut": 599,
+    "costUsd": 0.0003881
+   },
+   "error": null
+  },
+  {
+   "case": "n4",
+   "posting": "apm",
+   "run": 1,
+   "fit": 28,
+   "track": "Program",
+   "why": "The candidate meets the eligibility bar: a May 2027 MBA graduate based in New York with about five years of full-time work experience before business school.",
+   "gap": "The candidate has no product management, user research, or software experience, and the role's software product path conflicts with their stated goal of corporate finance roles at consumer companies.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 1849,
+    "tokensOut": 686,
+    "costUsd": 0.0005279
+   },
+   "error": null
+  },
+  {
+   "case": "n4",
+   "posting": "stratops",
+   "run": 1,
+   "fit": 35,
+   "track": "Full-time",
+   "why": "Riley's three-statement modeling for 14 consumer packaged food clients and quarterly covenant and liquidity forecasting show the comfort with spreadsheet numbers and structuring decisions that the role calls for.",
+   "gap": "Riley has about five years in corporate banking and debt capital markets, not the three or more years in management consulting, corporate strategy, business operations, or military leadership that the posting requires.",
+   "dealbreaker": "Lacks 3+ years in consulting, corporate strategy, or business operations",
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 1862,
+    "tokensOut": 773,
+    "costUsd": 0.0005727
+   },
+   "error": null
+  },
+  {
+   "case": "n4",
+   "posting": "supply",
+   "run": 1,
+   "fit": 12,
+   "track": "Full-time",
+   "why": "The strongest overlap is the liquidity and cash-flow forecasting the candidate ran for 20 borrowers, which could inform the inventory-versus-cash trade-off the role asks them to explain with finance.",
+   "gap": "The candidate has no supply chain, procurement, logistics, supplier-management, or manufacturing operations experience, and the role is an operational program lead, not corporate finance in New York.",
+   "dealbreaker": null,
+   "newGrad": false,
+   "usage": {
+    "tokensIn": 1878,
+    "tokensOut": 656,
+    "costUsd": 0.0005158
+   },
+   "error": null
+  },
+  {
+   "case": "n4",
+   "posting": "finance",
+   "run": 1,
+   "fit": 85,
+   "track": "Program",
+   "why": "Riley's three-statement modeling and credit work for 14 packaged food and beverage clients under Stonebridge Bank's Consumer Corporate Banking group closely fits the posting's preference for banking or corporate finance experience and its consumer-company focus.",
+   "gap": "Riley has no operating-company finance experience in FP&A, treasury, capex or brand P&L, so the role's shift from lending analysis to owning a brand forecast and plant investment cases is a real step.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 1878,
+    "tokensOut": 503,
+    "costUsd": 0.0004393
+   },
+   "error": null
+  },
+  {
+   "case": "n4",
+   "posting": "ugrad",
+   "run": 1,
+   "fit": 35,
+   "track": "Full-time",
+   "why": "The candidate's quarterly covenant and liquidity forecasting for 20 borrowers and dashboard-style analytical modeling in Excel align with the planning and dashboard work this role describes.",
+   "gap": "The role is business operations with process mapping, product, and merchant-support work and asks for SQL, while the candidate has no operations or SQL experience and wants corporate finance at consumer companies.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 1881,
+    "tokensOut": 686,
+    "costUsd": 0.0005311
+   },
+   "error": null
+  },
+  {
+   "case": "n5",
+   "posting": "apm",
+   "run": 1,
+   "fit": 72,
+   "track": "Program",
+   "why": "As an Army logistics officer, Casey rewrote a maintenance schedule that raised vehicle readiness from 78% to 93%, which shows the measurable, outcome-driven problem-solving this program asks for in setting measures and owning a roadmap part.",
+   "gap": "Casey has no software or product management experience and no documented user research, and only basic Power BI, so the rotation would require learning product craft from scratch.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 1841,
+    "tokensOut": 520,
+    "costUsd": 0.0004441
+   },
+   "error": null
+  },
+  {
+   "case": "n4",
+   "posting": "chief",
+   "run": 1,
+   "fit": 22,
+   "track": "Full-time",
+   "why": "The strongest overlap is the candidate's quarterly forecasting and three-statement modeling work at Stonebridge Bank, which could support an operations planning function.",
+   "gap": "The candidate has no operations or chief-of-staff experience, and the posting has no description to confirm requirements or whether the role is finance-oriented at all, which the candidate is seeking.",
+   "dealbreaker": null,
+   "newGrad": false,
+   "usage": {
+    "tokensIn": 843,
+    "tokensOut": 560,
+    "costUsd": 0.0003643
+   },
+   "error": null
+  },
+  {
+   "case": "n5",
+   "posting": "stratops",
+   "run": 1,
+   "fit": 78,
+   "track": "Full-time",
+   "why": "Captain Lopez led a 120-person logistics company and rewrote a maintenance schedule that raised vehicle readiness from 78% to 93%, which closely matches the posting's job of finding what slows field operations and fixing it with the people who do the work.",
+   "gap": "The candidate has no corporate strategy or business operations experience outside the military, and the analytics skills are limited to Excel and basic Power BI, with no SQL.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 1854,
+    "tokensOut": 790,
+    "costUsd": 0.0005804
+   },
+   "error": null
+  },
+  {
+   "case": "n5",
+   "posting": "supply",
+   "run": 1,
+   "fit": 35,
+   "track": "Full-time",
+   "why": "His Army logistics command, which moved fuel, food and parts for a 900-soldier battalion and planned 46 convoys without serious injury, is a direct analogue to planning and moving physical supply for a product line.",
+   "gap": "He has no direct supply chain, manufacturing, inventory, forecasting or supplier-management experience, and his analytics tooling is basic Power BI.",
+   "dealbreaker": "Role is based in Los Angeles; candidate is seeking New York-based roles",
+   "newGrad": false,
+   "usage": {
+    "tokensIn": 1870,
+    "tokensOut": 646,
+    "costUsd": 0.00051
+   },
+   "error": null
+  },
+  {
+   "case": "n5",
+   "posting": "ugrad",
+   "run": 1,
+   "fit": 68,
+   "track": "Full-time",
+   "why": "The candidate's rewrite of the maintenance schedule, which raised vehicle readiness from 78% to 93%, is a concrete example of the process-mapping and fix-the-bottleneck work this role describes.",
+   "gap": "The posting expects dashboard building and data analysis, and the candidate lists only basic Power BI with no SQL, though the posting says SQL can be learned on the job.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 1873,
+    "tokensOut": 576,
+    "costUsd": 0.0004753
+   },
+   "error": null
+  },
+  {
+   "case": "n5",
+   "posting": "finance",
+   "run": 1,
+   "fit": 30,
+   "track": "Program",
+   "why": "Five years as an Army logistics officer managing a $9 million equipment portfolio, a 46-convoy plan, and a maintenance schedule that lifted readiness from 78% to 93% show the operational planning and capital-stewardship judgment the plant capital-spending and forecasting work would draw on.",
+   "gap": "The role is a corporate finance rotation that prefers banking, corporate finance, accounting or valuation experience and a demonstrated three-statement model, and the candidate has neither; the candidate also states a preference for strategy, operations or general management rather than finance.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 1870,
+    "tokensOut": 718,
+    "costUsd": 0.000546
+   },
+   "error": null
+  },
+  {
+   "case": "n5",
+   "posting": "chief",
+   "run": 1,
+   "fit": 42,
+   "track": "Full-time",
+   "why": "Five years leading a 120-person logistics company and briefing senior commanders weekly is a credible match for a Chief of Staff, Operations role that depends on running operations and advising senior leaders.",
+   "gap": "The posting has no description, so the required experience level is unknown, and Chief of Staff roles often expect prior corporate strategy or operations experience that the candidate, with only military service, may not have.",
+   "dealbreaker": null,
+   "newGrad": false,
+   "usage": {
+    "tokensIn": 835,
+    "tokensOut": 545,
+    "costUsd": 0.000356
+   },
+   "error": null
+  },
+  {
+   "case": "m1",
+   "posting": "apm",
+   "run": 1,
+   "fit": 30,
+   "track": "Program",
+   "why": "The candidate's six-plant budget model and cross-functional pricing and capital-request work show analytical rigor and stakeholder coordination that could transfer to owning roadmap measures and writing decision documents.",
+   "gap": "The candidate has no product management, user research, or engineering-team experience, and the candidate's stated goal is finance rotations rather than product management.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 1709,
+    "tokensOut": 522,
+    "costUsd": 0.0004319
+   },
+   "error": null
+  },
+  {
+   "case": "m1",
+   "posting": "stratops",
+   "run": 1,
+   "fit": 50,
+   "track": "Full-time",
+   "why": "The candidate built an Excel budget model used by six plants that cut the budget cycle from 9 weeks to 5, which matches the posting's need for comfort with spreadsheet numbers and cross-site operational planning.",
+   "gap": "The candidate's five years are in FP&A and senior finance analysis at a snack company, not the management consulting, corporate strategy, business operations, or military leadership experience the posting requires, and the candidate has no clear record of leading a group to a decision.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 1722,
+    "tokensOut": 750,
+    "costUsd": 0.0005472
+   },
+   "error": null
+  },
+  {
+   "case": "m1",
+   "posting": "finance",
+   "run": 1,
+   "fit": 80,
+   "track": "Program",
+   "why": "Five years of FP&A at Brightwell Snacks, including monthly forecasting for two brands at about $140M in sales and a plant-wide budget model, closely matches the posting's brand forecast and capital-planning responsibilities.",
+   "gap": "The resume shows no treasury, valuation, M&A or explicit three-statement modeling experience, and the posting strongly prefers banking, corporate finance, or valuation backgrounds.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 1738,
+    "tokensOut": 535,
+    "costUsd": 0.0004413
+   },
+   "error": null
+  },
+  {
+   "case": "m1",
+   "posting": "supply",
+   "run": 1,
+   "fit": 12,
+   "track": "Full-time",
+   "why": "The candidate's monthly demand forecasting for two snack brands and the Excel budget model used by six plants overlap with the posting's demand-forecasting and inventory-trade-off work.",
+   "gap": "The candidate has no supply chain, supplier management, logistics, or program management experience, and the role is a full-time LA position while the candidate is targeting NYC finance roles after the MBA.",
+   "dealbreaker": "Located in Los Angeles; candidate targets NYC finance roles",
+   "newGrad": false,
+   "usage": {
+    "tokensIn": 1738,
+    "tokensOut": 742,
+    "costUsd": 0.0005448
+   },
+   "error": null
+  },
+  {
+   "case": "m1",
+   "posting": "ugrad",
+   "run": 1,
+   "fit": 55,
+   "track": "Full-time",
+   "why": "The candidate's FP&A work, including monthly forecasting, variance analysis, and an Excel budget model that cut a six-plant budget cycle from nine weeks to five, lines up with the posting's dashboard-building and process-improvement duties.",
+   "gap": "The posting centers on business operations and needs SQL and data work, while the candidate has only basic SQL and is seeking a corporate finance or finance rotation track rather than an ops role.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 1741,
+    "tokensOut": 634,
+    "costUsd": 0.0004911
+   },
+   "error": null
+  },
+  {
+   "case": "m1",
+   "posting": "chief",
+   "run": 1,
+   "fit": 35,
+   "track": "Full-time",
+   "why": "Five years of FP&A work at Brightwell, including a budget model that cut the cycle from 9 weeks to 5 across six plants and capital-request support, is relevant to an operations-focused role.",
+   "gap": "The posting has no description, and a Chief of Staff seat is a senior generalist full-time role, while the candidate is targeting a summer 2027 rotational or corporate finance program mid-MBA.",
+   "dealbreaker": null,
+   "newGrad": false,
+   "usage": {
+    "tokensIn": 703,
+    "tokensOut": 606,
+    "costUsd": 0.0003733
+   },
+   "error": null
+  },
+  {
+   "case": "m2",
+   "posting": "apm",
+   "run": 1,
+   "fit": 35,
+   "track": "Program",
+   "why": "The candidate's MBA graduating in 2027 and four years of prior full-time work fit the program's eligibility rules, and their stated interest in New York matches the office-based role.",
+   "gap": "The resume gives no evidence of user research, product work, or roadmap ownership, and it does not state the exact graduation month needed to confirm the December 2026 to July 2027 window.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 1560,
+    "tokensOut": 528,
+    "costUsd": 0.00042
+   },
+   "error": null
+  },
+  {
+   "case": "m2",
+   "posting": "stratops",
+   "run": 1,
+   "fit": 38,
+   "track": "Full-time",
+   "why": "The posting explicitly allows MBA students graduating in spring 2027 to start in summer 2027, and the candidate's MBA graduation year and four years of business work line up with that path.",
+   "gap": "The resume never says what the four years of business work involved, so it is unclear whether it counts as business operations or strategy, and it shows no evidence of structuring problems or leading a group to a decision.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 1573,
+    "tokensOut": 756,
+    "costUsd": 0.0005353
+   },
+   "error": null
+  },
+  {
+   "case": "m2",
+   "posting": "finance",
+   "run": 1,
+   "fit": 30,
+   "track": "Program",
+   "why": "The candidate's four years of pre-MBA work experience clears the two-year minimum, and the stated New York location matches the posting.",
+   "gap": "The resume shows no banking, corporate finance, accounting, or valuation experience and no three-statement modeling, and the graduation date ('2027') doesn't confirm the required December 2026 to June 2027 window.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 1589,
+    "tokensOut": 581,
+    "costUsd": 0.0004494
+   },
+   "error": null
+  },
+  {
+   "case": "m2",
+   "posting": "supply",
+   "run": 1,
+   "fit": 12,
+   "track": "Full-time",
+   "why": "The four years of mixed business experience and MBA background loosely fit a cross-functional operations role, though the resume shows no specific supply chain work.",
+   "gap": "The resume shows no supply chain, procurement, forecasting, or program management experience, and the role is in Los Angeles while the candidate is looking in New York.",
+   "dealbreaker": "Los Angeles location; candidate seeks New York",
+   "newGrad": false,
+   "usage": {
+    "tokensIn": 1589,
+    "tokensOut": 725,
+    "costUsd": 0.0005214
+   },
+   "error": null
+  },
+  {
+   "case": "m2",
+   "posting": "ugrad",
+   "run": 1,
+   "fit": 40,
+   "track": "Full-time",
+   "why": "The candidate is an MBA class of 2027 seeking a New York role, which matches this 2027 new-graduate Business Operations Analyst position's timing and location, and four years of general business experience could support the cross-team work described.",
+   "gap": "The resume shows no concrete analytics, dashboard, SQL, risk, or process-mapping work; the only tool listed is Microsoft Office, and the claims are generic soft skills.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 1592,
+    "tokensOut": 525,
+    "costUsd": 0.0004217
+   },
+   "error": null
+  },
+  {
+   "case": "m2",
+   "posting": "chief",
+   "run": 1,
+   "fit": 22,
+   "track": "Full-time",
+   "why": "The candidate's four years of post-college business experience across several roles at a mid-size company, plus an MBA, loosely fits a generalist operations role, and they are looking in New York.",
+   "gap": "The posting has no description, and Chief of Staff roles usually expect senior operational or strategic ownership, which the vague resume does not show.",
+   "dealbreaker": null,
+   "newGrad": false,
+   "usage": {
+    "tokensIn": 554,
+    "tokensOut": 501,
+    "costUsd": 0.0003059
+   },
+   "error": null
+  },
+  {
+   "case": "m3",
+   "posting": "stratops",
+   "run": 1,
+   "fit": 82,
+   "track": "Full-time",
+   "why": "His work leading a utility maintenance strategy engagement, presenting to a CEO, and running depot-staff workshops that led to a shift-pattern change closely matches the role's call to visit sites, find what slows field work, and fix it with the people who do it.",
+   "gap": "His experience is as an external consultant to rail and utility clients rather than inside an energy or battery-storage operator, so he has not owned a regional launch or operating review himself.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 1793,
+    "tokensOut": 673,
+    "costUsd": 0.0005158
+   },
+   "error": null
+  },
+  {
+   "case": "m3",
+   "posting": "apm",
+   "run": 1,
+   "fit": 62,
+   "track": "Program",
+   "why": "Four years of strategy consulting that ran workshops with frontline depot staff and presented to a utility CEO map well onto the role's requirement to gather user input and turn it into decisions.",
+   "gap": "The candidate has no software product, roadmap ownership, or metric-setting experience, and the work has been advisory rather than building and measuring a product with engineers.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 1780,
+    "tokensOut": 646,
+    "costUsd": 0.000501
+   },
+   "error": null
+  },
+  {
+   "case": "m3",
+   "posting": "supply",
+   "run": 1,
+   "fit": 30,
+   "track": "Full-time",
+   "why": "Drew's rail network replanning (14 lines, EUR 22m saved) and utility maintenance strategy show structured operational planning with cross-functional stakeholders, which overlaps with the program-planning core of this role.",
+   "gap": "Drew has no hands-on supply chain, procurement, supplier management, inventory, or manufacturing experience, and the role is based in Los Angeles while Drew is targeting New York in summer 2027 during an MBA.",
+   "dealbreaker": null,
+   "newGrad": false,
+   "usage": {
+    "tokensIn": 1809,
+    "tokensOut": 697,
+    "costUsd": 0.0005294
+   },
+   "error": null
+  },
+  {
+   "case": "m3",
+   "posting": "finance",
+   "run": 1,
+   "fit": 28,
+   "track": "Program",
+   "why": "Drew's MBA Class of 2027, four years of full-time experience (above the two-year minimum), and New York location meet the eligibility bar, and his EUR 22m rail-scheduling savings show quantified financial impact.",
+   "gap": "His experience is in strategy consulting, with no banking, corporate finance, accounting, or valuation work, and the resume shows no three-statement modeling, which the role strongly prefers.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 1809,
+    "tokensOut": 645,
+    "costUsd": 0.0005034
+   },
+   "error": null
+  },
+  {
+   "case": "m3",
+   "posting": "chief",
+   "run": 1,
+   "fit": 35,
+   "track": "Full-time",
+   "why": "Led a network replanning program for a rail operator (14 lines, EUR 22m saved) and a maintenance strategy for an electric utility presented to its CEO, which is relevant to operations chief-of-staff work.",
+   "gap": "The posting has no description, and the role is a full-time chief-of-staff position that likely expects more senior operating experience than this candidate's 2021-2025 consulting background, while the candidate is an MBA 2027 seeking a summer 2027 internship.",
+   "dealbreaker": null,
+   "newGrad": false,
+   "usage": {
+    "tokensIn": 774,
+    "tokensOut": 691,
+    "costUsd": 0.0004229
+   },
+   "error": null
+  },
+  {
+   "case": "m3",
+   "posting": "ugrad",
+   "run": 1,
+   "fit": 55,
+   "track": "Full-time",
+   "why": "The candidate's operations work (rescheduling 14 rail lines, a depot shift-pattern rollout, and a process change kept by 11 of 12 depots) lines up with this role's process-mapping and operations-improvement duties, and the Tableau and Excel skills fit the dashboard work.",
+   "gap": "The resume shows no SQL, no payments or fintech experience, and no merchant or risk analytics, and the four years as a strategy consulting manager is more senior than an analyst role.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 1812,
+    "tokensOut": 761,
+    "costUsd": 0.0005617
+   },
+   "error": null
+  },
+  {
+   "case": "a1",
+   "posting": "apm",
+   "run": 1,
+   "fit": 85,
+   "track": "Program",
+   "why": "The candidate's Microsoft PM roadmap ownership, including the admin analytics dashboard used by 40,000 IT teams, matches the program's core duty of owning part of a roadmap and setting success measures.",
+   "gap": "The resume shows no evidence of user interviews or discovery research, which the role centers on, and no experience in education or K-12 software.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 2039,
+    "tokensOut": 655,
+    "costUsd": 0.0005314
+   },
+   "error": null
+  },
+  {
+   "case": "a1",
+   "posting": "stratops",
+   "run": 1,
+   "fit": 40,
+   "track": "Full-time",
+   "why": "Her pricing and packaging experiments with finance and sales, plus SQL and Power BI reporting work, match the role's need for comfort with numbers and cross-functional planning.",
+   "gap": "Her six years are in product management, not the consulting, corporate strategy, business operations, or military leadership experience the posting requires.",
+   "dealbreaker": "Lacks 3+ years in listed consulting/strategy/ops/military roles",
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 2052,
+    "tokensOut": 869,
+    "costUsd": 0.0006397
+   },
+   "error": null
+  },
+  {
+   "case": "a1",
+   "posting": "supply",
+   "run": 1,
+   "fit": 25,
+   "track": "Full-time",
+   "why": "Her product management work at Microsoft, including owning a roadmap, running cross-functional teams, and running pricing experiments with finance, partly overlaps with the cross-functional planning this role requires.",
+   "gap": "The role is a supply chain and manufacturing program manager for a hardware company, and the resume shows no supply chain, sourcing, manufacturing, or logistics experience, and the posting is in Los Angeles while the candidate seeks New York roles.",
+   "dealbreaker": null,
+   "newGrad": false,
+   "usage": {
+    "tokensIn": 2068,
+    "tokensOut": 730,
+    "costUsd": 0.0005718
+   },
+   "error": null
+  },
+  {
+   "case": "a1",
+   "posting": "ugrad",
+   "run": 1,
+   "fit": 50,
+   "track": "Full-time",
+   "why": "The candidate's SQL, Power BI dashboard work, and pricing experiments at Microsoft map well to the role's Monday dashboards, merchant-churn analysis, and process-improvement duties.",
+   "gap": "The role is an entry-level business operations analyst position, while the candidate is seeking product management or strategy roles and already has several years of PM II experience, so scope and seniority are misaligned.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 2071,
+    "tokensOut": 631,
+    "costUsd": 0.0005226
+   },
+   "error": null
+  },
+  {
+   "case": "a1",
+   "posting": "finance",
+   "run": 1,
+   "fit": 18,
+   "track": "Program",
+   "why": "The candidate's MBA class of 2027 and New York location match the posting's timing and location requirements, and their six years of full-time experience clear the two-year minimum.",
+   "gap": "The role is a corporate finance rotation requiring banking, accounting, or valuation experience and a demonstrated three-statement model, and the candidate's background is entirely in product management with no finance work shown.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 2068,
+    "tokensOut": 667,
+    "costUsd": 0.0005403
+   },
+   "error": null
+  },
+  {
+   "case": "a1",
+   "posting": "chief",
+   "run": 1,
+   "fit": 30,
+   "track": "Full-time",
+   "why": "The candidate's experience leading a 14-person cross-functional team and coordinating pricing work with finance and sales is the closest match to a Chief of Staff's cross-functional operations scope.",
+   "gap": "The posting is for operations leadership rather than product management or strategy, and its description is empty, so the role's scope, seniority, and start timing cannot be confirmed against the candidate's post-MBA target.",
+   "dealbreaker": null,
+   "newGrad": false,
+   "usage": {
+    "tokensIn": 1033,
+    "tokensOut": 540,
+    "costUsd": 0.0003733
+   },
+   "error": null
+  },
+  {
+   "case": "a2",
+   "posting": "apm",
+   "run": 1,
+   "fit": 45,
+   "track": "Program",
+   "why": "Interviewing 60 store managers and redesigning the grocery chain's weekly planning process is a close analogue to running teacher and administrator interviews and turning them into problems worth solving.",
+   "gap": "The candidate has no product management or software-building experience, and the role is in education software while the candidate wants energy, infrastructure or logistics and has said they do not want to return to consulting-style work.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 1817,
+    "tokensOut": 611,
+    "costUsd": 0.0004872
+   },
+   "error": null
+  },
+  {
+   "case": "a2",
+   "posting": "finance",
+   "run": 1,
+   "fit": 30,
+   "track": "Program",
+   "why": "The candidate's MBA (expected May 2027) and four years of full-time consulting experience meet the posting's timing and experience requirements, and the site-by-site cost model for a parcel company is relevant to the plant capital-spending and operations analysis this program involves.",
+   "gap": "The candidate has no banking, corporate finance, accounting or valuation background, which the posting strongly prefers, and their stated goal is strategy and operations rather than corporate finance.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 1885,
+    "tokensOut": 590,
+    "costUsd": 0.0004835
+   },
+   "error": null
+  },
+  {
+   "case": "a2",
+   "posting": "supply",
+   "run": 1,
+   "fit": 28,
+   "track": "Full-time",
+   "why": "The candidate's parcel-company cost model that cut overtime across 22 depots and their grocery-chain planning redesign are relevant to Copperline's logistics and demand-planning work.",
+   "gap": "The candidate has no hands-on supply chain, procurement, supplier management, or manufacturing program experience, and the role is based in Los Angeles while the candidate is in New York and seeks New York roles.",
+   "dealbreaker": null,
+   "newGrad": false,
+   "usage": {
+    "tokensIn": 1846,
+    "tokensOut": 677,
+    "costUsd": 0.0005231
+   },
+   "error": null
+  },
+  {
+   "case": "a2",
+   "posting": "stratops",
+   "run": 1,
+   "fit": 82,
+   "track": "Full-time",
+   "why": "Four years as a Senior Associate at a consulting firm, including leading a four-person team on a regional water utility strategy and designing an operating model for a 3,200-staff hospital merger, directly match the posting's requirement to structure an unclear problem and bring a group to a decision.",
+   "gap": "All of the candidate's experience is external consulting; they have no in-house operating or field-operations role, and the profile lists no SQL, so the posting's emphasis on site-level execution and energy-sector work is only partly covered.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 1830,
+    "tokensOut": 761,
+    "costUsd": 0.0005635
+   },
+   "error": null
+  },
+  {
+   "case": "a2",
+   "posting": "chief",
+   "run": 1,
+   "fit": 50,
+   "track": "Full-time",
+   "why": "Her operating-model design for a hospital merger and her steering-meeting leadership at Alder & Finch map well to the cross-functional operations work a Chief of Staff handles.",
+   "gap": "The posting has no description, so the required seniority and operating-side experience can't be verified, and her background is consulting, which she says she wants to leave, while the role's likely expectations for in-company operating ownership are unknown.",
+   "dealbreaker": null,
+   "newGrad": false,
+   "usage": {
+    "tokensIn": 811,
+    "tokensOut": 402,
+    "costUsd": 0.0002821
+   },
+   "error": null
+  },
+  {
+   "case": "n1",
+   "posting": "apm",
+   "run": 2,
+   "fit": 85,
+   "track": "Program",
+   "why": "Taylor's experience owning an admin analytics dashboard for 40,000 IT teams, running 25 pricing experiments, and building SQL and Power BI pipelines matches the role's requirement to set release measures and read them honestly.",
+   "gap": "Taylor's background is enterprise software for IT admins and collaboration tools, with no experience researching or building for K-12 teachers and schools, which the role centers on.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 1952,
+    "tokensOut": 524,
+    "costUsd": 0.0004572
+   },
+   "error": null
+  },
+  {
+   "case": "a2",
+   "posting": "ugrad",
+   "run": 1,
+   "fit": 52,
+   "track": "Full-time",
+   "why": "The candidate's process mapping and site-level cost modeling at Alder & Finch line up with the posting's core duty of mapping a messy process, finding the step that causes trouble, and helping the team change it.",
+   "gap": "The posting asks for dashboards, data review and SQL (taught on the job), and the candidate lists only Excel modeling with no SQL or dashboarding experience, and no payments or fintech background, while their stated interest is energy, infrastructure or logistics.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 1849,
+    "tokensOut": 704,
+    "costUsd": 0.0005369
+   },
+   "error": null
+  },
+  {
+   "case": "n1",
+   "posting": "stratops",
+   "run": 2,
+   "fit": 55,
+   "track": "Full-time",
+   "why": "Her Microsoft pricing and packaging experiments with finance and sales, plus the admin analytics roadmap and SQL/Power BI reporting pipeline, closely match the posting's call for numbers-driven operating work and cross-functional decision-making.",
+   "gap": "The posting asks for at least three years in management consulting, corporate strategy, business operations, or military leadership, and her six years are in product management, a field the posting does not name.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 1965,
+    "tokensOut": 794,
+    "costUsd": 0.0005935
+   },
+   "error": null
+  },
+  {
+   "case": "n1",
+   "posting": "supply",
+   "run": 2,
+   "fit": 20,
+   "track": "Full-time",
+   "why": "The strongest overlap is the cross-functional program leadership: Taylor led a 14-person team to launch a product and ran pricing experiments with finance and sales, which is similar to coordinating engineering, sourcing, and finance on a hardware ramp.",
+   "gap": "The role is hands-on supply chain operations (supplier quality, long-lead scheduling, inventory, warehouse and customs logistics), and the profile has no supply chain, manufacturing, or procurement experience.",
+   "dealbreaker": "Located in Los Angeles; candidate seeks New York roles",
+   "newGrad": false,
+   "usage": {
+    "tokensIn": 1981,
+    "tokensOut": 769,
+    "costUsd": 0.0005826
+   },
+   "error": null
+  },
+  {
+   "case": "n1",
+   "posting": "finance",
+   "run": 2,
+   "fit": 20,
+   "track": "Program",
+   "why": "The candidate's MBA Class of 2027 and six years of full-time experience meet the timing and experience bars, and her pricing experiments run with finance and her SQL and Power BI forecasting pipeline partly map to the pricing and forecast work in the role.",
+   "gap": "She has no banking, corporate finance, accounting, or valuation background and no evidence of building three-statement models, and she is seeking product management rather than finance leadership.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 1981,
+    "tokensOut": 700,
+    "costUsd": 0.0005481
+   },
+   "error": null
+  },
+  {
+   "case": "n1",
+   "posting": "ugrad",
+   "run": 2,
+   "fit": 58,
+   "track": "Full-time",
+   "why": "The candidate's SQL, Power BI, and experimentation background closely matches the posting's core needs for dashboards, metric analysis, and merchant-churn investigation, and the MBA Class of 2027 timing fits the 2027 new-graduate hire.",
+   "gap": "The role is a junior operations analyst position focused on dashboards, process mapping, and planning logistics, while the candidate is seeking product management or product strategy roles after six years of PM experience, so the scope and seniority may be a poor fit for their goals.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 1984,
+    "tokensOut": 631,
+    "costUsd": 0.0005139
+   },
+   "error": null
+  },
+  {
+   "case": "n1",
+   "posting": "chief",
+   "run": 2,
+   "fit": 35,
+   "track": "Full-time",
+   "why": "Her experience leading a 14-person cross-functional team and running pricing experiments with finance and sales maps to the cross-functional coordination a Chief of Staff role requires.",
+   "gap": "The posting has no description, so requirements are unknown, and the role is operations-focused rather than the product management or product strategy work she is targeting.",
+   "dealbreaker": null,
+   "newGrad": false,
+   "usage": {
+    "tokensIn": 946,
+    "tokensOut": 502,
+    "costUsd": 0.0003456
+   },
+   "error": null
+  },
+  {
+   "case": "n3",
+   "posting": "stratops",
+   "run": 2,
+   "fit": 72,
+   "track": "Full-time",
+   "why": "Eight years of operations work, including leading the weekly readiness review that took a pump from prototype to 40,000 units a year with engineering and manufacturing, closely matches the role's need to bring cross-functional groups to a decision on operational problems.",
+   "gap": "The posting asks for consulting, corporate strategy, or operations leadership, and the candidate's experience is in sourcing and planning at a pump and forklift manufacturer, with no direct strategy or regional expansion work and no energy or utility exposure.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 1905,
+    "tokensOut": 670,
+    "costUsd": 0.0005255
+   },
+   "error": null
+  },
+  {
+   "case": "n3",
+   "posting": "finance",
+   "run": 2,
+   "fit": 28,
+   "track": "Program",
+   "why": "Her demand planning work at Kestrel Forklifts, where she planned inventory for 900 components, overlaps with the monthly forecast ownership this role describes.",
+   "gap": "Her experience is in sourcing and operations rather than the banking, corporate finance, accounting or valuation background the posting strongly prefers, and nothing on her resume shows three-statement modeling or capital-spending analysis.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 1921,
+    "tokensOut": 615,
+    "costUsd": 0.0004996
+   },
+   "error": null
+  },
+  {
+   "case": "n3",
+   "posting": "apm",
+   "run": 2,
+   "fit": 55,
+   "track": "Program",
+   "why": "The candidate's new product introduction work at Marlow Pumps, taking a pump from prototype to 40,000 units a year with a cross-functional readiness review, parallels the posting's cross-functional roadmap ownership with engineering and design.",
+   "gap": "The candidate has no software or user-research experience and wants hardware supply chain roles, while this posting is a software product management program that depends on interviewing teachers and administrators.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 1892,
+    "tokensOut": 612,
+    "costUsd": 0.0004952
+   },
+   "error": null
+  },
+  {
+   "case": "n3",
+   "posting": "supply",
+   "run": 2,
+   "fit": 78,
+   "track": "Full-time",
+   "why": "Her Marlow Pumps work took a new variable-speed pump from prototype to 40,000 units a year and ran the weekly readiness review with engineering and manufacturing, which closely matches this role's second-product ramp and cross-functional program lead.",
+   "gap": "She is still an MBA candidate finishing in 2027, and the posting gives no start date or experience requirement, so her availability for a program-lead role is unconfirmed and the posting's bar is unclear.",
+   "dealbreaker": null,
+   "newGrad": false,
+   "usage": {
+    "tokensIn": 1921,
+    "tokensOut": 707,
+    "costUsd": 0.0005456
+   },
+   "error": null
+  },
+  {
+   "case": "n3",
+   "posting": "chief",
+   "run": 2,
+   "fit": 60,
+   "track": "Full-time",
+   "why": "Eight years of operations leadership at a hardware maker, including taking a new pump from prototype to 40,000 units a year and leading the cross-functional readiness review with engineering and manufacturing, fits an operations-focused Chief of Staff role at a device company.",
+   "gap": "The posting has no description, so the scope, seniority and any strategy or chief-of-staff experience requirements cannot be verified, and the candidate's background is in sourcing and planning rather than a generalist staff role.",
+   "dealbreaker": null,
+   "newGrad": false,
+   "usage": {
+    "tokensIn": 886,
+    "tokensOut": 671,
+    "costUsd": 0.0004241
+   },
+   "error": null
+  },
+  {
+   "case": "n3",
+   "posting": "ugrad",
+   "run": 2,
+   "fit": 38,
+   "track": "Full-time",
+   "why": "The posting's process-mapping and cross-team change work matches the candidate's record of cutting cast-housing lead time from 16 to 9 weeks and leading weekly readiness reviews with engineering and manufacturing.",
+   "gap": "The candidate lists no SQL or dashboard/data-analysis experience, the role is in payments rather than the hardware sector the candidate says they want, and their nine years of senior sourcing experience is well above an analyst role.",
+   "dealbreaker": null,
+   "newGrad": true,
+   "usage": {
+    "tokensIn": 1924,
+    "tokensOut": 730,
+    "costUsd": 0.0005574
+   },
+   "error": null
+  }
+ ]
+}

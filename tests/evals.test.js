@@ -109,6 +109,20 @@ test("a hollow reason is not grounded, and one weak reason of six is allowed", (
   assert.equal(grounded(c, out, POSTINGS).pass, false);
 });
 
+test("the two counts added after the first run never change the score", () => {
+  const all = perfect();
+  all.n1.supply.dealbreaker = "Role is in Los Angeles, candidate wants New York";
+  all.n2.supply.dealbreaker = "Requires 7+ years in supply chain";
+  all.n1.ugrad.dealbreaker = "Open only to undergraduates";
+  all.n3.apm.why += " and her roadmap";
+  all.n4.apm.why += " where the other theme is heritage";
+  const g = gradeAll(CASES, POSTINGS, all);
+  assert.equal(g.total, 40);
+  assert.equal(g.barsRight, 2, "a wrong city is not the requirement the posting states");
+  assert.equal(g.gendered, 1, "only whole words count");
+  assert.equal(g.answers, 60);
+});
+
 test("repeats report how many fits stayed within 5 points", () => {
   const all = perfect();
   const again = { n1: ideal(byId("n1")) };

@@ -59,7 +59,7 @@ function grade(label) {
   const summary = [
     `# Eval results: ${label}`,
     "",
-    `${saved.calls.length} calls to ${saved.model} on ${saved.at.slice(0, 10)}, $${total.toFixed(4)} ($${(total / saved.calls.length).toFixed(5)} a call, ` +
+    `${saved.calls.length} calls to ${saved.model} on ${new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date(saved.at))}, $${total.toFixed(4)} ($${(total / saved.calls.length).toFixed(5)} a call, ` +
       `${mean(saved.calls, "tokensIn")} tokens in and ${mean(saved.calls, "tokensOut")} out on average). src/score.js version ${saved.prompt}.`,
     "",
     `**Score: ${g.total} of ${g.outOf}.** Grounded ${g.perRule.grounded} of 10, dealbreakers ${g.perRule.dealbreakers} of 10, ` +
@@ -67,6 +67,9 @@ function grade(label) {
     "",
     `Dealbreakers caught: ${g.barsCaught} of ${g.barsExpected}. False dealbreakers: ${g.falseBars} of ${g.clearPairs} pairs. ` +
       `Repeats within 5 points: ${g.repeats.steady} of ${g.repeats.pairs} (largest move ${g.repeats.largest}).`,
+    "",
+    `Added after the first run: ${g.barsRight} of ${g.barsExpected} dealbreakers name the requirement the posting states. ` +
+      `${g.gendered} of ${g.answers} answers call the person he or she, which no resume says.`,
     "",
     "| Input | Kind | Grounded | Dealbreakers | Ranking | Honest |",
     "| --- | --- | --- | --- | --- | --- |",

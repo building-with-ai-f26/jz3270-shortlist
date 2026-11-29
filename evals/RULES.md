@@ -15,9 +15,18 @@ A person passes a rule or fails it, so the scorecard is out of 40 (10 people, 4 
 
 **Repeatability, counted separately:** two people (n1 and n3) are scored twice, and each fit should move by 5 points or less.
 
+## Added after the first run (Nov 28)
+
+Reading the first answers showed two things the rules miss. Both are now counted and shown next to the score. Neither changes the score out of 40, the expected answers or the rules.
+
+- **The right dealbreaker:** rule 2 counts any dealbreaker, and all five "caught" on the supply chain posting were about the city, not the seven years it asks for. The new count takes only dealbreakers that name the stated requirement.
+- **Made-up gender:** some answers call the person he or she. No resume in the set says.
+
 ## Known limits
 
 - The postings are fictional so the right answer is known. Real postings are messier, which is what the outside reviewer and the live board are for.
 - Rule 1 looks for words, so a good reason that says it another way can fail, and a hollow reason that uses the right word can pass. The results file prints every reason so a person can check.
+- Rule 1's word lists turned out too narrow: several reasons it failed in the first run read as specific and true. A change in that column needs a person to read the reasons, and a fix that only repeats the right words should not count as better.
+- The same question can come back with a different fit (in the first run, up to 20 points apart), so a small change between two runs may be noise.
 - Ten people and six postings is a small set. One flipped answer moves the total by 2.5 points.
 - The same person wrote the test and the fixes. Fixing the prompt to the test rather than to the problem is a risk, so the fixes should make sense without it.
