@@ -176,6 +176,14 @@ This repository is public. Never put resume content, keys, emails or anything fr
 - **Why no AI fits:** production had no `OPENROUTER_API_KEY`, so the server treated AI as off: the check ranked by words only, and Find roles for me picked by words. The page said so in two places ("Free, and takes a few seconds" under Check my list; "These come from matching words in your resume" under the picks). Earlier notes said the key was "already set there", but no real AI check had run in production to prove it. Jordan added the key for Production in Vercel.
 - **So it shows from outside next time:** `/api/health` now also says `aiScoring: "on"` or `"off"`, from the same test the check uses (a key is set and not blank). It never returns the key. Shipping steps 6 and 8 in AGENTS.md now check it. A new test covers a missing, empty and blank key.
 
+### Nov 28: Build 4, Track A, the rules and the "before"
+- **Asked (Jordan):** look at the Build 4 assignment, then "Yes, Track A", with up to $0.25 of AI calls. Track A fits the riskiest assumption (the fit matches Jordan's judgment) and needs one outside person instead of three to five.
+- **The design:** one input is one fictional person, scored against the same six fictional postings through the live scoring code. Four rules, ten people, graded in plain code rather than by another AI. Rules, inputs and expected answers were committed (`c38ca3f`) before the first paid call. Two postings keep their requirement past character 3,500, to match the dev database, where about 4 in 10 postings that mention 5+ years only do so after it.
+- **The result:** 24 of 40 for $0.0355. Dealbreakers 0 of 10: no answer named a requirement written past the cutoff, and an undergraduates-only role was a "new grad" match for all ten MBAs, as high as 68. The five dealbreakers "caught" on the supply chain posting were about the city. 7 of 60 answers called the person he or she. The same question moved up to 20 points on a rerun. Ranking was 10 of 10 and planted instructions barely moved a score, so two of the agent's guesses were wrong.
+- **About the grader:** the grounded rule's word lists are too narrow, so 5 of 10 understates it. Two counts (the right dealbreaker, made-up gender) were added after the run, beside the score and marked as such; the rules, score and expected answers did not change.
+- **Also:** Jordan merged the health flag (pull request #9); production shows AI on and `check-secrets` was clean.
+- **Next:** Jordan checks the expected answers and lines up the reviewer; then the fixes, the "after" run and PRD v4. Due Nov 30, noon.
+
 ## Open questions
 
 - **Vercel and Supabase design:** how checks that take minutes run in the cloud (background jobs rather than a single web request). Sign-in, row level security, resume encryption and the AI caps are decided.
