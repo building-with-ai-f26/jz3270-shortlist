@@ -190,6 +190,13 @@ This repository is public. Never put resume content, keys, emails or anything fr
 - **A flaky check:** `check-hosted` failed 1 of 49 once and the failed line was not captured; four runs after it passed 49 of 49, so it looks like timing, but the cause is not known.
 - **Next:** preview, merge (Jordan's yes, since it raises AI cost and rescores every board once), outside reviewer, PRD v4 and the log. Due Nov 30, noon.
 
+### Nov 30: Build 4, the outside review and the Product Page
+- **Live:** the fixes merged on Nov 28 (pull request #10, merge `643860c`); production showed AI on and `check-secrets` was clean.
+- **Jordan's first live check with the new scoring:** about 1 minute, 90 new roles, $0.087 (about $0.001 a role, as estimated), 209 of 300 roles left.
+- **Outside review (Nov 30, a Class of 2028 MBA candidate who was a product manager):** likes the design and the progress bar, says the AI seems to work really well and prefers it over keyword search; the "2027 and new grad" column does not apply to them. Next step: let each person set their graduation year (not built).
+- **Spend:** OpenRouter's total is $1.24. Its Nov 28 bar (about $0.14) matches the evals alone, so it shows no paid preview check that day; Nov 30 is about $0.17. Build 3 was logged as $0.18 and its days add up to about $0.31 (Nov 17 and 19), so the page now says so.
+- **The Product Page** was drafted on Nov 28 and saved on Nov 30: the Nov 29 scheduled save did not run in time. Jordan spent 5 hours on Build 4.
+
 ## Open questions
 
 - **Vercel and Supabase design:** how checks that take minutes run in the cloud (background jobs rather than a single web request). Sign-in, row level security, resume encryption and the AI caps are decided.
