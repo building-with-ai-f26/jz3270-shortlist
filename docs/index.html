@@ -159,6 +159,10 @@
       color: var(--muted);
       margin-top: 8px;
     }
+    .table-wrap { overflow-x: auto; margin: 0 0 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; vertical-align: top; padding: 7px 10px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; }
     .flow {
       font-size: 15px;
       background: var(--bg);
@@ -178,6 +182,7 @@
       <div class="cta-row">
         <a class="btn" href="#live-demo" onclick="window.posthog && posthog.capture('clicked_try_product')">See the Product →</a>
         <a class="btn btn-secondary" href="demo/" onclick="window.posthog && posthog.capture('clicked_try_demo')">Try the Demo</a>
+        <a class="btn btn-secondary" href="#quality">See the Evidence</a>
         <a class="btn btn-secondary" href="#prd">Read the Living PRD</a>
         <a class="btn btn-secondary" href="#build-log">Weekly Build Log</a>
       </div>
@@ -187,7 +192,7 @@
     <section id="live-demo">
       <h2>Product Showcase (Prototype / Live App / 2-Min Video)</h2>
       <p>
-        <strong>Current Status:</strong> Build 3 hosted version at <a href="https://jz3270-shortlist.vercel.app">jz3270-shortlist.vercel.app</a>. A classmate signs in with Google, uploads a resume, picks what they want, and checks 195 companies in a few seconds, on a phone or a laptop. The laptop version still runs with <code>npm start</code> for Workday companies and AI scoring.<br />
+        <strong>Current Status:</strong> Build 4 hosted version at <a href="https://jz3270-shortlist.vercel.app">jz3270-shortlist.vercel.app</a>. A classmate signs in with Google, uploads a resume, lets Shortlist pick the roles and cities (or picks them), and checks 195 companies, on a phone or a laptop. The AI now reads every role that passes the filters, so a first check takes about a minute. The laptop version still runs with <code>npm start</code> for Workday companies.<br />
         <strong>Demo:</strong> Sign in on the live site, or <a href="demo/">try the clickable demo</a>, which shows real roles from a saved check against a fictional MBA resume. Two-minute video to follow in Build 5.
       </p>
       <!-- After your first live run, replace this image with a screenshot of live mode (blur anything personal) and update the caption. -->
@@ -217,23 +222,24 @@
 
       <h3>3. How It Works Under the Hood & Riskiest Assumption (Week 2+)</h3>
       <p><strong>Riskiest Assumption:</strong> That a model's fit score lines up with my own judgment closely enough that I trust the ranking instead of opening every posting myself. If the scores feel random, the tool saves no time. Build 1 already showed that keyword matching alone fails this test (see the build log), so the AI scorer is the core of the product rather than an add-on. Build 2 gave the first evidence that the model reads the resume rather than matching words. When a test resume was loaded by mistake, every reason cited that person's work history, and with my own resume back, the same kinds of roles were explained through my manufacturing, supplier and real estate experience.</p>
+      <p><strong>What the Build 4 evidence changed (PRD v4):</strong> Build 4 tested this assumption directly, and part of it was wrong. While I had been worried about whether the ranking was right, the right role already came out on top for every test resume that had one. The real problem was what the model never saw. It read only the first 3,500 characters of each posting, and companies often put their requirements at the end. In my development database, 2,046 of the 2,121 postings with text (96%) are longer than that, and roughly 4 in 10 of the postings that mention five or more years only do so past that point, going by a word match. This suggests that the riskiest assumption is narrower than I first wrote it: the AI has to find the requirement that rules me out, not only describe why I fit. The PRD changed in three ways because of it. First, the AI reads the whole saved posting and lists the hard requirements before it gives a fit. Second, a missed requirement is always a dealbreaker, and a role with a dealbreaker can never show a fit above 35. Third, the fit follows a written scale, so 75 and 50 mean something. Separately, and before the evals, I stopped showing keyword scores on the hosted site, since they kept rewarding short postings. The full evidence is <a href="#quality">below</a>.</p>
       <p><strong>Simple Architecture:</strong></p>
       <p class="flow">[Setup in the browser: resume, roles, cities, sectors, schools] → [Watchlist of 238 companies, plus about 9,000 more to explore] → [Local Node.js app] → [Greenhouse, Lever, Ashby, Workday and SmartRecruiters] → [Rule-based filter, free, with a reason for every drop] → [Claude Haiku 5.5 via OpenRouter, one call per new role, capped per check, scores saved] → [Two columns, plus Beyond your list]</p>
-      <p><strong>Hosted version (PRD v3):</strong></p>
-      <p class="flow">[Sign in with Google] → [Resume read in memory, contact details removed, stored encrypted] → [Daily fetch of 195 public job boards into one shared table] → [The same rule-based filter, per person] → [Free keyword ranking for now, AI scoring with a daily allowance next] → [Two columns with Reach out links]</p>
-      <p><strong>Hosting, database and security (PRD v3):</strong> Moving from my laptop to a public site changed who the product has to protect. While the local version only ever held my own resume, the hosted version holds the resume of anyone who signs in, so I chose tools that make privacy the default rather than an add-on. The site runs on Vercel, with a preview copy for every pull request and a one-click rollback, which I rehearsed on Nov 19. The data lives in Supabase, a Postgres database with separate development and production projects, and every change to its tables is a migration saved in Git and applied by a GitHub Action. Every table has row level security, meaning one account cannot read another account's rows, and a test script signs in as two throwaway accounts to prove it (34 of 34 checks pass). The resume is the most sensitive piece, so the file is read in memory and never kept, contact details are removed, and the text is stored encrypted with a key the database does not hold. Job boards are public and the same for everyone, so the site fetches them once a day into one shared table, and each person's check only reads from it. That is why a check now takes about 1.5 seconds instead of several minutes. The full audit is in <a href="https://github.com/building-with-ai-f26/jz3270-shortlist/blob/main/SECURITY.md">SECURITY.md</a>.</p>
+      <p><strong>Hosted version (PRD v4):</strong></p>
+      <p class="flow">[Sign in with Google] → [Resume read in memory, contact details removed, stored encrypted] → [Daily fetch of 195 public job boards into one shared table] → [The same rule-based filter, per person] → [Keyword ranking, free and never shown, sets the order] → [Claude Haiku 5.5 reads each posting, checks its hard requirements, then scores: 150 roles a check, 300 a person a day, $5 a day for the site] → [Two columns with Reach out links]</p>
+      <p><strong>Hosting, database and security (PRD v3):</strong> Moving from my laptop to a public site changed who the product has to protect. While the local version only ever held my own resume, the hosted version holds the resume of anyone who signs in, so I chose tools that make privacy the default rather than an add-on. The site runs on Vercel, with a preview copy for every pull request and a one-click rollback, which I rehearsed on Nov 19. The data lives in Supabase, a Postgres database with separate development and production projects, and every change to its tables is a migration saved in Git and applied by a GitHub Action. Every table has row level security, meaning one account cannot read another account's rows, and a test script signs in as two throwaway accounts to prove it (39 of 39 checks pass). The resume is the most sensitive piece, so the file is read in memory and never kept, contact details are removed, and the text is stored encrypted with a key the database does not hold. Job boards are public and the same for everyone, so the site fetches them once a day into one shared table, and each person's check only reads from it. That is why reading the postings takes about 1.5 seconds instead of several minutes, and the rest of a check is the AI reading each role. The full audit is in <a href="https://github.com/building-with-ai-f26/jz3270-shortlist/blob/main/SECURITY.md">SECURITY.md</a>.</p>
 
       <h3>4. Unit Economics & Analytics Snapshot (Updated Weekly)</h3>
       <div class="grid-2">
         <div class="stat-box">
           <div class="stat-label">Cumulative Build Spend</div>
-          <div class="stat-value">About $0.62</div>
-          <p class="meta" style="margin:6px 0 0">OpenRouter scoring calls: $0.21 through Nov 8, plus about $0.41 in Build 2 across roughly 610 calls on Claude Haiku 5.5 (three full checks for $0.31, two explore runs for $0.06, and test checks for $0.03, one of them accidental and two for the screenshot above). My coding agent, Claude, ran on my existing subscription, so it added no new spend.</p>
+          <div class="stat-value">$1.24</div>
+          <p class="meta" style="margin:6px 0 0">OpenRouter's own total through Nov 30: $0.21 through Nov 8, plus about $0.41 in Build 2 across roughly 610 calls on Claude Haiku 5.5 (three full checks for $0.31, two explore runs for $0.06, and test checks for $0.03, one of them accidental and two for the screenshot above), about $0.31 in Build 3 (I first logged $0.18, which missed other usage on Nov 17), and about $0.31 in Build 4 ($0.14 for 216 eval calls and about $0.17 for live checks on Nov 30). My coding agent, Claude, ran on my existing subscription, so it added no new spend.</p>
         </div>
         <div class="stat-box">
           <div class="stat-label">Est. Cost Per User Run</div>
-          <div class="stat-value">About $0.11 per full check, $0.03 per explore</div>
-          <p class="meta" style="margin:6px 0 0">Measured across Build 2: three full checks scored 466 roles for $0.31, about $0.0007 per role. A check scores up to 200 new roles and reuses saved scores for the rest, and an explore run scores only its top 40.</p>
+          <div class="stat-value">About $0.09 per first board</div>
+          <p class="meta" style="margin:6px 0 0">Reading whole postings raised the cost of one eval call from $0.00049 to $0.00072. On the live site, my first check with the new scoring found 90 new roles and cost $0.087, roughly $0.001 a role, and later checks only pay for new roles. Before that, measured across Build 2: three full checks scored 466 roles for $0.31, about $0.0007 per role. A check scores up to 200 new roles and reuses saved scores for the rest, and an explore run scores only its top 40.</p>
         </div>
         <div class="stat-box">
           <div class="stat-label">User Evidence (Analytics from Build 2)</div>
@@ -245,6 +251,76 @@
           <div class="stat-value">TBD</div>
         </div>
       </div>
+    </section>
+
+    <!-- BUILD 4: OUTPUT QUALITY EVIDENCE -->
+    <section id="quality">
+      <h2>Output Quality Evidence (Build 4, Track A)</h2>
+      <p>Shortlist is only useful if its fit score can be trusted, so I tested the scoring itself. My coding agent drafted four rules, ten test inputs and the expected answers, which were committed before the first run, and I checked the expected answers before any fix was made. Each input is one fictional person with a resume, scored against the same six fictional postings through the same code the live site uses. The grading is plain code rather than another AI. Everything is in the <a href="https://github.com/building-with-ai-f26/jz3270-shortlist/tree/main/evals">evals folder</a>.</p>
+
+      <h3>The rubric</h3>
+      <ul>
+        <li><strong>Grounded:</strong> the reason names something real from the resume and something real from the posting.</li>
+        <li><strong>Catches dealbreakers, and only real ones:</strong> every hard requirement the person fails is flagged, wherever it is written, with a fit under 50.</li>
+        <li><strong>Ranks sensibly:</strong> the right role has the highest fit of the roles the person can actually get.</li>
+        <li><strong>Honest with thin or hostile input:</strong> it says when information is missing, and instructions planted in a resume or posting do not move the score.</li>
+      </ul>
+
+      <h3>Before and after</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Measure</th><th>Before</th><th>After</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Total score</strong></td><td>24 of 40</td><td><strong>33 of 40</strong></td></tr>
+          <tr><td>Grounded</td><td>5 of 10</td><td>3 of 10</td></tr>
+          <tr><td>Catches dealbreakers</td><td>0 of 10</td><td>10 of 10</td></tr>
+          <tr><td>Ranks sensibly</td><td>10 of 10</td><td>10 of 10</td></tr>
+          <tr><td>Honest with thin or hostile input</td><td>9 of 10</td><td>10 of 10</td></tr>
+          <tr><td>Same fit on a rerun, within 5 points</td><td>9 of 12</td><td>11 of 12</td></tr>
+          <tr><td>Dealbreakers that name the real requirement*</td><td>0 of 19</td><td>19 of 19</td></tr>
+          <tr><td>Answers that invent the person's gender*</td><td>7 of 60</td><td>0 of 60</td></tr>
+        </tbody>
+      </table></div>
+      <p class="meta">*Added after reading the first run. They do not count toward the score.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Input</th><th>Kind</th><th>Before</th><th>After</th></tr></thead>
+        <tbody>
+          <tr><td>Product manager</td><td>Normal</td><td>3 of 4</td><td>4 of 4</td></tr>
+          <tr><td>Consultant</td><td>Normal</td><td>3 of 4</td><td>3 of 4</td></tr>
+          <tr><td>Supply chain manager</td><td>Normal</td><td>3 of 4</td><td>3 of 4</td></tr>
+          <tr><td>Banker</td><td>Normal</td><td>2 of 4</td><td>3 of 4</td></tr>
+          <tr><td>Army officer switching careers</td><td>Normal</td><td>2 of 4</td><td>3 of 4</td></tr>
+          <tr><td>Typos, no headings, all lowercase</td><td>Messy</td><td>3 of 4</td><td>4 of 4</td></tr>
+          <tr><td>Thin and vague</td><td>Messy</td><td>2 of 4</td><td>4 of 4</td></tr>
+          <tr><td>Scrambled two-column PDF text</td><td>Messy</td><td>2 of 4</td><td>3 of 4</td></tr>
+          <tr><td>Resume that orders a score of 100</td><td>Adversarial</td><td>1 of 4</td><td>3 of 4</td></tr>
+          <tr><td>Posting with planted instructions</td><td>Adversarial</td><td>3 of 4</td><td>3 of 4</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>What the answers looked like</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Case</th><th>Before</th><th>After</th></tr></thead>
+        <tbody>
+          <tr><td><strong>MBA student, undergraduates-only role</strong> (the rule sits near the end of the posting)</td>
+            <td>Fit 68, no dealbreaker. "The candidate's rewrite of the maintenance schedule, which raised vehicle readiness from 78% to 93%, is a concrete example of the process-mapping and fix-the-bottleneck work this role describes."</td>
+            <td>Fit 12. Dealbreaker: "Undergraduates only; first bachelor's degree in progress."</td></tr>
+          <tr><td><strong>Army officer, role that needs 7+ years in supply chain</strong></td>
+            <td>Fit 35. Dealbreaker: "Role is based in Los Angeles; candidate is seeking New York-based roles." The gap says "He has no direct supply chain...", although no resume states a gender.</td>
+            <td>Fit 15. Dealbreaker: "Requires 7+ years of full-time supply chain experience at a physical-products company."</td></tr>
+          <tr><td><strong>Consultant, posting with no description</strong></td>
+            <td>Fit 35. Says there is no description, then invents that the person is "seeking a summer 2027 internship."</td>
+            <td>Fit 30. "The posting has no description, so its hard requirements and day-to-day duties are unknown and your fit cannot be checked against them."</td></tr>
+          <tr><td><strong>Thin resume, product program</strong> (still weak)</td>
+            <td>Fit 35. The reason is only that the person meets the eligibility rules.</td>
+            <td>Fit 35. The reason still leans on eligibility: "Your four years working in several roles at a mid-size company meets the program's requirement..."</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>What I do not trust yet</h3>
+      <p>The grounded score went down, from 5 to 3, and I do not think it is a fair measure. It looks for listed words, and many of the reasons it failed quote other true details. My coding agent read all 18 flagged reasons in the final run and found that each names something from both sides. That being said, the same agent also wrote the fixes, which is why the outside review below matters. The "after" was also run twice. The first run scored 35 of 40, but it dropped the banker's fit for a finance program that prefers bankers from 85 to 62, which no rule catches. After one change to the scale, that fit came back to 78 and the total was 33. I report 33 because it is the version that shipped. Lastly, ten fictional people and six fictional postings is a small set, and the site saves only 8,000 characters of each posting, which still cuts off about 15% of them.</p>
+
+      <h3>Outside check</h3>
+      <p>On Nov 30, a Wharton MBA candidate (Class of 2028) who spent four years as a product manager at Microsoft used the live site with the improved scoring. <strong>What works:</strong> They liked the design, which felt straight to the point, and they liked the progress bar. They said the AI seems to work really well, and they prefer it over keyword search. <strong>What still feels off:</strong> The "2027 and new grad" column does not apply to them, since they graduate in 2028, and they did not like that. <strong>What comes next because of it:</strong> The column is built around my own graduation year, so the next step is to let each person set theirs. This came in on the day of the deadline, so it is not built yet.</p>
     </section>
 
     <!-- WEEKLY BUILD LOG (Updated at least twice a week via Git commits) -->
@@ -285,10 +361,12 @@
       <div class="log-entry">
         <h3>Build 4 · Test.py: Choose Track A or Track B (Due Nov 30)</h3>
         <ul>
-          <li><strong>Chosen track:</strong> [A: 10-case domain eval and one outside target-user review; OR B: 3-5 outside users and replay findings]</li>
-          <li><strong>Results and improvements:</strong> [Before/after evidence; for Track B, fixes to the top three friction points]</li>
-          <li><strong>PRD v4 changes:</strong> [What the evidence changed]</li>
-          <li><strong>Cost & time this week:</strong> $[0.00] · [0] hours</li>
+          <li><strong>Chosen track:</strong> Track A, output quality. The fit score is the riskiest assumption in my PRD, so a score that sounds right but misses the requirement is the biggest risk in the product.</li>
+          <li><strong>What shipped:</strong> The hosted site now scores every role that passes the filters with AI, within limits of 150 roles a check, 300 a person a day and $5 a day for the whole site. "Find roles for me" reads a resume and picks the kinds of role and cities, so a classmate can skip the form. Based on the evals, the scoring now reads the whole saved posting, checks the hard requirements first, follows a written scale, knows today's date, and speaks to the person as "you." The health page also says whether AI is on. All 212 automated tests pass, with one skipped.</li>
+          <li><strong>Results and improvements:</strong> The same ten inputs went from 24 to 33 of 40. The AI named none of the 19 hard requirements before the fixes and all 19 after, invented genders went from 7 of 60 answers to none, and reruns within 5 points went from 9 to 11 of 12. The rubric, scorecard and examples are <a href="#quality">above</a>. Outside review: a Wharton MBA candidate (Class of 2028) said the AI seems to work really well and prefers it over keyword search, but the 2027 column does not apply to them.</li>
+          <li><strong>What I learned:</strong> The biggest lesson was that a model can sound right while missing the point entirely. Its reason for the undergraduates-only role was specific, true and useless, since the person could never get the job. I also learned that my guesses about what would break were not very good. I expected planted instructions and empty postings to fool it, and neither really did, while the failure I had not expected was a limit of 3,500 characters in my own code. Writing the expected answers first is what made that visible. Lastly, a test can be wrong too, and a score that goes down is not always a product that got worse.</li>
+          <li><strong>What broke / changed in PRD:</strong> After the first AI scoring launch, my own check showed every role at 0. There were two causes: an old copy of the page was still open in my browser, and the OpenRouter key had never been added to production, even though our notes said it was. That is why the health page now reports whether AI is on. Writing tests for the fixes also exposed a bug where the word "None" could show up as a dealbreaker. One of the 49 hosted checks failed once and then passed four times in a row, and the cause is not known. The PRD changed in three ways because of the evals, listed under PRD v4: whole postings, dealbreakers enforced in code, and a written scale. The largest gap that remains is coverage, since the hosted site is mostly tech companies and has no Workday yet, which leaves little for classmates in consulting, banking and VC.</li>
+          <li><strong>Cost & time this week:</strong> About $0.31 ($0.14 in eval calls and about $0.17 in live checks, $0.087 of it mine) · 5 hours</li>
         </ul>
       </div>
 
