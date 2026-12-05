@@ -370,6 +370,9 @@ A full screen ink veil at 92 percent with a 2px dashed paper frame and the messa
 ### Dials (Tune your ranking)
 A folded paper panel like Filtered out. Inside, each group has an uppercase label over a hairline. Each dial is one row: the name in bold with a caption below, a range slider in ink (left is less, right is more, with the two ends named in caption type under the track), and the points in display type at the right ("Off", "+10", "-5"). On phones the points move up beside the name and the slider takes the full width. A changed card adds one caption line of math under its meta line, and its tile unit reads "score" instead of "fit".
 
+### Companies you add
+Under step 2's summary, after a soft hairline: a small bold label with the count in caption type ("(3 of 25)"), one line of help, then the careers link field, an optional name field and an outline Add button in one row (stacked on phones). Each added company is a row on a soft hairline: the name in bold, the job system and date in caption type, and Remove as an underlined link at the right.
+
 ### Motion
 Transitions run 140ms to 180ms on cubic-bezier(0.16, 1, 0.3, 1). After a check, strips settle up 6px; new strips drop in from above with a brief Lift. All of this is skipped when the user prefers reduced motion.
 

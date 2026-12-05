@@ -266,6 +266,13 @@ This repository is public. Never put resume content, keys, emails or anything fr
 - **Decided:** the first-column dial takes its name from what the person is recruiting for ("MBA summer internships" or "2027 and new grad"), so `yourScore` now reads that label from its context, and the laptop app keeps its own. Saving waits until a slider stops for about a second, and the server keeps saves 2 seconds apart, like What you want. Dials never change the AI prompt, so nothing is paid twice.
 - **Checked:** 246 tests (one skipped), `check-hosted` 61 of 61 on dev (fake AI, $0), and the panel in the browser at desktop and phone width with a throwaway dev account, deleted after.
 
+### Dec 5: Add a company from its careers link (step 5), live
+- **Asked:** "Yes, start it" (step 5, with its one migration), after the dials went live (pull request #22).
+- **Built** (branch `cloud/add-company`): "Companies you add" in step 2, `api/watchlist.js`, `src/cloud/watchlist.js`, the check reading the person's own companies, and the daily fetch reading everyone's added companies. Plan in `AGENTS.md` section 8.
+- **Decided while building:** a name someone types stays on their own board, because Every company shows the shared postings to everyone; failed adds count toward the hourly limit and Remove keeps the row for an hour, so neither can be used to make the server fetch boards without limit; a check falls back to the sectors if the new columns are missing, so a release that lands a minute before its migration does not break checks.
+- **What happened:** the plan was for Jordan to open the pull request so its Action could add the columns to dev, then run the dev checks before merging. It was merged at once (pull request #23), so the migration reached production before any dev check. Everything passed when checked right after (68 of 68, 39 of 39, the browser, production health). Lesson for the next migration: say "open, don't merge" in the pull request title too.
+- **Found in the browser:** removing a company said its roles leave the board, which is wrong when the company is also in a chosen sector; now it just says it was removed (branch `docs/add-company-live`).
+
 ## Open questions
 
 - **Vercel and Supabase design:** how checks that take minutes run in the cloud (background jobs rather than a single web request). Sign-in, row level security, resume encryption and the AI caps are decided.
