@@ -3,6 +3,9 @@
 // turned into the same preferences the filter reads. Read as the person (row level security); saved by the server
 // only after every choice is checked, so the saved preferences are always ones this route built.
 //
+// { everyCompany: true } searches every company: every starter company plus the open directory's (about 10,000),
+// read by title in each check (src/cloud/check.js), so every sector is saved with it.
+//
 // POST /api/setup with { auto: true } is "Find roles for me": the server reads the resume, picks the kinds of role
 // and cities (src/cloud/picks.js: one AI question, or free word matching), and saves them with every sector and
 // AUTO_AGE_DAYS, keeping the school and "What I'm looking for". The reason for the picks goes back to the page but
@@ -10,6 +13,7 @@
 import { asUser, asServer, ok } from "../src/cloud/supabase.js";
 import { ROLE_FAMILIES, CITIES, AGE_CHOICES, STARTER_SECTORS, buildPreferences } from "../src/setup.js";
 import { hostedStarter } from "../src/cloud/postings.js";
+import { everyCompanyCount } from "../src/cloud/directory.js";
 import { checkPrefs } from "../src/cloud/check.js";
 import { RECRUITING, DEFAULT_RECRUITING } from "../src/filter.js";
 import { decryptResume, encryptionKey } from "../src/cloud/crypto.js";
@@ -30,7 +34,8 @@ function choices() {
     cities: Object.entries(CITIES).map(([key, c]) => ({ key, label: c.label })),
     ages: AGE_CHOICES,
     recruiting: Object.entries(RECRUITING).map(([key, r]) => ({ key, label: r.label })),
-    sectors: Object.entries(STARTER_SECTORS).map(([key, label]) => ({ key, label, companies: starter.filter((c) => c.sector === key).length }))
+    sectors: Object.entries(STARTER_SECTORS).map(([key, label]) => ({ key, label, companies: starter.filter((c) => c.sector === key).length })),
+    everyCompanies: everyCompanyCount()
   };
 }
 
@@ -55,6 +60,7 @@ export const GET = handle(async (request) => {
       roles: prefs.setup.roles || [],
       cities: prefs.setup.cities || [],
       sectors: prefs.setup.sectors || [],
+      everyCompany: Boolean(prefs.setup.everyCompany),
       maxAgeDays: prefs.maxAgeDays || 14,
       school: (prefs.networkSchools || [])[0] || "",
       lookingFor,
@@ -93,13 +99,15 @@ async function chooseForMe(user) {
   const prefs = buildPreferences({
     recruiting, roles: picks.roles, cities: picks.cities, maxAgeDays: AUTO_AGE_DAYS, schools: existing.networkSchools || [], scoring: "keywords"
   }, existing);
-  prefs.setup = { ...prefs.setup, sectors, auto: picks.by };
+  // A saved choice of every company is kept too.
+  const everyCompany = Boolean(existing.setup?.everyCompany);
+  prefs.setup = { ...prefs.setup, sectors, auto: picks.by, ...(everyCompany ? { everyCompany } : {}) };
   await savePrefs(user, prefs);
 
   return {
     saved: true,
-    companies: hostedStarter().length,
-    picked: { recruiting, roles: picks.roles, cities: picks.cities, sectors, maxAgeDays: AUTO_AGE_DAYS, school: (prefs.networkSchools || [])[0] || "", lookingFor, auto: picks.by },
+    companies: everyCompany ? everyCompanyCount() : hostedStarter().length,
+    picked: { recruiting, roles: picks.roles, cities: picks.cities, sectors, everyCompany, maxAgeDays: AUTO_AGE_DAYS, school: (prefs.networkSchools || [])[0] || "", lookingFor, auto: picks.by },
     chosen: { by: picks.by, why: picks.why, paused: picks.paused, costUsd: Number(picks.costUsd.toFixed(6)) },
     ai: await aiStatus(user).catch(() => null)
   };
@@ -109,8 +117,10 @@ export const POST = handle(async (request) => {
   const user = await requireUser(request);
   const body = await readJsonBody(request);
   if (body.auto === true) return json(await chooseForMe(user));
-  const sectors = [...new Set(Array.isArray(body.sectors) ? body.sectors : [])];
-  const unknown = sectors.filter((s) => !(s in STARTER_SECTORS));
+  if (body.everyCompany !== undefined && typeof body.everyCompany !== "boolean") throw new HttpError("Every company is a yes or a no.");
+  const everyCompany = body.everyCompany === true;
+  const sectors = everyCompany ? Object.keys(STARTER_SECTORS) : [...new Set(Array.isArray(body.sectors) ? body.sectors : [])];
+  const unknown = sectors.filter((s) => !Object.hasOwn(STARTER_SECTORS, s));
   if (unknown.length) throw new HttpError(`Unknown sector: ${unknown.join(", ")}`);
   if (!sectors.length) throw new HttpError("Pick at least one sector of companies.");
   const lookingFor = String(body.lookingFor || "").trim();
@@ -133,13 +143,13 @@ export const POST = handle(async (request) => {
   } catch (err) {
     throw new HttpError(err.message);
   }
-  prefs.setup = { ...prefs.setup, sectors };
+  prefs.setup = { ...prefs.setup, sectors, ...(everyCompany ? { everyCompany } : {}) };
   await savePrefs(user, prefs);
   if (lookingFor !== savedLookingFor) {
     await ok(await asServer("/rest/v1/profiles?on_conflict=user_id", {
       method: "POST", prefer: "resolution=merge-duplicates,return=minimal", body: { user_id: user.id, looking_for: lookingFor }
     }), "Saving what you are looking for");
   }
-  const companies = hostedStarter().filter((c) => sectors.includes(c.sector)).length;
+  const companies = everyCompany ? everyCompanyCount() : hostedStarter().filter((c) => sectors.includes(c.sector)).length;
   return json({ saved: true, companies });
 });

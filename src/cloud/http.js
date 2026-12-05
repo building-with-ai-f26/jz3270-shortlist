@@ -2,6 +2,7 @@
 // way of turning an error into an answer. Errors meant for the person (a status set on purpose) are shown as
 // they are; anything unexpected becomes a plain "try again" and its message goes only to the server log, which
 // never sees resume text.
+import crypto from "node:crypto";
 import { userFromRequest, NO_STORE } from "./supabase.js";
 
 export class HttpError extends Error {
@@ -14,6 +15,14 @@ export async function requireUser(request, opts) {
   const user = await userFromRequest(request, opts);
   if (!user) throw new HttpError("Sign in first.", 401);
   return user;
+}
+
+// Vercel's cron calls the shared fetches with "Authorization: Bearer <CRON_SECRET>"; any other caller is refused,
+// and a secret shorter than 16 characters counts as none.
+export function cronAuthorized(request, secret = process.env.CRON_SECRET || "") {
+  const sent = Buffer.from(request.headers.get("authorization") || "");
+  const expected = Buffer.from(`Bearer ${secret}`);
+  return secret.length >= 16 && sent.length === expected.length && crypto.timingSafeEqual(sent, expected);
 }
 
 // Reads a JSON body of at most maxBytes.

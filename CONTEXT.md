@@ -239,6 +239,16 @@ This repository is public. Never put resume content, keys, emails or anything fr
 - **To check before the repo rename:** on Nov 10 the repository name was kept because of the course naming rule and the submitted Product Page address. Confirm with the instructor that a new name is allowed.
 - **History keeps the old name:** dated entries, build logs, and the first migration, which must never be edited after it ran.
 
+### Dec 5: every company in the directory (step 4b)
+- **Asked:** "Yes let's start 4b" (Jordan first asked to expand the company list to "unlimited").
+- **Built** (branch `cloud/every-company`): an "Every company" choice in step 2, beside the sectors. It covers every starter company plus the 9,730 open-directory companies that are not starters (9,972 in all).
+  - **The fetch:** the directory is split into 24 slices by a hash of each board, and Vercel's cron fetches one slice every hour (20 minutes past), so every company is read once a day and each run stays small (380 to 429 companies, about 15 seconds from the laptop).
+  - **The check:** a check cannot name 10,000 boards, so with Every company it asks the database for open postings whose titles contain one of the person's title words and whose places contain one of their cities (or are blank). That search is never narrower than the filter, which then runs as usual. One more request counts the window, so what the search left out shows under Filtered out as "No target keyword in title, or a place not on your list".
+  - **The migration (one, approved with the step):** a trigram index on posting titles, so those "contains" searches do not read every posting. No table, row or privacy rule changes.
+- **Changed from the plan:** no business-side skip in the daily fetch. Every role is kept, so every drop keeps its reason, and the database search does the narrowing. If storage grows too large, the skip can come back with a count.
+- **AI caps unchanged:** keyword ranking picks which 150 roles the AI reads each check, as before.
+- **Checked:** 241 tests (one skipped) and `check-hosted` 58 of 58 on dev (fake AI, $0). The dev fill read all 24 slices in 502 seconds: 9,730 companies, 232,935 open roles, 69,720 from the last 30 days saved, 1,076 boards that did not answer. With 77,258 open roles on dev, an Every company check read 39,715 roles in the window and took 4 seconds.
+
 ## Open questions
 
 - **Vercel and Supabase design:** how checks that take minutes run in the cloud (background jobs rather than a single web request). Sign-in, row level security, resume encryption and the AI caps are decided.

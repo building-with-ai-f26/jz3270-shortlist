@@ -252,6 +252,22 @@ try {
   check("B can switch to a summer internship search, which keeps only internships", res.status === 200 &&
     bIntern?.setup?.recruiting === "internship-2027" && JSON.stringify(bIntern.tracks) === '["Internship"]', `HTTP ${res.status}`);
 
+  // Every company: B searches every starter company and the open directory's, read by title in one database search.
+  await new Promise((r) => setTimeout(r, 2100));
+  res = await site(b.token, "POST", "setup", { body: JSON.stringify({ everyCompany: true, roles: ["strategy", "product"], cities: ["newYork"], sectors: [], maxAgeDays: 14 }) });
+  const everySaved = await res.json();
+  check("B can search every company", res.status === 200 && everySaved.companies > 9000, `${everySaved.companies} companies`);
+  // The made-up "still running" check from earlier would refuse this one, so it is marked as ended first.
+  await rest("PATCH", `/rest/v1/runs?user_id=eq.${b.id}&summary->>status=eq.running`, { key: SECRET, body: { summary: { status: "failed" } } });
+  const everyStarted = Date.now();
+  res = await site(b.token, "POST", "check");
+  const every = await res.json();
+  const everySeconds = Math.round((Date.now() - everyStarted) / 1000);
+  check("an Every company check reads by title, and counts what the search left out", res.status === 200 && every.summary?.everyCompany === true &&
+    every.summary.found > every.summary.passedFilter && (every.droppedByReason || []).some((d) => /^No target keyword in title, or a place/.test(d.reason)),
+    res.status === 200 ? `${every.summary?.found?.toLocaleString("en-US")} roles in the window, ${every.summary?.passedFilter} passed, ${every.summary?.aiScoredThisRun} AI-scored, ${everySeconds} seconds`
+      : `HTTP ${res.status}: ${every.error}`);
+
   // The per-person rate limit (five checks in ten minutes, counted from rows written before any work) and one
   // check at a time.
   const burst = await Promise.all(Array.from({ length: 6 }, () => site(a.token, "POST", "check").then((r) => r.status)));

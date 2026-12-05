@@ -76,7 +76,7 @@
   // (everything not passed on) or one kind of decision as a list.
   let decisions = new Map();
   let view = "open";
-  let picks = { recruiting: "fulltime-2027", roles: new Set(), cities: new Set(), sectors: new Set(), age: 14 };
+  let picks = { recruiting: "fulltime-2027", roles: new Set(), cities: new Set(), sectors: new Set(), every: false, age: 14 };
 
   async function api(path, { method = "GET", body, headers = {} } = {}) {
     const isFile = body instanceof Blob;
@@ -175,14 +175,17 @@
 
   function loadPicks() {
     const p = setup.picked;
-    picks = { recruiting: p?.recruiting || "fulltime-2027", roles: new Set(p?.roles || []), cities: new Set(p?.cities || []), sectors: new Set(p?.sectors || []), age: p?.maxAgeDays || 14 };
+    picks = { recruiting: p?.recruiting || "fulltime-2027", roles: new Set(p?.roles || []), cities: new Set(p?.cities || []), sectors: new Set(p?.sectors || []), every: Boolean(p?.everyCompany), age: p?.maxAgeDays || 14 };
     $("school").value = p?.school || "";
     $("lookingFor").value = p?.lookingFor || "";
     editing = false;
   }
 
   const labelsOf = (list, keys) => list.filter((x) => keys.has(x.key)).map((x) => x.label);
-  const companiesPicked = () => setup.choices.sectors.filter((s) => picks.sectors.has(s.key)).reduce((n, s) => n + s.companies, 0);
+  // "Every company" covers every starter company and the open directory's.
+  const companiesPicked = () => (picks.every ? setup.choices.everyCompanies || 0
+    : setup.choices.sectors.filter((s) => picks.sectors.has(s.key)).reduce((n, s) => n + s.companies, 0));
+  const companiesText = () => companiesPicked().toLocaleString("en-US");
 
   // A chip toggles itself in place, so focus stays on it.
   function toggleChip(set, key) {
@@ -203,6 +206,10 @@
     $("roles").replaceChildren(...c.roles.map((r) => chip(r.label, picks.roles.has(r.key), toggleChip(picks.roles, r.key))));
     $("cities").replaceChildren(...c.cities.map((r) => chip(r.label, picks.cities.has(r.key), toggleChip(picks.cities, r.key))));
     $("sectors").replaceChildren(...c.sectors.map((s) => chip(s.label, picks.sectors.has(s.key), toggleChip(picks.sectors, s.key), String(s.companies))));
+    $("every").replaceChildren(chip("Every company", picks.every, (e) => {
+      picks.every = !picks.every;
+      e.currentTarget.setAttribute("aria-pressed", String(picks.every));
+    }, (c.everyCompanies || 0).toLocaleString("en-US")));
     $("ages").replaceChildren(...c.ages.map((a) => chip(`${a} days`, picks.age === a, (e) => {
       picks.age = a;
       for (const b of $("ages").children) b.setAttribute("aria-pressed", String(b === e.currentTarget));
@@ -228,7 +235,7 @@
         roles.length ? roles.join(", ") : "MBA roles of any kind",
         cities.length ? cities.join(", ") : "any city",
         `posted in the last ${picks.age} days`,
-        every ? `every sector (${companiesPicked()} companies)` : `${sectors.join(", ")} (${companiesPicked()} companies)`
+        picks.every ? `every company (${companiesText()})` : every ? `every sector (${companiesText()} companies)` : `${sectors.join(", ")} (${companiesText()} companies)`
       ].filter(Boolean).join(" · ");
       const by = setup.picked.auto;
       $("wantsBy").hidden = !by;
@@ -285,11 +292,11 @@
 
   async function saveWants(e) {
     e.preventDefault();
-    if (!picks.sectors.size) return toast("Pick at least one sector of companies.", true);
+    if (!picks.sectors.size && !picks.every) return toast("Pick at least one sector of companies, or every company.", true);
     $("saveWants").disabled = true;
     try {
       const body = {
-        recruiting: picks.recruiting, roles: [...picks.roles], cities: [...picks.cities], sectors: [...picks.sectors], maxAgeDays: picks.age,
+        recruiting: picks.recruiting, roles: [...picks.roles], cities: [...picks.cities], sectors: [...picks.sectors], everyCompany: picks.every, maxAgeDays: picks.age,
         school: $("school").value.trim(), lookingFor: $("lookingFor").value.trim()
       };
       const r = await api("/api/setup", { method: "POST", body });
@@ -298,7 +305,7 @@
       editing = false;
       renderWants();
       updateGo();
-      toast(`Saved. Your checks cover ${r.companies} companies.`);
+      toast(`Saved. Your checks cover ${Number(r.companies).toLocaleString("en-US")} companies.`);
     } catch (err) {
       toast(err.message, true);
     } finally {
@@ -315,7 +322,7 @@
       ? "Upload your resume first."
       : !setup?.picked
         ? "Find roles for me, or narrow it down yourself."
-        : `Covers ${companiesPicked()} companies' job boards. ${aiReady() ? (board ? "Only new roles get AI-scored, so later checks are quicker." : "The first check AI-scores every role that passes, in about a minute.") : "Takes a few seconds."}`;
+        : `Covers ${companiesText()} companies' job boards. ${aiReady() ? (board ? "Only new roles get AI-scored, so later checks are quicker." : "The first check AI-scores every role that passes, in about a minute.") : "Takes a few seconds."}`;
     renderAiLeft();
   }
 
@@ -348,7 +355,7 @@
   // the page asks for it every PROGRESS_MS, so a first check that AI-scores a hundred roles shows a count.
   const PROGRESS_MS = 1500;
   function showProgress(p) {
-    let text = `Reading today's roles from ${companiesPicked()} companies`;
+    let text = `Reading today's roles from ${companiesText()} companies`;
     let share = null;
     if (p?.total && (p.stage === "ai" || p.stage === "details")) {
       const done = Math.min(p.done, p.total);
