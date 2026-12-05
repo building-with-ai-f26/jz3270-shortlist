@@ -179,6 +179,23 @@
     .tracker-head h2 { margin: 0; font-family: var(--display); font-weight: 900; font-size: 30px; line-height: 1; text-transform: uppercase; }
     .tracker-list { margin: 0; padding: 0; list-style: none; }
     .tracker-list .role { border-top: 1px solid var(--rule-soft); margin-bottom: -1px; }
+    /* Tune your ranking: the dials, as sliders (left less, right more). Moving one re-ranks the board at once. */
+    details.tune { margin: 0 0 18px; padding: 14px 18px; background: var(--strip); border: 1px solid var(--rule); }
+    details.tune summary { font-weight: 700; cursor: pointer; }
+    .tune-state { font-weight: 400; color: var(--ink-2); }
+    details.tune > .note { margin: 10px 0 4px; }
+    .dial-group { margin: 18px 0 2px; font-family: var(--display); font-size: 17px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
+    .dial { display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, 280px) 56px; gap: 4px 18px; align-items: center; padding: 10px 0; border-top: 1px solid var(--rule-soft); }
+    .dial b { display: block; font-size: 15px; }
+    .dial small { display: block; font-size: 13px; color: var(--ink-2); }
+    .dial input[type="range"] { display: block; width: 100%; margin: 0; accent-color: var(--ink); cursor: pointer; }
+    .dial .scale { display: flex; justify-content: space-between; margin-top: 2px; font-size: 12px; color: var(--ink-3); }
+    .dial output { font-family: var(--display); font-size: 22px; font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; }
+    .dial.names { grid-template-columns: minmax(0, 1fr) minmax(180px, 354px); }
+    .dial.names input { margin: 0; min-height: 40px; }
+    .tune-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: 12px; font-size: 14px; }
+    .tune-foot span { color: var(--ink-2); }
+    .math { margin: -2px 0 8px; font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
     details.filtered { margin-top: 26px; padding: 14px 18px; background: var(--strip); border: 1px solid var(--rule); }
     details.filtered summary { font-weight: 700; cursor: pointer; }
     details.filtered ul { margin: 10px 0 0; padding-left: 20px; font-size: 14px; }
@@ -218,6 +235,9 @@
       .count b { font-size: 32px; }
       .role { grid-template-columns: 52px minmax(0, 1fr); gap: 12px; padding: 12px; }
       .fit { width: 52px; height: 52px; }
+      .dial, .dial.names { grid-template-columns: minmax(0, 1fr) 48px; }
+      .dial output { grid-row: 1; grid-column: 2; }
+      .dial .slider, .dial.names input { grid-column: 1 / -1; }
       .fit b { font-size: 28px; }
     }
     /* Under 480px the email is cut at 11 characters, so the logo, the email and Sign out fit a 360px phone. */
@@ -340,6 +360,12 @@
       <div class="counts" id="counts"></div>
       <p class="note" id="methodNote"></p>
       <div class="views chips" id="views" role="group" aria-label="Show on the board"></div>
+      <details class="tune" id="tune">
+        <summary>Tune your ranking <span class="tune-state" id="tuneState"></span></summary>
+        <p class="note">Your score is the AI fit plus these dials, at most 25 points either way. Moving a dial re-ranks the board at once. It costs nothing and never runs a check.</p>
+        <div id="dials"></div>
+        <div class="tune-foot"><button class="linkish" id="tuneReset" type="button">Reset the dials</button><span id="tuneSaved" role="status"></span></div>
+      </details>
       <section class="tracker" id="tracker" hidden aria-labelledby="trackerTitle">
         <div class="tracker-head">
           <h2 id="trackerTitle">Saved</h2>

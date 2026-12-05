@@ -259,6 +259,12 @@ This repository is public. Never put resume content, keys, emails or anything fr
 - **Found while checking:** the wider wordmark pushed Sign out off a 375 pixel phone when the email is long, so under 480 pixels the email is now cut at 11 characters.
 - **Then, with Jordan's yes ("Yes, add it there"):** the same tab icon on the Product Page (copies of the three icon files in `docs/`, kept equal to `site/` by a test), and on the laptop app and the static demo (the mark as an inline icon in `public/index.html`, which the demo is built from, replacing the old green bar icon).
 - **Not yet:** Google's consent screen logo (after Dec 7, since a new logo can send the branding back to review).
+- **Found the same day:** a Workday date test rounded days, so after 12:00 UTC it failed (on `main` too). Fixed on `site/logo` by counting whole days.
+### Dec 5: Tune your ranking on the hosted site (step 6)
+- **Asked:** "Great let's keep pushing forward, I think there is a lot we can finish before Monday." Jordan picked the dials first, and a read-only count of production postings (which this laptop cannot run, since it holds only dev keys; Jordan gets a SQL query instead).
+- **Built** (branch `cloud/dials`, stacked on `site/logo`): a folded "Tune your ranking" panel under the decision filters with the laptop app's dials as sliders, left less and right more (Jordan's Nov 19 idea). The page runs `src/yourscore.js` itself, copied to `site/vendor/` by the build, so the board re-ranks the moment a dial moves and each changed card shows its math. `api/scoring.js` reads and saves the dials through the laptop app's checks.
+- **Decided:** the first-column dial takes its name from what the person is recruiting for ("MBA summer internships" or "2027 and new grad"), so `yourScore` now reads that label from its context, and the laptop app keeps its own. Saving waits until a slider stops for about a second, and the server keeps saves 2 seconds apart, like What you want. Dials never change the AI prompt, so nothing is paid twice.
+- **Checked:** 246 tests (one skipped), `check-hosted` 61 of 61 on dev (fake AI, $0), and the panel in the browser at desktop and phone width with a throwaway dev account, deleted after.
 
 ## Open questions
 

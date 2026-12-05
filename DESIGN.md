@@ -367,6 +367,9 @@ A full screen ink veil at 92 percent with a 2px dashed paper frame and the messa
 - **Fields and school tokens:** paper fields with a hairline that turns ink on focus. Schools are ink tokens with a remove button.
 - **Save bar:** fixed to the bottom with a 3px ink top rule, a summary with a display numeral, and the Check my list button at 50px.
 
+### Dials (Tune your ranking)
+A folded paper panel like Filtered out. Inside, each group has an uppercase label over a hairline. Each dial is one row: the name in bold with a caption below, a range slider in ink (left is less, right is more, with the two ends named in caption type under the track), and the points in display type at the right ("Off", "+10", "-5"). On phones the points move up beside the name and the slider takes the full width. A changed card adds one caption line of math under its meta line, and its tile unit reads "score" instead of "fit".
+
 ### Motion
 Transitions run 140ms to 180ms on cubic-bezier(0.16, 1, 0.3, 1). After a check, strips settle up 6px; new strips drop in from above with a brief Lift. All of this is skipped when the user prefers reduced motion.
 

@@ -18,6 +18,7 @@ window.rolehopAnalytics = (() => {
     role_applied: [],
     role_passed: ["reason"],
     list_downloaded: [],
+    dials_saved: ["dials_on"],
     feedback_opened: ["from"],
     resume_removed: [],
     account_deleted: []

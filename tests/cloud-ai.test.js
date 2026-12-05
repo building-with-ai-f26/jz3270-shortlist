@@ -12,6 +12,7 @@ import { DEFAULT_MODEL } from "../src/score.js";
 import { POST as runCheck, GET as readCheck } from "../api/check.js";
 import { DELETE as removeResume } from "../api/resume.js";
 import { POST as saveSetup, GET as readSetup } from "../api/setup.js";
+import { POST as saveDials, GET as readDials } from "../api/scoring.js";
 import { picksFromWords, parsePicks, WHY_CHARS } from "../src/cloud/picks.js";
 import { STARTER_SECTORS } from "../src/setup.js";
 import { hostedStarter } from "../src/cloud/postings.js";
@@ -769,6 +770,45 @@ test("an Every company check asks the database by title and place, and counts wh
       assert.equal(latest.summary.companies, everyCompanyCount());
       assert.equal(latest.summary.found, POSTINGS.length + 1000, "found counts every role in the window");
       assert.deepEqual(latest.droppedByReason.find((d) => d.reason === LEFT_OUT), { reason: LEFT_OUT, count: 1000 });
+    });
+  });
+});
+
+// Tune your ranking (step 6): the hosted dials are the laptop app's, checked by its cleanWeights and run by its
+// yourScore in the page. Saving them costs nothing and starts nothing.
+test("the dials are saved only through the laptop app's checks, kept by What you want, and never start a check", async () => {
+  await withEnv(ENV, async () => {
+    const cloud = fakeCloud();
+    await withFetch(cloud.fake, async () => {
+      const dials = (body) => saveDials(signedIn("/api/scoring", { method: "POST", body: JSON.stringify(body) }));
+      const first = await (await readDials(signedIn("/api/scoring"))).json();
+      assert.deepEqual(first.weights, { roles: {}, size: 0, topCity: 0, seniority: 0, programs: 0, freshness: 0, dream: [], avoid: [] });
+      assert.equal(first.context.programs.label, "2027 and new grad", "the first column's name");
+
+      for (const bad of [{}, { weights: [] }, { weights: { size: 5 } }, { weights: { roles: { astronaut: 1 } } }, { weights: { dream: "Acme" } }]) {
+        assert.equal((await dials(bad)).status, 400, JSON.stringify(bad));
+      }
+      assert.equal(savedPrefs(cloud.db).weights, undefined, "nothing was saved");
+
+      const res = await dials({ weights: { roles: { strategy: 2 }, size: 1, freshness: 2, dream: [" Acme ", "Acme"], avoid: [] } });
+      assert.equal(res.status, 200, await res.clone().text());
+      assert.deepEqual(savedPrefs(cloud.db).weights, { roles: { strategy: 2 }, size: 1, topCity: 0, seniority: 0, programs: 0, freshness: 2, dream: ["Acme"], avoid: [] });
+      assert.equal(cloud.ai.length, 0, "no AI call");
+      assert.equal(cloud.db.runs.length, 0, "no check");
+      assert.deepEqual((await (await readDials(signedIn("/api/scoring"))).json()).weights.roles, { strategy: 2 });
+
+      const setup = await saveSetup(signedIn("/api/setup", { method: "POST", body: JSON.stringify({ recruiting: "internship-2027", roles: ["strategy"], cities: ["newYork"], sectors: ["ai"], maxAgeDays: 14 }) }));
+      assert.equal(setup.status, 200);
+      assert.deepEqual(savedPrefs(cloud.db).weights.roles, { strategy: 2 }, "saving What you want keeps the dials");
+      const after = await (await readDials(signedIn("/api/scoring"))).json();
+      assert.equal(after.context.programs.label, "MBA summer internships", "the first column follows what you recruit for");
+      assert.equal(after.context.programs.part, "MBA summer internship");
+      assert.equal(after.context.topCity.label, "New York");
+      assert.ok(after.context.families.find((f) => f.key === "strategy").chosen);
+
+      cloud.db.preferences[0].prefs = { weights: { size: 9 } };
+      assert.equal((await dials({ weights: { size: 1 } })).status, 400, "What you want comes first");
+      assert.equal((await (await readDials(signedIn("/api/scoring"))).json()).weights.size, 0, "damaged saved dials read as off");
     });
   });
 });

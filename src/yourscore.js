@@ -21,7 +21,8 @@ const hasWord = (text, phrase) => new RegExp(`(^|[^a-z0-9])${escapeRegex(phrase.
 const simple = (s) => String(s || "").toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]/g, "");
 
 // role: { fit, title, company, location, cohort, ageDays, id or ats }.
-// context: { families: [{ key, label, signals }], topCity: { label, words } }, built by the server from setup.
+// context: { families: [{ key, label, signals }], topCity: { label, words }, programs: { part } }, built by the
+// server from setup. programs.part names the first column's roles (the hosted site's follows what you recruit for).
 // Returns { score, parts }: score is null when the role has no fit, and parts explain every point.
 export function yourScore(role, weights = EMPTY_WEIGHTS, context = {}) {
   const w = { ...EMPTY_WEIGHTS, ...weights };
@@ -42,7 +43,7 @@ export function yourScore(role, weights = EMPTY_WEIGHTS, context = {}) {
     parts.push({ label: `In ${context.topCity.label}`, points: POINTS[w.topCity] });
   }
   if (w.seniority > 0 && SENIOR.test(role.title || "")) parts.push({ label: "Senior title", points: -POINTS[w.seniority] });
-  if (w.programs > 0 && role.cohort === "2027 grad") parts.push({ label: "2027 or new grad role", points: POINTS[w.programs] });
+  if (w.programs > 0 && role.cohort === "2027 grad") parts.push({ label: context.programs?.part || "2027 or new grad role", points: POINTS[w.programs] });
   if (w.freshness > 0 && typeof role.ageDays === "number" && role.ageDays <= 7) {
     parts.push({ label: role.ageDays <= 3 ? "Posted in the last 3 days" : "Posted this week", points: role.ageDays <= 3 ? POINTS[w.freshness] : Math.round(POINTS[w.freshness] / 2) });
   }
