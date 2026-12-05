@@ -301,7 +301,7 @@
       own.companies = own.companies.filter((x) => x.id !== c.id);
       renderWants();
       track("company_removed", {});
-      toast(`Removed ${c.company}. Its roles leave your board with your next check.`);
+      toast(`Removed ${c.company} from your list.`);
     } catch (err) {
       toast(err.message, true);
     }

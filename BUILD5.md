@@ -48,7 +48,7 @@ Record in a clean browser window (about 1280 by 800, no bookmarks bar, notificat
 | 0:40 to 0:50 | Check my list and the progress wheel (sped up) | One check reads up to 242 companies' boards, or almost 10,000 with Every company, and has the AI read every role that passes my filters. |
 | 0:50 to 1:20 | The board: the counts, a strong fit with its reason and gap, Open posting, a Reach out link, then Save, Applied, and Not for me with a reason | Each role says why it fits and what I am missing, and a requirement I cannot meet always counts against it. |
 | 1:20 to 1:30 | Saved, then Download spreadsheet, opened in Google Sheets | Everything I save or apply to becomes a list I can take anywhere. |
-| 1:30 to 1:50 | The eval scorecard (24 to 33 of 40), the PostHog funnel from the outside run, `npm test` and `check-hosted` 58 of 58 in the terminal | The AI was tested against ten made-up people with written answers, people other than me use the site, and 58 automated checks run the whole workflow and try to reach other people's data. |
-| 1:50 to 2:00 | rolehop.ai | Next comes adding any company from its careers link, so classmates can follow the firms they care about. |
+| 1:30 to 1:50 | The eval scorecard (24 to 33 of 40), the PostHog funnel from the outside run, `npm test` and `check-hosted` 68 of 68 in the terminal | The AI was tested against ten made-up people with written answers, people other than me use the site, and 68 automated checks run the whole workflow and try to reach other people's data. |
+| 1:50 to 2:00 | Companies you add: paste a Workday careers link, then rolehop.ai | And any company on Greenhouse, Lever, Ashby, Workday or SmartRecruiters can be added from its careers link, so classmates can follow the firms they care about. |
 
 Upload it unlisted (YouTube or Loom) and put the link in the Product Page's video line.
