@@ -248,6 +248,11 @@ This repository is public. Never put resume content, keys, emails or anything fr
 - **Changed from the plan:** no business-side skip in the daily fetch. Every role is kept, so every drop keeps its reason, and the database search does the narrowing. If storage grows too large, the skip can come back with a count.
 - **AI caps unchanged:** keyword ranking picks which 150 roles the AI reads each check, as before.
 - **Checked:** 241 tests (one skipped) and `check-hosted` 58 of 58 on dev (fake AI, $0). The dev fill read all 24 slices in 502 seconds: 9,730 companies, 232,935 open roles, 69,720 from the last 30 days saved, 1,076 boards that did not answer. With 77,258 open roles on dev, an Every company check read 39,715 roles in the window and took 4 seconds.
+### Dec 5: Workday, Rolehop names and Every company are live
+- **Merged:** pull requests #16 (feedback and Build 5), #17 (Workday and SmartRecruiters), #18 (Rolehop names and the README, with Jordan's yes on the diff) and #19 (Every company), merge `63f103d`. The migrations Action applied the title index to production.
+- **Checked in production:** `/api/health` shows `63f103d`, production and AI on; the hourly directory route refuses a request without the cron secret; the live page has the Every company choice; `check-secrets` clean.
+- **Waiting to see:** the first hourly directory slices, the first Workday fetch from Vercel's addresses, and a real Every company check.
+- **Video shot list:** `BUILD5.md` now says a check reads up to 242 companies (almost 10,000 with Every company), 58 automated checks, and that adding a company from its careers link comes next.
 
 ## Open questions
 
