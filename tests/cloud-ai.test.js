@@ -542,7 +542,7 @@ test("Find roles for me asks the model once, keeps only known picks, and saves t
         const prefs = savedPrefs(cloud.db);
         assert.ok(prefs.titleInclude.includes("Product Manager") && prefs.locations.includes("New York"), "built by buildPreferences, like the form");
         assert.ok(!prefs.titleExclude.includes("Product"), "the answer sets nothing but kinds of role and cities");
-        assert.deepEqual(prefs.setup, { roles: ["product", "strategy", "finance"], cities: ["newYork"], sectors: Object.keys(STARTER_SECTORS), auto: "ai" });
+        assert.deepEqual(prefs.setup, { roles: ["product", "strategy", "finance"], cities: ["newYork"], recruiting: "fulltime-2027", sectors: Object.keys(STARTER_SECTORS), auto: "ai" });
         assert.ok(!JSON.stringify(prefs).includes("Four years"), "the reason is not saved");
 
         assert.equal(mine(cloud.db).roles_scored, 1, "counts as 1 of the day's AI scores");

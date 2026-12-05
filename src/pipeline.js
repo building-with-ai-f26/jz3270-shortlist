@@ -81,6 +81,7 @@ export function reasonType(r = "") {
   if (r.startsWith("Location")) return "Location not on your list";
   if (r.startsWith("Posted")) return "Older than your max age";
   if (r.startsWith("No target keyword")) return "No target keyword in title";
+  if (/^For \d{4}, not /.test(r)) return "For another year";
   return r;
 }
 

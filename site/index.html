@@ -274,6 +274,7 @@
           </div>
         </div>
         <form id="wantsForm" novalidate>
+          <fieldset><legend>What you're recruiting for</legend><div class="chips" id="recruiting"></div></fieldset>
           <fieldset><legend>Kinds of role</legend><div class="chips" id="roles"></div></fieldset>
           <fieldset><legend>Cities</legend><div class="chips" id="cities"></div></fieldset>
           <fieldset><legend>Posted in the last</legend><div class="chips" id="ages"></div></fieldset>
@@ -303,13 +304,13 @@
       <p class="note" id="methodNote"></p>
       <div class="cols">
         <section class="col" aria-labelledby="gradTitle">
-          <h2 id="gradTitle">2027 and new grad <span id="gradCount"></span></h2>
-          <p>New grad, campus, MBA 2027 and rotational programs.</p>
+          <h2 id="gradTitle"><span id="gradLabel">2027 and new grad</span> <span id="gradCount"></span></h2>
+          <p id="gradNote">New grad, campus, MBA 2027 and rotational programs.</p>
           <div id="gradList"></div>
         </section>
         <section class="col" aria-labelledby="openTitle">
-          <h2 id="openTitle">Full-time, open now <span id="openCount"></span></h2>
-          <p>Other full-time roles that passed your filters.</p>
+          <h2 id="openTitle"><span id="openLabel">Full-time, open now</span> <span id="openCount"></span></h2>
+          <p id="openNote">Other full-time roles that passed your filters.</p>
           <div id="openList"></div>
         </section>
       </div>

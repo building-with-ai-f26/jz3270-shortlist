@@ -10,7 +10,7 @@
 //      time. When either is used up, or the server has no key, the rest wait for a later check.
 // The board shows AI fits; a role without one yet is listed after them, in keyword order, with no number.
 // While a check runs, its row in runs says how far it has got, for the page's cover screen (checkProgress).
-import { runFilter, prefilter, classifyCohort, COHORTS } from "../filter.js";
+import { runFilter, prefilter, classifyCohort, recruitingOf, COHORTS } from "../filter.js";
 import { scoreAll, DEFAULT_MODEL } from "../score.js";
 import { fillDetails } from "../sources.js";
 import { peopleLinks } from "../people.js";
@@ -221,6 +221,9 @@ async function check(user, { env, fetchImpl, now, clock, progress }) {
   const started = clock();
   const { profile, prefs, lastRunAt } = await readInputs(user, { env, fetchImpl });
   const boards = boardsFor(prefs);
+  // What they are recruiting for decides the columns. The model's new-grad flag is about full-time MBA roles, so it
+  // moves a role to the first column only for a full-time search.
+  const recruiting = recruitingOf(prefs);
   const maxAge = prefs.maxAgeDays || 14;
   const since = new Date(now - maxAge * 86400000).toISOString();
 
@@ -247,7 +250,7 @@ async function check(user, { env, fetchImpl, now, clock, progress }) {
   const lateDropped = new Set();
   for (const x of filled) {
     const again = prefilter(x, prefs, now);
-    if (again.keep) toScore.push({ ...again.posting, cohort: classifyCohort(x.title, x.text) });
+    if (again.keep) toScore.push({ ...again.posting, cohort: classifyCohort(x.title, x.text, recruiting) });
     else {
       dropped.push({ ...again.posting, reason: again.reason, text: undefined });
       lateDropped.add(x.id);
@@ -279,7 +282,7 @@ async function check(user, { env, fetchImpl, now, clock, progress }) {
     if (hold?.granted) {
       try {
         const picked = (await withDescriptions(user, candidates.slice(0, hold.granted), { env, fetchImpl }))
-          .map((x) => ({ ...x, cohort: classifyCohort(x.title, x.text) }));
+          .map((x) => ({ ...x, cohort: classifyCohort(x.title, x.text, recruiting) }));
         let done = 0;
         progress({ stage: "ai", done, total: picked.length });
         for (const batch of chunks(picked, AI_BATCH)) {
@@ -299,7 +302,7 @@ async function check(user, { env, fetchImpl, now, clock, progress }) {
           ai.costUsd += totals.costUsd;
           const aiRows = good.map((f) => ({
             user_id: user.id, posting_id: f.id, method: "ai", cache_key: aiKey, fit: f.fit, track: f.track || null,
-            why: f.why, gap: f.gap, dealbreaker: f.dealbreaker, cohort: f.newGrad ? COHORTS.grad : f.cohort, model: DEFAULT_MODEL,
+            why: f.why, gap: f.gap, dealbreaker: f.dealbreaker, cohort: f.newGrad && recruiting.kind === "fulltime" ? COHORTS.grad : f.cohort, model: DEFAULT_MODEL,
             tokens_in: f.usage.tokensIn, tokens_out: f.usage.tokensOut, cost_usd: Number(f.usage.costUsd.toFixed(6)), scored_at: scoredAt
           }));
           await saveScores(aiRows, { env, fetchImpl });
@@ -354,6 +357,7 @@ async function check(user, { env, fetchImpl, now, clock, progress }) {
     aiStopped: ai.stopped,
     newCount: results.filter((r) => r.isNew).length,
     gradCount: results.filter((r) => r.cohort === COHORTS.grad).length,
+    columns: recruiting.columns,
     maxAgeDays: maxAge,
     tokensIn: ai.tokensIn,
     tokensOut: ai.tokensOut,
