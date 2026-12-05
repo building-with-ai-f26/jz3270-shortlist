@@ -27,7 +27,7 @@ export function decryptResume(stored, userId, key) {
   const [version, ivText, tagText, data] = String(stored || "").split(":");
   const iv = Buffer.from(ivText || "", "base64");
   const tag = Buffer.from(tagText || "", "base64");
-  if (version !== VERSION || iv.length !== 12 || tag.length !== 16 || data === undefined) throw new Error("This stored resume is not in a format Shortlist can read.");
+  if (version !== VERSION || iv.length !== 12 || tag.length !== 16 || data === undefined) throw new Error("This stored resume is not in a format Rolehop can read.");
   const decipher = crypto.createDecipheriv("aes-256-gcm", key, iv, { authTagLength: 16 });
   decipher.setAAD(Buffer.from(String(userId), "utf8"));
   decipher.setAuthTag(tag);

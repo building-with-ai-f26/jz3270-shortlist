@@ -16,8 +16,10 @@ import { findSecrets, ownSecrets } from "../src/secret-scan.js";
 loadEnv(ROOT);
 const args = process.argv.slice(2);
 const siteArg = args.includes("--site") ? args[args.indexOf("--site") + 1] : null;
+// The hosted site at rolehop.ai and at Vercel's own address (until it redirects to rolehop.ai), or only the address
+// given with --site; then the Product Page and the static demo. A site that does not answer is reported and skipped.
 const SITES = [
-  siteArg || "https://jz3270-shortlist.vercel.app/",
+  ...(siteArg ? [siteArg] : ["https://rolehop.ai/", "https://jz3270-shortlist.vercel.app/"]),
   "https://building-with-ai-f26.github.io/jz3270-shortlist/",
   "https://building-with-ai-f26.github.io/jz3270-shortlist/demo/"
 ];

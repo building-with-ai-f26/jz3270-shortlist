@@ -118,6 +118,17 @@ test("the page runs no inline scripts and builds nothing from server text as HTM
   assert.match(page, /href="\/privacy"/, "the privacy page is linked from the front page");
 });
 
+test("the site is called Rolehop, and the privacy page says it was called Shortlist", () => {
+  const page = fs.readFileSync(new URL("../site/index.html", import.meta.url), "utf8");
+  const app = fs.readFileSync(new URL("../site/app.js", import.meta.url), "utf8");
+  const privacy = fs.readFileSync(new URL("../site/privacy.html", import.meta.url), "utf8");
+  assert.match(page, /<title>Rolehop<\/title>/);
+  assert.match(page, /class="wordmark">Rolehop</);
+  for (const text of [page, app]) assert.doesNotMatch(text, /Shortlist/, "no old name on the page");
+  assert.match(privacy, /<title>Privacy · Rolehop<\/title>/);
+  assert.equal(privacy.match(/Shortlist/g).length, 1, "only the line that names the old name");
+});
+
 test("the security policy lets the page talk only to itself, the two Supabase projects and PostHog", () => {
   const vercel = JSON.parse(fs.readFileSync(new URL("../vercel.json", import.meta.url), "utf8"));
   const csp = vercel.headers[0].headers.find((h) => h.key === "Content-Security-Policy").value;

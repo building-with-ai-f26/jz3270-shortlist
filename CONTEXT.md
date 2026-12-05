@@ -197,10 +197,18 @@ This repository is public. Never put resume content, keys, emails or anything fr
 - **Spend:** OpenRouter's total is $1.24. Its Nov 28 bar (about $0.14) matches the evals alone, so it shows no paid preview check that day; Nov 30 is about $0.17. Build 3 was logged as $0.18 and its days add up to about $0.31 (Nov 17 and 19), so the page now says so.
 - **The Product Page** was drafted on Nov 28 and saved on Nov 30: the Nov 29 scheduled save did not run in time. Jordan spent 5 hours on Build 4.
 
+### Dec 4: the showcase plan, and the name Rolehop
+- **Jordan asked:** what would turn the class project into a usable platform, then to do all of it before the final showcase (Build 5 is due Dec 7 at noon; the showcase date was not given).
+- **The plan Jordan approved** (eleven small pull requests, one at a time in this session, since most touch `site/app.js` and `src/cloud/check.js`):
+  - Before Dec 7: the name, a "what you're recruiting for" choice (the Nov 30 reviewer's point), Save / Applied / Not for me with a tracker and a spreadsheet download, and a feedback link with the Build 5 material.
+  - After: Workday and SmartRecruiters in the daily fetch, Add a company from a careers link (one migration), the dials, Vercel Schedules, server-side checks, a weekly email and an upkeep email to Jordan.
+- **The name:** Rolehop, so the domain could be better. Jordan first picked Big Board, then found it sounded odd; that commit was never pushed. The site and email move to a new domain Jordan buys, with the old address redirecting to it. Only visible text changes; the repository, `package.json`, Vercel and Supabase projects and file names keep `shortlist`. The privacy page says the site was called Shortlist until December 2026. The board design is still called the Big Board in `DESIGN.md`.
+- **Email:** Jordan sets up Resend (free plan, 100 emails a day) on the new domain. Nothing is sent until he adds the keys and approves the AI cost.
+
 ## Open questions
 
 - **Vercel and Supabase design:** how checks that take minutes run in the cloud (background jobs rather than a single web request). Sign-in, row level security, resume encryption and the AI caps are decided.
 - **Apply assist:** add it to the roadmap next to the season tracker? Drafted answers would touch the "no cover letters" non-goal.
 - **Workday from the cloud:** Workday limits requests per visitor, and cloud servers share addresses, so cloud checks may be throttled more than a laptop.
 - **Learning model:** needs about 50 decisions with some long shots before it can be judged.
-- **Rename:** still open if Jordan wants it later.
+- **Rename:** decided Dec 4: Rolehop.

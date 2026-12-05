@@ -1,5 +1,5 @@
 ---
-name: Shortlist
+name: Rolehop
 description: A personal watchlist of job boards, checked at the source and worked like a draft room war board.
 colors:
   board: "#e3e5e1"
@@ -214,13 +214,13 @@ components:
     typography: "{typography.display}"
 ---
 
-# Design System: Shortlist
+# Design System: Rolehop
 
 ## Overview
 
 **Creative North Star: "The Big Board"**
 
-Shortlist is a draft room war board, not a job site. The page is a cool enamel board. Each role is a paper strip pinned to it in a ranked tier, with a colored magnet tile carrying the fit score. The eye lands on the tile first, then reads the scouting report beside it: why it fits, the gap, the dealbreaker, and who to reach out to.
+Rolehop is a draft room war board, not a job site. The page is a cool enamel board. Each role is a paper strip pinned to it in a ranked tier, with a colored magnet tile carrying the fit score. The eye lands on the tile first, then reads the scouting report beside it: why it fits, the gap, the dealbreaker, and who to reach out to.
 
 The density is a working tool's density. Strips share hairlines inside one ruled panel per tier instead of floating as separate cards. Rank decides how much room a role gets: strong fits show the full report at a 76px tile, possible fits tighten to 60px, and long shots fold to a single 48px line until opened. Condensed, heavy display type is reserved for names and numbers; everything you read in sentences is a plain, sturdy grotesque.
 
@@ -277,7 +277,7 @@ A quiet, cool neutral board with three score colors, one alarm red, and one rese
 
 ### Hierarchy
 - **Display** (900, 56px, 0.92): the setup page title and the drop overlay message. Uppercase. Steps down to 42px and 36px on phones.
-- **Wordmark** (900, 44px, 0.9, 0.01em): "Shortlist" in the top band. Uppercase.
+- **Wordmark** (900, 44px, 0.9, 0.01em): "Rolehop" in the top band. Uppercase.
 - **Headline** (900, 34px, 1, 0.01em): board names, uppercase, sitting on a 3px ink rule with the count beside them in 700 at 26px in Third Ink.
 - **Title** (800, 28px, 1.05): setup question headings. "Filtered out" uses the same voice at 22px.
 - **Tier Label** (800, 17px, 0.06em): Strong fit, Possible, Long shot. Uppercase, followed by a hairline that runs to the count.

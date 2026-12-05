@@ -147,7 +147,7 @@ export function normalizeWorkday(jobs, entry, wd, now = Date.now()) {
 // Workday limits how fast one visitor can search. When it answers 429 ("too many requests") or 503, I wait
 // and try the same search again: as long as Workday asks for (Retry-After), or 2, 4 and then 8 seconds.
 export const WORKDAY_RETRY_WAITS_MS = [2000, 4000, 8000];
-export const WORKDAY_THROTTLED = "Workday asked Shortlist to slow down (too many requests). This usually clears within a few minutes.";
+export const WORKDAY_THROTTLED = "Workday asked Rolehop to slow down (too many requests). This usually clears within a few minutes.";
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export function retryAfterMs(res) {

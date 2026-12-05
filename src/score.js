@@ -106,7 +106,7 @@ async function callOpenRouter(messages, maxTokens, { fetchImpl, model, apiKey })
     headers: {
       "Authorization": `Bearer ${apiKey}`,
       "Content-Type": "application/json",
-      "X-Title": "Shortlist (NYU Stern Building with AI)"
+      "X-Title": "Rolehop (NYU Stern Building with AI)"
     },
     // Every request carries the resume, so OpenRouter only routes it to hosts that do not keep or train on prompts.
     body: JSON.stringify({ model, temperature: 0, max_tokens: maxTokens, messages, provider: { data_collection: "deny" } })

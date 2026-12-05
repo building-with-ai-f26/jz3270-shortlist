@@ -131,8 +131,8 @@
     $("chooseAgain").disabled = !has || choosing;
     $("chooseInstead").disabled = !has || choosing;
     $("chooseHint").textContent = has
-      ? "Shortlist reads your resume, picks the kinds of role and cities that fit it, looks at every company, and runs your first check. You can change anything after."
-      : "Upload your resume first. Then Shortlist reads it, picks the kinds of role and cities that fit it, looks at every company, and runs your first check.";
+      ? "Rolehop reads your resume, picks the kinds of role and cities that fit it, looks at every company, and runs your first check. You can change anything after."
+      : "Upload your resume first. Then Rolehop reads it, picks the kinds of role and cities that fit it, looks at every company, and runs your first check.";
     if (has) {
       $("resumeName").textContent = me.resumeFileName;
       $("resumeWhen").textContent = `Uploaded ${day(me.resumeUploadedAt)}, stored encrypted`;

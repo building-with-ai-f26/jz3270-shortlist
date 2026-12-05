@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shortlist</title>
-  <meta name="description" content="Off-cycle roles, ranked against your resume. Sign in to try the hosted Shortlist." />
+  <title>Rolehop</title>
+  <meta name="description" content="Off-cycle roles, ranked against your resume. Sign in to try the hosted Rolehop." />
   <!-- The hosted site (CLOUD-PLAN.md, steps 3 and 5): sign in, upload a resume, pick what you want, check. All
        scripts load from this site (Supabase's library is copied in at build time), so the strict security policy
        stays strict. Everything from the server or a job board goes in as text, never as HTML (site/app.js). -->
@@ -192,7 +192,7 @@
 <body>
   <header>
     <div class="wrap">
-      <p class="wordmark">Shortlist</p>
+      <p class="wordmark">Rolehop</p>
       <div class="account ph-no-capture" id="account" hidden><b id="who"></b><button class="linkish" id="signOut" type="button">Sign out</button></div>
     </div>
   </header>
@@ -201,7 +201,7 @@
     <section>
       <p class="tag">Early access</p>
       <h1>Off-cycle roles, ranked against you</h1>
-      <p class="lede">Shortlist checks the job boards of the companies you care about, cuts the roles that do not fit your rules, and ranks the rest against your resume, with the reason for every score.</p>
+      <p class="lede">Rolehop checks the job boards of the companies you care about, cuts the roles that do not fit your rules, and ranks the rest against your resume, with the reason for every score.</p>
       <ul class="links">
         <li><a href="https://building-with-ai-f26.github.io/jz3270-shortlist/demo/">Try the demo</a></li>
         <li><a href="https://building-with-ai-f26.github.io/jz3270-shortlist/">How it works</a></li>
@@ -261,7 +261,7 @@
         <h2 id="wantsTitle"><span class="num">2</span> What you want</h2>
         <div class="choose" id="wantsChoice" hidden>
           <button class="btn solid big" id="chooseForMe" type="button">Find roles for me</button>
-          <p id="chooseHint">Shortlist reads your resume, picks the kinds of role and cities that fit it, looks at every company, and runs your first check. You can change anything after.</p>
+          <p id="chooseHint">Rolehop reads your resume, picks the kinds of role and cities that fit it, looks at every company, and runs your first check. You can change anything after.</p>
           <button class="linkish" id="chooseMyself" type="button">Narrow it down myself</button>
         </div>
         <div id="wantsSummary" hidden>
@@ -284,7 +284,7 @@
           <textarea id="lookingFor" maxlength="2000" placeholder="Strategy or operations at a growing company in New York; no sales roles."></textarea>
           <div class="form-end">
             <button class="btn solid" id="saveWants" type="submit">Save</button>
-            <button class="linkish" id="chooseInstead" type="button">Let Shortlist choose for me instead</button>
+            <button class="linkish" id="chooseInstead" type="button">Let Rolehop choose for me instead</button>
           </div>
         </form>
       </section>

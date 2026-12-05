@@ -62,4 +62,4 @@ if (renamed.length) {
   for (const r of renamed) console.log(`  ${r.company} -> ${r.ats}:${r.board} (board says "${r.boardName}")`);
 }
 if (notFound.length) console.log(`\nNo board found for ${notFound.length}: ${notFound.join(", ")}`);
-if (unsupported.length) console.log(`\nLinks Shortlist cannot read: ${unsupported.join(", ")}`);
+if (unsupported.length) console.log(`\nLinks Rolehop cannot read: ${unsupported.join(", ")}`);
