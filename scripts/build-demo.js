@@ -59,8 +59,8 @@ const shim = `<script>
     (() => {
       const realFetch = window.fetch.bind(window);
       const snapshot = realFetch("data.json").then((r) => r.json());
-      const KEY = "shortlist-demo-decisions";
-      const DIALS = "shortlist-demo-scoring";
+      const KEY = "rolehop-demo-decisions";
+      const DIALS = "rolehop-demo-scoring";
       const dials = (s) => { try { return JSON.parse(localStorage.getItem(DIALS)) || s.scoring.weights; } catch { return s.scoring.weights; } };
       const read = () => { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch { return {}; } };
       const write = (d) => { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch {} };

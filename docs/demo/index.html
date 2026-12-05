@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shortlist</title>
+  <title>Rolehop</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect x=%271%27 y=%271%27 width=%2714%27 height=%2714%27 fill=%27%23141618%27/%3E%3Crect x=%274%27 y=%274%27 width=%278%27 height=%273%27 fill=%27%230f7a4a%27/%3E%3Crect x=%274%27 y=%279%27 width=%275%27 height=%273%27 fill=%27%23fbfbf9%27/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -450,8 +450,8 @@
     (() => {
       const realFetch = window.fetch.bind(window);
       const snapshot = realFetch("data.json").then((r) => r.json());
-      const KEY = "shortlist-demo-decisions";
-      const DIALS = "shortlist-demo-scoring";
+      const KEY = "rolehop-demo-decisions";
+      const DIALS = "rolehop-demo-scoring";
       const dials = (s) => { try { return JSON.parse(localStorage.getItem(DIALS)) || s.scoring.weights; } catch { return s.scoring.weights; } };
       const read = () => { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch { return {}; } };
       const write = (d) => { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch {} };
@@ -499,7 +499,7 @@
     <header class="top">
       <div class="wrap">
         <div class="brand">
-          <h1 class="wordmark">Shortlist</h1>
+          <h1 class="wordmark">Rolehop</h1>
           <p class="mode" id="mode">Loading...</p>
           <a class="settings" href="#scoring">Your scoring</a>
           <a class="settings" href="#setup" id="settingsLink">Settings</a>
@@ -508,7 +508,7 @@
         <section class="resume" aria-label="Your resume">
           <p class="lbl">Ranked against</p>
           <p class="file" id="resumeFile">Not uploaded yet</p>
-          <p class="when" id="resumeWhen">Shortlist is using data/profile.md.</p>
+          <p class="when" id="resumeWhen">Rolehop is using data/profile.md.</p>
           <button class="pick" id="pick" type="button"><svg class="icon"><use href="#i-up" /></svg><span id="pickLabel">Upload resume</span></button>
           <input type="file" id="fileInput" accept=".pdf,.docx,.txt,.md" hidden />
         </section>
@@ -575,7 +575,7 @@
   <!-- Your scoring, at /#scoring: how each score is made, and the dials that adjust the AI fit into your score. -->
   <div id="scoringView" hidden>
     <div class="preview-note"><div class="wrap">Dials re-rank your board right away and never start a check. <a href="#">Back to the board</a> without saving.</div></div>
-    <header class="top"><div class="wrap"><div class="brand"><p class="wordmark">Shortlist</p></div></div></header>
+    <header class="top"><div class="wrap"><div class="brand"><p class="wordmark">Rolehop</p></div></div></header>
     <main class="wrap scoring-layout">
       <form id="scoringForm" novalidate></form>
       <aside class="preview" aria-live="polite"><h2>Your top 5 now</h2><div id="scoringPreview"></div></aside>
@@ -589,7 +589,7 @@
 
   <div id="setupView" hidden>
     <div class="preview-note" id="setupNote" hidden><div class="wrap" id="setupNoteText"></div></div>
-    <header class="top"><div class="wrap"><div class="brand"><p class="wordmark">Shortlist</p></div></div></header>
+    <header class="top"><div class="wrap"><div class="brand"><p class="wordmark">Rolehop</p></div></div></header>
     <main class="wrap setup">
       <ol class="steps" id="setupSteps"></ol>
       <form id="setupForm" novalidate></form>
@@ -690,7 +690,7 @@
                     : `${n(st.watchlistCount)} companies on your watchlist, keyword scoring. Add an OpenRouter key in Settings for AI scoring.`;
         const r = st.resume;
         $("resumeFile").textContent = r ? r.fileName : st.demo ? "Sample profile (demo)" : "Not uploaded yet";
-        $("resumeWhen").textContent = r ? `Updated ${ago(r.uploadedAt)}. Drop a new file anywhere to replace it.` : st.demo ? "Uploads work in live mode." : "Shortlist is using data/profile.md. Drop a resume anywhere.";
+        $("resumeWhen").textContent = r ? `Updated ${ago(r.uploadedAt)}. Drop a new file anywhere to replace it.` : st.demo ? "Uploads work in live mode." : "Rolehop is using data/profile.md. Drop a resume anywhere.";
         $("pickLabel").textContent = r ? "Replace" : "Upload";
         $("pick").hidden = Boolean(st.demo);
       }
@@ -1419,7 +1419,7 @@
     }
 
     function resumeLine(s) {
-      if (s.sampleResume) return `<p class="warn" id="sampleWarn"><b>Sample</b>Right now Shortlist would score against a fictional sample resume. Add yours to continue.</p>`;
+      if (s.sampleResume) return `<p class="warn" id="sampleWarn"><b>Sample</b>Right now Rolehop would score against a fictional sample resume. Add yours to continue.</p>`;
       const r = st?.resume;
       return `<p class="warn"><b>Ready</b>${r ? `Using ${esc(r.fileName)}, added ${ago(r.uploadedAt)}.` : "Using the resume in data/profile.md."} Add a new file to replace it.</p>`;
     }
@@ -1451,9 +1451,9 @@
       schools = [...s.schools];
       $("setupForm").innerHTML = `
         <h1>${st?.needsSetup ? "Set up your board" : "Settings"}</h1>
-        <p class="lede">Tell Shortlist what you are recruiting for. It checks your companies' job boards, cuts what does not fit these rules, and ranks the rest against your resume. You can change any of this later from Settings.</p>
+        <p class="lede">Tell Rolehop what you are recruiting for. It checks your companies' job boards, cuts what does not fit these rules, and ranks the rest against your resume. You can change any of this later from Settings.</p>
         <section class="q" id="q-resume"><h2>Your resume</h2>
-          <p class="help">PDF, Word or text. Shortlist removes your email, phone and links before anything is saved or scored. The file itself is not kept.</p>
+          <p class="help">PDF, Word or text. Rolehop removes your email, phone and links before anything is saved or scored. The file itself is not kept.</p>
           <div class="dropzone">${icon("up")}<div><div class="big">Drop your resume here</div><p>or choose a file from your computer</p></div><button type="button" class="btn" id="setupPick">Choose file</button></div>
           <div id="resumeLine">${resumeLine(s)}</div>
         </section>
@@ -1558,7 +1558,7 @@
       if ($("schoolInput").value.trim()) addSchool();
       const scoring = form.querySelector('input[name="scoring"]:checked')?.value || "keywords";
       const apiKey = $("orKey").value.trim();
-      if (setup.sampleResume) return setupMsg("Add your resume first. Shortlist ranks every role against it.", true);
+      if (setup.sampleResume) return setupMsg("Add your resume first. Rolehop ranks every role against it.", true);
       if (!picked("sectors").length && !setup.watchlistCount) return setupMsg("Pick at least one sector so there are companies to check.", true);
       if (scoring === "ai" && !setup.hasKey && !apiKey) return setupMsg("Paste your OpenRouter key, or choose keyword scoring.", true);
       const btn = $("setupSave");

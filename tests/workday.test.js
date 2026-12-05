@@ -81,8 +81,8 @@ test("detail pages fill in the description and the real location", async () => {
 // ---- Full run in a temporary data folder ----
 let dir;
 before(() => {
-  dir = fs.mkdtempSync(path.join(os.tmpdir(), "shortlist-wd-"));
-  process.env.SHORTLIST_DATA_DIR = dir;
+  dir = fs.mkdtempSync(path.join(os.tmpdir(), "rolehop-wd-"));
+  process.env.ROLEHOP_DATA_DIR = dir;
   process.env.OPENROUTER_API_KEY = "sk-or-v1-" + "w".repeat(64);
   fs.writeFileSync(path.join(dir, "watchlist.json"), JSON.stringify([{ company: "Acme", ats: "workday", board: "acme/AcmeCareers", url: SITE }]));
   const prefs = JSON.parse(fs.readFileSync(new URL("../config/preferences.example.json", import.meta.url), "utf8"));
@@ -90,7 +90,7 @@ before(() => {
   fs.writeFileSync(path.join(dir, "profile.md"), "Sample profile");
 });
 after(() => {
-  delete process.env.SHORTLIST_DATA_DIR;
+  delete process.env.ROLEHOP_DATA_DIR;
   delete process.env.OPENROUTER_API_KEY;
   fs.rmSync(dir, { recursive: true, force: true });
 });

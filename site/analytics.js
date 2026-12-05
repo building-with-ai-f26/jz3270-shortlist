@@ -6,7 +6,7 @@
 //   - track() sends only the events and properties listed here (counts and kinds), and before_send drops anything
 //     else. Never add resume text, titles, companies, schools, emails or choices.
 // The loader is PostHog's standard one, kept in this file so the page runs no inline script.
-window.shortlistAnalytics = (() => {
+window.rolehopAnalytics = (() => {
   const EVENTS = {
     sign_in_started: ["method"],
     resume_uploaded: ["file_type"],

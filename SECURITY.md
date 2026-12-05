@@ -1,6 +1,6 @@
 # Security
 
-Build 3 security audit for the hosted Shortlist at https://jz3270-shortlist.vercel.app (Advanced lane). Last run November 22, 2026.
+Build 3 security audit for the hosted site, then called Shortlist at https://jz3270-shortlist.vercel.app and now Rolehop at https://rolehop.ai (Advanced lane). Last run November 22, 2026.
 
 ## What kind of app this is
 

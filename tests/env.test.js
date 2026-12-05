@@ -9,7 +9,7 @@ const KEY = "sk-or-v1-" + "a".repeat(64);
 const original = process.env.OPENROUTER_API_KEY;
 after(() => { if (original === undefined) delete process.env.OPENROUTER_API_KEY; else process.env.OPENROUTER_API_KEY = original; });
 
-const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), "shortlist-env-"));
+const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), "rolehop-env-"));
 const answers = (status) => async (url, opts) => {
   assert.equal(url, "https://openrouter.ai/api/v1/key", "only the free key check is called");
   assert.equal(opts.method, undefined, "a GET, never a scoring call");

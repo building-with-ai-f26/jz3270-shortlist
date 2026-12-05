@@ -50,8 +50,8 @@ function fakeInternet() {
 }
 
 before(() => {
-  dir = fs.mkdtempSync(path.join(os.tmpdir(), "shortlist-explore-"));
-  process.env.SHORTLIST_DATA_DIR = dir;
+  dir = fs.mkdtempSync(path.join(os.tmpdir(), "rolehop-explore-"));
+  process.env.ROLEHOP_DATA_DIR = dir;
   process.env.OPENROUTER_API_KEY = "sk-or-v1-" + "e".repeat(64);
   fs.writeFileSync(path.join(dir, "watchlist.json"), JSON.stringify([{ company: "Mine", ats: "ashby", board: "mine" }]));
   fs.writeFileSync(path.join(dir, "preferences.json"), JSON.stringify({
@@ -62,7 +62,7 @@ before(() => {
 });
 
 after(() => {
-  delete process.env.SHORTLIST_DATA_DIR;
+  delete process.env.ROLEHOP_DATA_DIR;
   delete process.env.OPENROUTER_API_KEY;
   fs.rmSync(dir, { recursive: true, force: true });
 });

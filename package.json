@@ -1,5 +1,5 @@
 {
-  "name": "shortlist",
+  "name": "rolehop",
   "version": "0.2.0",
   "description": "Checks the job boards of companies on your list, drops roles you can't get, and ranks the rest against your resume.",
   "type": "module",

@@ -1,6 +1,6 @@
 # What good output means, and how it is graded
 
-Build 4, Track A. Shortlist's riskiest output is the AI fit on each role: a number, one sentence on why, the biggest gap, and a dealbreaker when there is one. These rules, the ten inputs (`cases.js`), the six postings (`postings.js`) and every expected answer were written and committed before the first run.
+Build 4, Track A. Rolehop's riskiest output (called Shortlist during Build 4) is the AI fit on each role: a number, one sentence on why, the biggest gap, and a dealbreaker when there is one. These rules, the ten inputs (`cases.js`), the six postings (`postings.js`) and every expected answer were written and committed before the first run.
 
 Each input is one fictional person: a resume and what they are looking for. Each person is scored against the same six fictional postings, through the same code the live site uses (`cleanResume`, `profileText`, `scoreWithAI`). The grading is plain code in `src/evals.js`, not another AI.
 
