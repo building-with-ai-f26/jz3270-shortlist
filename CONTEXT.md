@@ -247,6 +247,7 @@ This repository is public. Never put resume content, keys, emails or anything fr
   - **The migration (one, approved with the step):** a trigram index on posting titles, so those "contains" searches do not read every posting. No table, row or privacy rule changes.
 - **Changed from the plan:** no business-side skip in the daily fetch. Every role is kept, so every drop keeps its reason, and the database search does the narrowing. If storage grows too large, the skip can come back with a count.
 - **AI caps unchanged:** keyword ranking picks which 150 roles the AI reads each check, as before.
+- **Checked:** 241 tests (one skipped) and `check-hosted` 58 of 58 on dev (fake AI, $0). The dev fill read all 24 slices in 502 seconds: 9,730 companies, 232,935 open roles, 69,720 from the last 30 days saved, 1,076 boards that did not answer. With 77,258 open roles on dev, an Every company check read 39,715 roles in the window and took 4 seconds.
 
 ## Open questions
 
