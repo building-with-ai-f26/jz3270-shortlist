@@ -6,14 +6,14 @@ Due Monday, December 7, at noon New York time. Live at https://rolehop.ai (merge
 
 | Build 5 asks for | Where it stands | Who |
 | --- | --- | --- |
-| The app deployed and linked from the Product Page | Live at rolehop.ai since Dec 5; the old address redirects there. The "Open Rolehop" button is in the proposed `docs/index.html` edit. | Jordan saves the Product Page edit |
+| The app deployed and linked from the Product Page | Live at rolehop.ai since Dec 5; the old address redirects there. The Product Page's main button, "Open Rolehop", links to it once this branch merges. | Merge this branch |
 | Someone else completes the workflow on their own, with PostHog tracking it | Not yet. See "The outside run" below. | Jordan |
 | Keys only in environment variables, none in browser code or Git history | Done. On Dec 5, `npm run check-secrets` searched 139 tracked files, 39,929 lines of history and 14 live pages and scripts (rolehop.ai included) and found nothing. | Done |
 | An AI spending cap | Done, in code: 150 roles a check, 300 a person a day, $5 a day across the site (`src/cloud/allowance.js`). Each OpenRouter key also has a credit limit (set Nov 22). | Done |
 | Find the build and runtime logs | Not yet. See "Logs" below. | Jordan |
 | Roll back a release in under 2 minutes | Rehearsed Nov 19; the Build 5 timing is not done yet. See "Rollback" below. | Jordan |
 | A 2-minute video on the Product Page | Not yet. Shot list below. | Jordan |
-| The PRD and the Build 5 log | Drafted as an edit to `docs/index.html` (PRD v5 and the Build 5 entry), with blanks in brackets for the numbers only Jordan has. | Jordan reviews and saves |
+| The PRD and the Build 5 log | In `docs/index.html` (PRD v5 and the Build 5 entry), saved Dec 5, with blanks in brackets for the numbers only Jordan has. | Jordan fills the brackets |
 
 ## The outside run
 

@@ -220,7 +220,7 @@ This repository is public. Never put resume content, keys, emails or anything fr
   - Mail is Google Workspace (`zhu@rolehop.ai`), which already proved the domain to Google. Jordan confirmed the Google sign-in branding.
   - Google's account picker still shows the Supabase project address; only brand verification (free, days) or a Supabase custom domain ($10 a month) changes it. Jordan chose neither yet.
 - **Feedback goes to `zhu@rolehop.ai`:** Jordan passed over the choice twice, and an address that works today beats an alias that might bounce. The header link hides on narrow phones, where it pushed Sign out off the screen; the footer link always shows.
-- **Build 5 material:** `BUILD5.md` lists each requirement with who does it, and has the video shot list. The Product Page edits (PRD v5, the Build 5 entry, the new name and an Open Rolehop button) were drafted as a diff, since Jordan edits `docs/index.html` by hand. The numbers only Jordan has (rollback time, the outside run, spend, hours) are left in brackets.
+- **Build 5 material:** `BUILD5.md` lists each requirement with who does it, and has the video shot list. The Product Page edits (PRD v5, the Build 5 entry, the new name and an Open Rolehop button) were drafted as a diff, since Jordan edits `docs/index.html` by hand, and saved once he said yes. The numbers only Jordan has (rollback time, the outside run, spend, hours) are left in brackets.
 
 ## Open questions
 
