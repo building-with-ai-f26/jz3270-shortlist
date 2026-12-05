@@ -21,8 +21,8 @@ const PERSONAL_FILES = [
   ["profile.md", "profile.example.md"]
 ];
 
-// Tests point SHORTLIST_DATA_DIR at a temporary folder so they never touch the real data/ folder.
-const dataRoot = () => process.env.SHORTLIST_DATA_DIR || path.join(ROOT, "data");
+// Tests point ROLEHOP_DATA_DIR at a temporary folder so they never touch the real data/ folder.
+const dataRoot = () => process.env.ROLEHOP_DATA_DIR || path.join(ROOT, "data");
 
 export function paths(demo) {
   const dataDir = demo ? path.join(dataRoot(), "demo") : dataRoot();

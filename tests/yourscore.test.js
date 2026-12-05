@@ -57,7 +57,7 @@ test("dials are checked strictly", () => {
 });
 
 test("saving dials changes only the dials, unless What I'm looking for changed", () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "shortlist-scoring-"));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "rolehop-scoring-"));
   fs.writeFileSync(path.join(dir, "preferences.json"), JSON.stringify({ maxToScore: 40, setup: { roles: ["strategy"], cities: ["newYork"] } }));
   fs.writeFileSync(path.join(dir, "profile.md"), "## Resume\n\nMine\n\n## What I'm looking for\n\nStrategy roles.\n");
   const before = fs.readFileSync(path.join(dir, "profile.md"), "utf8");

@@ -13,7 +13,7 @@
   const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const GRAD = "2027 grad";
   // Product analytics (site/analytics.js): counts and kinds only, never resume text, titles or choices.
-  const track = (event, props) => window.shortlistAnalytics?.track(event, props);
+  const track = (event, props) => window.rolehopAnalytics?.track(event, props);
   const fileType = (name) => (/\.pdf$/i.test(name) ? "pdf" : /\.docx$/i.test(name) ? "docx" : "text");
   const linkType = (label) => (/alumni/i.test(label) ? "alumni" : /2nd-degree/i.test(label) ? "connections" : /recruit/i.test(label) ? "recruiters" : /MBAs/i.test(label) ? "mbas" : "team");
   const SHOW_FIRST = 20;
@@ -732,7 +732,7 @@
       return showCard("unavailable");
     }
 
-    window.shortlistAnalytics?.start(config.analytics);
+    window.rolehopAnalytics?.start(config.analytics);
 
     // PKCE: the sign-in comes back as a one-time code that only this browser can turn into a session.
     client = window.supabase.createClient(config.supabaseUrl, config.publishableKey, {

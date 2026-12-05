@@ -9,7 +9,7 @@ import { prefilter } from "../src/filter.js";
 import { status, ensurePersonalFiles } from "../src/pipeline.js";
 import { saveResume } from "../src/resume.js";
 
-const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), "shortlist-setup-"));
+const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), "rolehop-setup-"));
 const readJson = (file) => JSON.parse(fs.readFileSync(file, "utf8"));
 
 const NOW = Date.parse("2026-11-10T12:00:00Z");
@@ -72,7 +72,7 @@ test("the looking-for section is read and replaced without touching the resume",
 
 test("a fresh install needs setup and shows an empty form, not the sample's choices", () => {
   const dir = tmp();
-  process.env.SHORTLIST_DATA_DIR = dir;
+  process.env.ROLEHOP_DATA_DIR = dir;
   try {
     ensurePersonalFiles();
     assert.equal(status(false).needsSetup, true);
@@ -93,14 +93,14 @@ test("a fresh install needs setup and shows an empty form, not the sample's choi
     assert.deepEqual([again.roles, again.cities, again.schools, again.lookingFor],
       [["product"], ["chicago"], ["Booth"], "Product roles in Chicago."]);
   } finally {
-    delete process.env.SHORTLIST_DATA_DIR;
+    delete process.env.ROLEHOP_DATA_DIR;
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
 
 test("a fresh install that adds a resume before saving setup still sees an empty form, not the example choices", async () => {
   const dir = tmp();
-  process.env.SHORTLIST_DATA_DIR = dir;
+  process.env.ROLEHOP_DATA_DIR = dir;
   try {
     ensurePersonalFiles();
     // The start page asks for the resume first, so the upload lands before setup is ever saved.
@@ -110,14 +110,14 @@ test("a fresh install that adds a resume before saving setup still sees an empty
     assert.deepEqual([s.roles, s.cities, s.sectors, s.schools, s.maxAgeDays], [[], [], [], [], 14]);
     assert.equal(status(false).needsSetup, true);
   } finally {
-    delete process.env.SHORTLIST_DATA_DIR;
+    delete process.env.ROLEHOP_DATA_DIR;
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
 
 test("someone who already ran checks before setup existed is not sent through it, and sees their choices", () => {
   const dir = tmp();
-  process.env.SHORTLIST_DATA_DIR = dir;
+  process.env.ROLEHOP_DATA_DIR = dir;
   try {
     fs.writeFileSync(path.join(dir, "preferences.json"), JSON.stringify({
       locations: ["New York", "NY", "Remote"], workdaySearch: ["MBA", "real estate"], networkSchools: ["NYU Stern"],
@@ -130,7 +130,7 @@ test("someone who already ran checks before setup existed is not sent through it
     assert.deepEqual([s.roles, s.cities, s.schools, s.lookingFor],
       [["realEstate", "programs"], ["newYork", "remote"], ["NYU Stern"], "NYC real estate."]);
   } finally {
-    delete process.env.SHORTLIST_DATA_DIR;
+    delete process.env.ROLEHOP_DATA_DIR;
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });

@@ -1,6 +1,6 @@
 # CONTEXT.md: What we asked, what we decided, and why
 
-This is the running memory of building Shortlist with a coding agent. It tracks Jordan's requests, the decisions that came out of them and the reasons behind them, so a new session (or a new person) can pick up without rereading old chats.
+This is the running memory of building Rolehop (called Shortlist through Build 4) with a coding agent. It tracks Jordan's requests, the decisions that came out of them and the reasons behind them, so a new session (or a new person) can pick up without rereading old chats.
 
 How it fits with the other files:
 - `AGENTS.md` holds the rules, the commands, the map of the code and the current roadmap. It says what to do.
@@ -232,6 +232,12 @@ This repository is public. Never put resume content, keys, emails or anything fr
   - No migration, and no change to the AI caps or the cost per role.
 - **Found:** Workday still refuses this laptop, so only Salesforce answered on dev. And the 5 SmartRecruiters starter boards are old accounts the companies abandoned (newest roles from 2017 to 2023), so SmartRecruiters adds nothing until a real one is added.
 - **The real test is production:** after the merge, the first daily fetch shows whether Workday answers Vercel's addresses. If it does not, those 42 companies stay empty and everything else is unaffected.
+
+### Dec 5: Rolehop everywhere
+- **Asked:** change every name from shortlist to Rolehop.
+- **Decided:** every name inside the code and docs now (the package, environment variables, the analytics object, the static demo, the local Supabase id); the repository and its GitHub Pages addresses after the Dec 7 deadline. Jordan chose this over renaming the repository now, because GitHub does not redirect a project's Pages address, and the Product Page address is what Build 5 links to.
+- **To check before the repo rename:** on Nov 10 the repository name was kept because of the course naming rule and the submitted Product Page address. Confirm with the instructor that a new name is allowed.
+- **History keeps the old name:** dated entries, build logs, and the first migration, which must never be edited after it ran.
 
 ## Open questions
 

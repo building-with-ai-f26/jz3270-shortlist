@@ -14,8 +14,8 @@ const write = (name, obj) => fs.writeFileSync(path.join(dir, name), JSON.stringi
 const prefsFile = () => JSON.parse(fs.readFileSync(path.join(dir, "preferences.json"), "utf8"));
 
 before(() => {
-  dir = fs.mkdtempSync(path.join(os.tmpdir(), "shortlist-decisions-"));
-  process.env.SHORTLIST_DATA_DIR = dir;
+  dir = fs.mkdtempSync(path.join(os.tmpdir(), "rolehop-decisions-"));
+  process.env.ROLEHOP_DATA_DIR = dir;
   write("latest.json", {
     summary: { method: "ai" },
     results: [
@@ -31,7 +31,7 @@ before(() => {
 });
 
 after(() => {
-  delete process.env.SHORTLIST_DATA_DIR;
+  delete process.env.ROLEHOP_DATA_DIR;
   fs.rmSync(dir, { recursive: true, force: true });
 });
 

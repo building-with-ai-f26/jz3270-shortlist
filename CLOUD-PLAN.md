@@ -1,4 +1,4 @@
-# Cloud plan: Shortlist on Vercel and Supabase
+# Cloud plan: Rolehop on Vercel and Supabase
 
 Status: proposed Nov 19, waiting for Jordan's approval. No code until it is approved (AGENTS.md, rule 1 and roadmap item 5).
 
@@ -112,7 +112,7 @@ Build 3 is due Monday, Nov 23. Steps 0 to 2 fit before then; 3 to 5 are realisti
 
 ## Open questions
 
-- **The name.** Jordan is still deciding. Vercel and Supabase project names can be renamed later; the default link is `<project>.vercel.app` until a custom domain is bought, so pick the name before buying a domain. The repository name stays `jz3270-shortlist` (course rule).
+- **The name** (decided Dec 4): Rolehop, at rolehop.ai. The Vercel project, the Supabase projects (`shortlist-dev`, `shortlist-prod`) and the repository (`jz3270-shortlist`, course rule) keep their old names for now.
 - **The daily AI allowance** (decided Nov 22, raised Nov 24): 300 roles per person per day, at most 150 per check, and $5 a day across the site, resetting at midnight New York time. It was 60, 20 and $1.
 - **Who can sign in:** anyone with a Google account, or only a list of classmates' emails at first.
 - **The local app:** keep the JSON-file version for people who want everything on their own laptop, or make the hosted site the only version.

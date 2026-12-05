@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import { fileKind, extractText, cleanResume, mergeProfile, saveResume, readResumeMeta } from "../src/resume.js";
 
 const FIX = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "fixtures");
-const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), "shortlist-resume-"));
+const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), "rolehop-resume-"));
 
 test("fileKind accepts PDF, Word and text, and nothing else", () => {
   assert.equal(fileKind("Resume.PDF"), "pdf");

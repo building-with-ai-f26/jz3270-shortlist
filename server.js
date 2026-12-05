@@ -13,7 +13,7 @@ import { decide, withDecisions, ruleSuggestions, applyRule, readDecisions } from
 import { accuracyReport } from "./src/accuracy.js";
 
 loadEnv(ROOT);
-const DEMO = process.argv.includes("--demo") || process.env.SHORTLIST_DEMO === "1";
+const DEMO = process.argv.includes("--demo") || process.env.ROLEHOP_DEMO === "1";
 const PORT = Number(process.env.PORT) || 3000;
 
 if (!DEMO) {
