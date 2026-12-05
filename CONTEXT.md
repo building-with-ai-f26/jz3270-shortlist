@@ -223,6 +223,16 @@ This repository is public. Never put resume content, keys, emails or anything fr
 - **Build 5 material:** `BUILD5.md` lists each requirement with who does it, and has the video shot list. The Product Page edits (PRD v5, the Build 5 entry, the new name and an Open Rolehop button) were drafted as a diff, since Jordan edits `docs/index.html` by hand, and saved once he said yes. The numbers only Jordan has (rollback time, the outside run, spend, hours) are left in brackets.
 - **Every company (Jordan asked for "unlimited"):** not literally possible, but the hosted site can reach every company in the open directory, 9,935 on Greenhouse, Lever and Ashby, about 50 times today's 195. Decided: after Workday, since the directory is mostly tech startups and Workday is where consulting, banking and large employers post. It needs the daily fetch in batches, business-side roles only, title filtering in the database (one migration) and an "Every company" choice; the AI caps stay as they are.
 
+### Dec 5: Workday and SmartRecruiters in the daily fetch
+- **Asked:** "Yes, start Workday" (step 4 of the showcase plan).
+- **Built** (branch `cloud/workday-fetch`): the shared daily fetch reads all 242 starter companies, Workday and SmartRecruiters included.
+  - **Workday gets one request per company a day:** its sitemap, the newest 100 jobs with the title and location in each link. There are no searches, because the shared fetch cannot know anyone's search words, and no detail pages, because Workday limits how fast one address may ask and a cloud host shares its addresses.
+  - **Details come later, only where they matter.** A check's AI stage reads a Workday role's detail page just before scoring it, at most 40 a check, and saves the description and date for everyone. A role whose page cannot be read waits rather than being scored on its title alone. A role the date shows is too old is dropped, with its reason.
+  - **Separate passes,** so a Workday refusal never touches Greenhouse, Lever, Ashby or SmartRecruiters. A Workday role closes after 2 days out of its sitemap, as on the laptop app, since a role can fall out of the newest 100 while still open.
+  - No migration, and no change to the AI caps or the cost per role.
+- **Found:** Workday still refuses this laptop, so only Salesforce answered on dev. And the 5 SmartRecruiters starter boards are old accounts the companies abandoned (newest roles from 2017 to 2023), so SmartRecruiters adds nothing until a real one is added.
+- **The real test is production:** after the merge, the first daily fetch shows whether Workday answers Vercel's addresses. If it does not, those 42 companies stay empty and everything else is unaffected.
+
 ## Open questions
 
 - **Vercel and Supabase design:** how checks that take minutes run in the cloud (background jobs rather than a single web request). Sign-in, row level security, resume encryption and the AI caps are decided.

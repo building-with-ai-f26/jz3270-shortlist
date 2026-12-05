@@ -7,7 +7,7 @@ import fs from "node:fs";
 import crypto from "node:crypto";
 import { encryptResume, encryptionKey } from "../src/cloud/crypto.js";
 import { aiDay, aiStatus, reserveAI, settleAI, AI_ROLES_PER_DAY, AI_ROLES_PER_CHECK, SITE_DAILY_USD } from "../src/cloud/allowance.js";
-import { RUNNING_SECONDS, RESULTS_KEPT, AI_AT_ONCE, AI_BATCH, AI_SECONDS, runCloudCheck } from "../src/cloud/check.js";
+import { RUNNING_SECONDS, RESULTS_KEPT, AI_AT_ONCE, AI_BATCH, AI_SECONDS, WORKDAY_DETAILS, runCloudCheck } from "../src/cloud/check.js";
 import { DEFAULT_MODEL } from "../src/score.js";
 import { POST as runCheck, GET as readCheck } from "../api/check.js";
 import { DELETE as removeResume } from "../api/resume.js";
@@ -81,14 +81,14 @@ function matches(row, params) {
   return true;
 }
 
-// The in-memory Supabase. `openrouter(body)` answers AI calls. Every call yields once, so checks and holds that
-// run at the same time really interleave between a read and a write.
-function fakeCloud({ usage = 0, siteCost = 0, running = [], openrouter = defaultModel } = {}) {
+// The in-memory Supabase. `openrouter(body)` answers AI calls, and `web(url)` any job board. Every call yields once,
+// so checks and holds that run at the same time really interleave between a read and a write.
+function fakeCloud({ usage = 0, siteCost = 0, running = [], openrouter = defaultModel, postings = POSTINGS, web = null } = {}) {
   const key = encryptionKey(ENV);
   const db = {
     profiles: [{ user_id: USER.id, resume_ciphertext: encryptResume(RESUME, USER.id, key), looking_for: "Strategy roles in New York", resume_file_name: "resume.txt" }],
     preferences: [{ user_id: USER.id, prefs: PREFS }],
-    postings: POSTINGS.map((p) => ({ ...p })),
+    postings: postings.map((p) => ({ ...p })),
     runs: running.map((r) => ({ user_id: USER.id, ...r })),
     scores: [],
     ai_usage: usage ? [{ user_id: USER.id, day: TODAY, roles_scored: usage, cost_usd: 0 }] : [],
@@ -106,6 +106,7 @@ function fakeCloud({ usage = 0, siteCost = 0, running = [], openrouter = default
       ai.push({ body, auth: opts.headers?.Authorization });
       return openrouter(body);
     }
+    if (web && u.hostname !== new URL(ENV.SUPABASE_URL).hostname) return web(url, opts);
     if (u.pathname === "/auth/v1/user") return opts.headers?.Authorization === "Bearer good-token" ? reply(USER) : reply({}, 401);
     const table = u.pathname.replace("/rest/v1/", "");
     const params = [...u.searchParams];
@@ -473,6 +474,69 @@ test("if saving a batch fails, earlier batches keep their scores and the allowan
       assert.equal(mine(cloud.db).cost_usd, Number((2 * AI_BATCH * COST).toFixed(6)));
       assert.equal(site(cloud.db).cost_usd, Number((2 * AI_BATCH * COST).toFixed(6)), "the site's hold became the real cost");
       assert.equal(cloud.db.runs.at(-1).summary.status, "failed");
+    });
+  });
+});
+
+// Workday rows as the daily fetch saves them from a sitemap: no date, no description.
+const WD_BASE = "https://acme.wd5.myworkdayjobs.com/Careers";
+const workdayRow = (n) => ({
+  id: `workday:acme/Careers:/job/New-York-NY/Strategy-Analyst-${n}_R${n}`, ats: "workday", board: "acme/Careers", company: "Acme Workday",
+  title: `Strategy Analyst ${n}`, location: "New York NY", url: `${WD_BASE}/job/New-York-NY/Strategy-Analyst-${n}_R${n}`, department: "",
+  first_seen: new Date(NOW - DAY).toISOString(), closed_at: null
+});
+// Detail pages: `ages` gives days since each role was posted; a role not in it answers 404.
+const workdayPages = (ages, asked = []) => async (url) => {
+  asked.push(url);
+  const n = Number(url.match(/_R(\d+)$/)?.[1]);
+  if (!url.startsWith("https://acme.wd5.myworkdayjobs.com/wday/cxs/acme/Careers/job/") || !(n in ages)) return reply({}, 404);
+  const start = new Date(NOW - ages[n] * DAY).toISOString().slice(0, 10);
+  return reply({ jobPostingInfo: { title: `Strategy Analyst ${n}`, location: "New York, NY", startDate: start, jobDescription: `<p>Strategy and operations role ${n}. Supplier scorecard.</p>` } });
+};
+
+test("Workday roles get their detail page before the AI reads them: dated and saved for everyone, too old dropped, unreadable waits", async () => {
+  await withEnv(ENV, async () => {
+    const asked = [];
+    const cloud = fakeCloud({ postings: [...POSTINGS.slice(0, 3), workdayRow(4), workdayRow(5), workdayRow(6)], web: workdayPages({ 4: 2, 5: 40 }, asked) });
+    await withFetch(cloud.fake, async () => {
+      const latest = await runCloudCheck(USER, { env: ENV, fetchImpl: cloud.fake, now: NOW, wait: async () => {} });
+      assert.equal(asked.length, 3, "each Workday page read once, in the AI stage only");
+      assert.ok(asked.every((u) => u.startsWith("https://acme.wd5.myworkdayjobs.com/wday/cxs/acme/Careers/job/")));
+      assert.equal(cloud.ai.length, 4, "the 3 ready roles and the fresh Workday role; never a role scored on its title");
+      assert.equal(latest.summary.aiScoredThisRun, 4);
+      assert.equal(latest.summary.passedFilter, 5, "the 40-day-old role was dropped once its date was known");
+      assert.equal(latest.summary.aiWaiting, 1, "the role whose page could not be read waits");
+      assert.equal(mine(cloud.db).roles_scored, 4, "only what was scored is counted");
+
+      const fresh = latest.results.find((r) => r.title === "Strategy Analyst 4");
+      assert.equal(fresh.method, "ai");
+      assert.equal(fresh.ageDays, 2, "the board shows the date the detail page gave");
+      assert.ok(!latest.results.some((r) => r.title === "Strategy Analyst 5"));
+      assert.equal(latest.results.find((r) => r.title === "Strategy Analyst 6").fit, null, "waiting, with no number");
+
+      // What one check read is saved for everyone: the description, and the date the sitemap lacked.
+      const saved = cloud.calls.filter((c) => c.method === "POST" && c.table === "postings").flatMap((c) => c.body);
+      const row4 = saved.find((r) => r.id === workdayRow(4).id);
+      assert.match(row4.description, /Strategy and operations role 4/);
+      assert.equal(Math.round((NOW - Date.parse(row4.posted_at)) / DAY), 2);
+      assert.ok(saved.find((r) => r.id === workdayRow(5).id).posted_at, "the old role's date is saved too, so the next check skips it");
+      assert.ok(!saved.some((r) => r.id === workdayRow(6).id));
+    });
+  });
+});
+
+test(`a check reads at most ${WORKDAY_DETAILS} Workday pages, and the rest wait without taking a ready role's place`, async () => {
+  await withEnv(ENV, async () => {
+    const asked = [];
+    const many = Array.from({ length: WORKDAY_DETAILS + 2 }, (_, i) => workdayRow(i + 1));
+    const ages = Object.fromEntries(many.map((_, i) => [i + 1, 1]));
+    const cloud = fakeCloud({ postings: [...many, { ...POSTINGS[0], id: "greenhouse:acme:ready", title: "Strategy Analyst 0 Ready" }], web: workdayPages(ages, asked) });
+    await withFetch(cloud.fake, async () => {
+      const latest = await runCloudCheck(USER, { env: ENV, fetchImpl: cloud.fake, now: NOW, wait: async () => {} });
+      assert.equal(asked.length, WORKDAY_DETAILS);
+      assert.ok(cloud.ai.some((c) => c.body.messages[1].content.includes("Title: Strategy Analyst 0 Ready\n")), "the ready Greenhouse role was scored");
+      assert.equal(latest.summary.aiScoredThisRun, WORKDAY_DETAILS + 1);
+      assert.equal(latest.summary.aiWaiting, 2);
     });
   });
 });
