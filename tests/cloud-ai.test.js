@@ -95,7 +95,8 @@ function fakeCloud({ usage = 0, siteCost = 0, running = [], openrouter = default
     runs: running.map((r) => ({ user_id: USER.id, ...r })),
     scores: [],
     ai_usage: usage ? [{ user_id: USER.id, day: TODAY, roles_scored: usage, cost_usd: 0 }] : [],
-    site_spend: siteCost ? [{ day: TODAY, roles_scored: 0, cost_usd: siteCost }] : []
+    site_spend: siteCost ? [{ day: TODAY, roles_scored: 0, cost_usd: siteCost }] : [],
+    watchlist: []
   };
   const calls = [];
   const ai = [];
@@ -809,6 +810,22 @@ test("the dials are saved only through the laptop app's checks, kept by What you
       cloud.db.preferences[0].prefs = { weights: { size: 9 } };
       assert.equal((await dials({ weights: { size: 1 } })).status, 400, "What you want comes first");
       assert.equal((await (await readDials(signedIn("/api/scoring"))).json()).weights.size, 0, "damaged saved dials read as off");
+    });
+  });
+});
+
+test("a check reads the companies the person added, under the names they gave them", async () => {
+  await withEnv(ENV, async () => {
+    const cloud = fakeCloud();
+    cloud.db.watchlist.push({ id: 1, user_id: USER.id, company: "Acme Robotics", ats: "greenhouse", board: "acme", url: null, added_at: new Date(NOW).toISOString(), removed_at: null });
+    cloud.db.watchlist.push({ id: 2, user_id: USER.id, company: "Gone Co", ats: "lever", board: "gone", url: null, added_at: new Date(NOW).toISOString(), removed_at: new Date(NOW).toISOString() });
+    await withFetch(cloud.fake, async () => {
+      const { status, body } = await post();
+      assert.equal(status, 200, JSON.stringify(body));
+      assert.equal(body.summary.ownCompanies, 1, "a removed company is left out");
+      assert.ok(body.results.length && body.results.every((r) => r.company === "Acme Robotics"));
+      const read = cloud.calls.find((c) => c.table === "watchlist");
+      assert.match(read.query, /user_id=eq\.22222222/, "read as the person, for the person");
     });
   });
 });

@@ -79,6 +79,8 @@
   // Tune your ranking: the saved dials and what the math needs ({ weights, context } from /api/scoring), and the
   // score math itself, the laptop app's src/yourscore.js, which the build copies to /vendor/.
   let scoring = null;
+  // The companies this person added from a careers link: { companies, max }.
+  let own = null;
   let scoreMath = null;
   import("/vendor/yourscore.js").then((m) => { scoreMath = m; renderBoard(); }).catch(() => {});
   let picks = { recruiting: "fulltime-2027", roles: new Set(), cities: new Set(), sectors: new Set(), every: false, age: 14 };
@@ -110,14 +112,15 @@
       return showCard("signedOut");
     }
     try {
-      const [m, st, last, mine, sc] = await Promise.all([api("/api/me"), api("/api/setup"), api("/api/check"),
-        api("/api/decision").catch(() => ({ decisions: [] })), api("/api/scoring").catch(() => null)]);
+      const [m, st, last, mine, sc, ow] = await Promise.all([api("/api/me"), api("/api/setup"), api("/api/check"),
+        api("/api/decision").catch(() => ({ decisions: [] })), api("/api/scoring").catch(() => null), api("/api/watchlist").catch(() => null)]);
       me = m;
       decisions = new Map((mine.decisions || []).map((d) => [d.postingId, d]));
       setup = st;
       board = last.latest;
       ai = last.ai || null;
       scoring = sc;
+      own = ow;
       $("who").textContent = me.email || "your account";
       $("landing").hidden = true;
       $("account").hidden = false;
@@ -241,7 +244,8 @@
         roles.length ? roles.join(", ") : "MBA roles of any kind",
         cities.length ? cities.join(", ") : "any city",
         `posted in the last ${picks.age} days`,
-        picks.every ? `every company (${companiesText()})` : every ? `every sector (${companiesText()} companies)` : `${sectors.join(", ")} (${companiesText()} companies)`
+        picks.every ? `every company (${companiesText()})` : every ? `every sector (${companiesText()} companies)` : `${sectors.join(", ")} (${companiesText()} companies)`,
+        own?.companies.length ? `${own.companies.length} you added` : null
       ].filter(Boolean).join(" · ");
       const by = setup.picked.auto;
       $("wantsBy").hidden = !by;
@@ -251,6 +255,55 @@
       $("wantsWhy").textContent = why;
     } else if (editing) {
       renderChips();
+    }
+    renderOwn();
+  }
+
+  // ---------- Step 2, continued: companies added from a careers link ----------
+
+  function renderOwn() {
+    $("own").hidden = !setup.picked || !own;
+    if ($("own").hidden) return;
+    const list = own.companies;
+    $("ownCount").textContent = list.length ? `(${list.length} of ${own.max})` : "";
+    $("ownList").replaceChildren(...list.map((c) => el("li", {},
+      el("b", { text: c.company }),
+      el("small", { text: `${c.system}, added ${day(c.addedAt)}` }),
+      el("button", { type: "button", className: "linkish", text: "Remove", "aria-label": `Remove ${c.company}`, onclick: () => removeCompany(c) }))));
+  }
+
+  async function addCompany(e) {
+    e.preventDefault();
+    const link = $("ownLink").value.trim();
+    if (!link) return toast("Paste a careers link first.", true);
+    $("ownAdd").disabled = true;
+    toast("Reading that job board...");
+    try {
+      const r = await api("/api/watchlist", { method: "POST", body: { link, name: $("ownName").value.trim() } });
+      if (r.added) {
+        own.companies = [...own.companies.filter((c) => c.id !== r.company.id), r.company];
+        track("company_added", { ats: r.company.ats });
+      }
+      $("ownLink").value = "";
+      $("ownName").value = "";
+      renderWants();
+      toast(r.note);
+    } catch (err) {
+      toast(err.message, true);
+    } finally {
+      $("ownAdd").disabled = false;
+    }
+  }
+
+  async function removeCompany(c) {
+    try {
+      await api(`/api/watchlist?id=${encodeURIComponent(c.id)}`, { method: "DELETE" });
+      own.companies = own.companies.filter((x) => x.id !== c.id);
+      renderWants();
+      track("company_removed", {});
+      toast(`Removed ${c.company}. Its roles leave your board with your next check.`);
+    } catch (err) {
+      toast(err.message, true);
     }
   }
 
@@ -917,6 +970,7 @@
     drop.addEventListener("dragleave", () => drop.classList.remove("over"));
     drop.addEventListener("drop", (e) => { e.preventDefault(); drop.classList.remove("over"); upload(e.dataTransfer.files[0]); });
     $("wantsForm").addEventListener("submit", saveWants);
+    $("ownForm").addEventListener("submit", addCompany);
     $("wantsEdit").addEventListener("click", () => { editing = true; renderWants(); });
     $("chooseMyself").addEventListener("click", () => { editing = true; renderWants(); });
     $("chooseForMe").addEventListener("click", chooseForMe);

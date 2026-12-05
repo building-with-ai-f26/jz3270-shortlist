@@ -72,6 +72,7 @@ function fakeSupabase(state) {
       return reply(first ? state.postings : []);
     }
     if (method === "GET" && table === "scores") return reply(state.scores || []);
+    if (method === "GET" && table === "watchlist") return reply(state.own || []);
     if (method === "GET" && table === "decisions") return reply(u.search.includes("decided_at=gte") ? (state.recentDecisions || []) : (state.decisions || []));
     // A check reserves its run row first; the fake hands back an id and counts the row as a recent check.
     if (method === "POST" && table === "runs") {
