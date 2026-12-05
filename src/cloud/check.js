@@ -154,11 +154,13 @@ async function readInputs(user, { env, fetchImpl }) {
     asUser(user, `/rest/v1/runs?select=run_at&user_id=eq.${q(user.id)}&summary->>status=eq.done&order=run_at.desc&limit=1`, { env, fetchImpl }),
     asUser(user, `/rest/v1/watchlist?select=company,ats,board&user_id=eq.${q(user.id)}&removed_at=is.null&order=added_at&limit=100`, { env, fetchImpl })
   ]);
-  for (const [res, what] of [[profileRes, "Reading your profile"], [prefsRes, "Reading your choices"], [lastRes, "Reading your last check"], [ownRes, "Reading your companies"]]) await ok(res, what);
+  for (const [res, what] of [[profileRes, "Reading your profile"], [prefsRes, "Reading your choices"], [lastRes, "Reading your last check"]]) await ok(res, what);
   const profile = (await profileRes.json())[0];
   const prefs = (await prefsRes.json())[0]?.prefs;
   const lastRunAt = (await lastRes.json())[0]?.run_at || null;
-  const own = (await ownRes.json()).filter((o) => HOSTED_ATS.includes(o.ats));
+  // The companies they added. If those cannot be read (for a minute while a release and its migration land), the
+  // check still runs on their sectors.
+  const own = ownRes.ok ? (await ownRes.json()).filter((o) => HOSTED_ATS.includes(o.ats)) : [];
   if (!profile?.resume_ciphertext) throw new HttpError("Upload your resume first.");
   if (!prefs?.setup?.sectors?.length) throw new HttpError("Pick at least one sector of companies first.");
   checkPrefs(prefs);
