@@ -149,6 +149,17 @@ test("the logo: the favicon, the phone icon and the link preview are on the site
   assert.doesNotMatch(svg, /<script|href=|url\(/i, "the icon loads nothing and runs nothing");
 });
 
+test("the Product Page, the demo and the laptop app use the same mark as the hosted site", () => {
+  const file = (f) => fs.readFileSync(new URL(`../${f}`, import.meta.url));
+  for (const f of ["icon.svg", "favicon-32.png", "apple-touch-icon.png"]) {
+    assert.ok(file(`docs/${f}`).equals(file(`site/${f}`)), `docs/${f} is a copy of site/${f}`);
+  }
+  assert.match(file("docs/index.html").toString(), /<link rel="icon" href="icon\.svg" type="image\/svg\+xml" \/>/);
+  const iconLine = (f) => file(f).toString().split("\n").find((l) => l.includes('rel="icon"'));
+  assert.equal(iconLine("docs/demo/index.html"), iconLine("public/index.html"), "the demo is built from the laptop app's page");
+  assert.ok(decodeURIComponent(iconLine("public/index.html")).includes("M262.5 554A421.5 421.5 0 0 1 662.1 139.1"), "the laptop app's icon is the mark");
+});
+
 test("Send feedback is a plain email link, one address everywhere, and the privacy page gives the same one", () => {
   const page = fs.readFileSync(new URL("../site/index.html", import.meta.url), "utf8");
   const privacy = fs.readFileSync(new URL("../site/privacy.html", import.meta.url), "utf8");
