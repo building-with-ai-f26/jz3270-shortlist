@@ -520,7 +520,8 @@ test("Workday roles get their detail page before the AI reads them: dated and sa
       const saved = cloud.calls.filter((c) => c.method === "POST" && c.table === "postings").flatMap((c) => c.body);
       const row4 = saved.find((r) => r.id === workdayRow(4).id);
       assert.match(row4.description, /Strategy and operations role 4/);
-      assert.equal(Math.round((NOW - Date.parse(row4.posted_at)) / DAY), 2);
+      // The page gives a date with no time (midnight UTC), so the age is whole days down, at any hour of the day.
+      assert.equal(Math.floor((NOW - Date.parse(row4.posted_at)) / DAY), 2);
       assert.ok(saved.find((r) => r.id === workdayRow(5).id).posted_at, "the old role's date is saved too, so the next check skips it");
       assert.ok(!saved.some((r) => r.id === workdayRow(6).id));
     });
