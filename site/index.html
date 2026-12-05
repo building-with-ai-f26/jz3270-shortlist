@@ -44,6 +44,10 @@
     .wordmark { margin: 0; font-family: var(--display); font-weight: 900; font-size: 44px; line-height: 0.9; text-transform: uppercase; }
     .account { display: flex; align-items: center; gap: 14px; font-size: 14px; color: var(--ink-2); min-width: 0; }
     .account b { color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 28ch; }
+    .account a { color: inherit; font-weight: 700; text-underline-offset: 3px; }
+    .account a, .account button { flex: none; white-space: nowrap; }
+    /* On a narrow phone the header has no room for Feedback next to the email and Sign out; the footer keeps it. */
+    @media (max-width: 480px) { .account a { display: none; } }
     .linkish { padding: 0; border: 0; background: none; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 
     /* Signed out: the pitch and the sign-in card. */
@@ -206,7 +210,7 @@
   <header>
     <div class="wrap">
       <p class="wordmark">Rolehop</p>
-      <div class="account ph-no-capture" id="account" hidden><b id="who"></b><button class="linkish" id="signOut" type="button">Sign out</button></div>
+      <div class="account ph-no-capture" id="account" hidden><b id="who"></b><a href="mailto:zhu@rolehop.ai?subject=Rolehop%20feedback" data-feedback="header">Feedback</a><button class="linkish" id="signOut" type="button">Sign out</button></div>
     </div>
   </header>
 
@@ -344,7 +348,7 @@
 
     <section class="yourdata" aria-labelledby="dataTitle">
       <h2 id="dataTitle">Your data</h2>
-      <p>Start over removes your resume and every score and check made from it; your choices stay. Delete my account removes everything, at once and for good.</p>
+      <p>Start over removes your resume and every score and check made from it; your choices and your saved, applied and passed roles stay. Delete my account removes everything, at once and for good.</p>
       <div class="row">
         <button class="btn" id="startOver" type="button">Start over</button>
         <button class="btn danger" id="deleteAccount" type="button">Delete my account</button>
@@ -361,7 +365,7 @@
   </div>
   <p class="toast" id="toast" hidden role="status" aria-live="polite"></p>
 
-  <footer><div class="wrap">Built for MBA students recruiting off-cycle. · <a href="/privacy">Privacy</a></div></footer>
+  <footer><div class="wrap">Built for MBA students recruiting off-cycle. · <a href="mailto:zhu@rolehop.ai?subject=Rolehop%20feedback" data-feedback="footer">Send feedback</a> · <a href="/privacy">Privacy</a></div></footer>
   <script src="/vendor/supabase.js" defer></script>
   <script src="/analytics.js" defer></script>
   <script src="/app.js" defer></script>

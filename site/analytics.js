@@ -18,6 +18,7 @@ window.shortlistAnalytics = (() => {
     role_applied: [],
     role_passed: ["reason"],
     list_downloaded: [],
+    feedback_opened: ["from"],
     resume_removed: [],
     account_deleted: []
   };

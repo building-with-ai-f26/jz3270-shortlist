@@ -211,6 +211,18 @@ This repository is public. Never put resume content, keys, emails or anything fr
   - Renaming the 2027 programs dial waits for the dials step.
 - **Save, Applied, Not for me** (`cloud/decisions`): the laptop app's decisions on the hosted board, with Saved, Applied and Passed on lists and a spreadsheet download. The role's copy comes from the person's own latest board, never from the page, so nobody can store a made-up role or decide on a role from someone else's board. Start over keeps the list (it is about roles, not the resume); Delete my account removes it. Walking it in the browser found three things, all fixed: a passed role's card showed the word "null" after its date, the spreadsheet dated an evening decision as the next day (UTC), and a tier heading stayed on the board after its last role was passed on.
 
+### Dec 5: rolehop.ai goes live, and the feedback link
+- **Shipped:** Jordan merged the rename, What you're recruiting for, and Save / Applied / Not for me (pull requests #13, #14, #15). Production at rolehop.ai showed the merge commit with AI on, and the secret search was clean.
+- **The domain, as set up:**
+  - rolehop.ai is registered at Cloudflare, which also runs its DNS. Vercel gave one CNAME, which Cloudflare allows on the root.
+  - Both records had to be DNS only: Cloudflare's proxy stops Vercel from issuing the certificate ("Proxy Detected").
+  - Vercel would not add `www` as a second domain, so `www` is proxied and redirected to rolehop.ai by Cloudflare's "Redirect from WWW to root" rule.
+  - Mail is Google Workspace (`zhu@rolehop.ai`), which already proved the domain to Google. Jordan confirmed the Google sign-in branding.
+  - Google's account picker still shows the Supabase project address; only brand verification (free, days) or a Supabase custom domain ($10 a month) changes it. Jordan chose neither yet.
+- **Feedback goes to `zhu@rolehop.ai`:** Jordan passed over the choice twice, and an address that works today beats an alias that might bounce. The header link hides on narrow phones, where it pushed Sign out off the screen; the footer link always shows.
+- **Build 5 material:** `BUILD5.md` lists each requirement with who does it, and has the video shot list. The Product Page edits (PRD v5, the Build 5 entry, the new name and an Open Rolehop button) were drafted as a diff, since Jordan edits `docs/index.html` by hand, and saved once he said yes. The numbers only Jordan has (rollback time, the outside run, spend, hours) are left in brackets.
+- **Every company (Jordan asked for "unlimited"):** not literally possible, but the hosted site can reach every company in the open directory, 9,935 on Greenhouse, Lever and Ashby, about 50 times today's 195. Decided: after Workday, since the directory is mostly tech startups and Workday is where consulting, banking and large employers post. It needs the daily fetch in batches, business-side roles only, title filtering in the database (one migration) and an "Every company" choice; the AI caps stay as they are.
+
 ## Open questions
 
 - **Vercel and Supabase design:** how checks that take minutes run in the cloud (background jobs rather than a single web request). Sign-in, row level security, resume encryption and the AI caps are decided.
