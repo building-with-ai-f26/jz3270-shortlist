@@ -18,6 +18,7 @@ import { scoreCacheKey, reasonType } from "../pipeline.js";
 import { asUser, asServer, readAll, ok } from "./supabase.js";
 import { decryptResume, encryptionKey } from "./crypto.js";
 import { hostedStarter, HOSTED_ATS, inList, upsertPostings } from "./postings.js";
+import { everyCompanyCount } from "./directory.js";
 import { HttpError } from "./http.js";
 import { aiOn, aiStatus, reserveAI, settleAI } from "./allowance.js";
 
@@ -52,7 +53,11 @@ export function profileText(resume, lookingFor = "") {
   return `# Profile\n\n## Resume\n\n${resume.trim()}\n\n## What I'm looking for\n\n${(lookingFor || "").trim()}\n`;
 }
 
-// The companies a person's check covers: the hosted starter companies in their chosen sectors.
+// What "Every company" calls the roles the database search left out, under Filtered out.
+export const LEFT_OUT = "No target keyword in title, or a place not on your list";
+
+// The companies a person's check covers: the hosted starter companies in their chosen sectors (with "Every
+// company", every starter company and the directory's, read by title instead; readEveryPosting).
 export function boardsFor(prefs = {}) {
   const sectors = prefs.setup?.sectors || [];
   return hostedStarter().filter((c) => sectors.includes(c.sector));
@@ -124,6 +129,7 @@ export function checkPrefs(prefs) {
   const shortList = (v) => Array.isArray(v) && v.length <= 200 && v.every((x) => typeof x === "string" && x.length <= 100);
   const bad = SHORT_LISTS.some((k) => prefs[k] !== undefined && !shortList(prefs[k])) ||
     !shortList(prefs.setup?.sectors || []) ||
+    (prefs.setup?.everyCompany !== undefined && typeof prefs.setup.everyCompany !== "boolean") ||
     (prefs.maxAgeDays !== undefined && !(Number.isInteger(prefs.maxAgeDays) && prefs.maxAgeDays >= 1 && prefs.maxAgeDays <= 30));
   if (bad) throw new HttpError("Your saved choices look damaged. Open What you want, check them, and save again.");
   return prefs;
@@ -147,21 +153,54 @@ async function readInputs(user, { env, fetchImpl }) {
 }
 
 // Today's open postings for these boards, without descriptions (those are read only for roles about to be scored).
-async function readPostings(user, boards, { env, fetchImpl, since }) {
-  const rows = [];
+async function readPostings(user, boards, { env, fetchImpl, since, prefs }) {
+  let rows = [];
+  let leftOut = 0;
   const call = (path, opts) => asUser(user, path, { ...opts, env, fetchImpl });
-  for (const ats of HOSTED_ATS) {
-    const names = boards.filter((b) => b.ats === ats).map((b) => b.board);
-    for (const group of chunks(names, 60)) {
-      const path = `/rest/v1/postings?select=id,ats,board,company,title,location,url,department,posted_at,first_seen` +
-        `&closed_at=is.null&ats=eq.${ats}&board=in.${q(inList(group))}&or=${q(`(posted_at.gte.${since},posted_at.is.null)`)}&order=id`;
-      rows.push(...await readAll(call, path));
+  if (prefs?.setup?.everyCompany) {
+    ({ rows, leftOut } = await readEveryPosting(user, prefs, { env, fetchImpl, since }));
+  } else {
+    for (const ats of HOSTED_ATS) {
+      const names = boards.filter((b) => b.ats === ats).map((b) => b.board);
+      for (const group of chunks(names, 60)) {
+        const path = `/rest/v1/postings?select=id,ats,board,company,title,location,url,department,posted_at,first_seen` +
+          `&closed_at=is.null&ats=eq.${ats}&board=in.${q(inList(group))}&or=${q(`(posted_at.gte.${since},posted_at.is.null)`)}&order=id`;
+        rows.push(...await readAll(call, path));
+      }
     }
   }
-  return rows.map((r) => ({
+  const postings = rows.map((r) => ({
     id: r.id, company: r.company, title: r.title, location: r.location || "", url: r.url || "",
     postedAt: r.posted_at, department: r.department || "", text: "", source: r.ats, board: r.board, firstSeen: r.first_seen
   }));
+  return { postings, leftOut };
+}
+
+// "Every company": about 10,000 companies cannot be named in one request, so the database is asked for open postings
+// in the window whose titles contain one of the person's title words and, when they chose cities, whose places
+// contain one of theirs or are blank. That is never narrower than the filter, which then runs as usual. The roles
+// it left out are counted (one more request), so they still show under Filtered out with their reason.
+const quoted = (v) => `"${String(v).replace(/["\\]/g, (c) => `\\${c}`)}"`;
+export function everyCompanyQuery(prefs, since) {
+  const words = prefs.titleInclude || [];
+  if (!words.length) throw new HttpError("Pick at least one kind of role to search every company.");
+  const places = prefs.locations || [];
+  const parts = [
+    `or(posted_at.gte.${since},posted_at.is.null)`,
+    `or(${words.map((w) => `title.ilike.${quoted(`*${w}*`)}`).join(",")})`,
+    ...(places.length ? [`or(${[...places.map((p) => `location.ilike.${quoted(`*${p}*`)}`), "location.is.null", 'location.eq.""'].join(",")})`] : [])
+  ];
+  return `closed_at=is.null&and=${q(`(${parts.join(",")})`)}`;
+}
+
+async function readEveryPosting(user, prefs, { env, fetchImpl, since }) {
+  const call = (path, opts) => asUser(user, path, { ...opts, env, fetchImpl });
+  const rows = await readAll(call, `/rest/v1/postings?select=id,ats,board,company,title,location,url,department,posted_at,first_seen` +
+    `&${everyCompanyQuery(prefs, since)}&order=id`);
+  const res = await call(`/rest/v1/postings?select=id&closed_at=is.null&or=${q(`(posted_at.gte.${since},posted_at.is.null)`)}`,
+    { headers: { Prefer: "count=exact", Range: "0-0" } });
+  const total = Number((res.ok && res.headers?.get?.("content-range") || "").match(/\/(\d+)$/)?.[1]);
+  return { rows, leftOut: Number.isFinite(total) ? Math.max(0, total - rows.length) : 0 };
 }
 
 async function readDescriptions(user, ids, { env, fetchImpl }) {
@@ -246,7 +285,8 @@ async function check(user, { env, fetchImpl, now, clock, progress, wait }) {
   const since = new Date(now - maxAge * 86400000).toISOString();
 
   // 1. Today's postings for these companies, and 2. the free filter.
-  const all = await readPostings(user, boards, { env, fetchImpl, since });
+  const every = Boolean(prefs.setup?.everyCompany);
+  const { postings: all, leftOut } = await readPostings(user, boards, { env, fetchImpl, since, prefs });
   const { kept, dropped } = runFilter(all, prefs, now);
 
   // 3. Scores saved for this resume are reused: keyword ranks, and AI fits (paid for once).
@@ -378,15 +418,16 @@ async function check(user, { env, fetchImpl, now, clock, progress, wait }) {
     const t = reasonType(d.reason);
     acc[t] = (acc[t] || 0) + 1;
     return acc;
-  }, {})).sort((a, b) => b[1] - a[1]).map(([reason, count]) => ({ reason, count }));
+  }, { ...(leftOut ? { [LEFT_OUT]: leftOut } : {}) })).sort((a, b) => b[1] - a[1]).map(([reason, count]) => ({ reason, count }));
 
   const aiOnBoard = results.filter((r) => r.method === "ai").length;
   const summary = {
     runAt: scoredAt,
     method: aiOnBoard ? "ai" : "keywords",
     model: aiOnBoard ? DEFAULT_MODEL : null,
-    companies: boards.length,
-    found: all.length,
+    companies: every ? everyCompanyCount() : boards.length,
+    everyCompany: every,
+    found: all.length + leftOut,
     passedFilter: kept.length - lateDropped.size,
     scored: results.length,
     scoredThisRun: rows.length,

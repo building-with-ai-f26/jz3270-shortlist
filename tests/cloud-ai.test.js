@@ -15,6 +15,8 @@ import { POST as saveSetup, GET as readSetup } from "../api/setup.js";
 import { picksFromWords, parsePicks, WHY_CHARS } from "../src/cloud/picks.js";
 import { STARTER_SECTORS } from "../src/setup.js";
 import { hostedStarter } from "../src/cloud/postings.js";
+import { everyCompanyCount } from "../src/cloud/directory.js";
+import { LEFT_OUT } from "../src/cloud/check.js";
 
 const ENV = {
   SUPABASE_URL: "https://dev-ref.supabase.co",
@@ -706,6 +708,66 @@ test("Find roles for me needs a resume and keeps the save rate limit, and a late
       assert.equal(byHand.status, 200);
       assert.equal(savedPrefs(cloud.db).setup.auto, undefined);
       assert.equal((await (await readSetup(signedIn("/api/setup"))).json()).picked.auto, null);
+    });
+  });
+});
+
+// "Every company" (step 4b): the setup choice, and a check that reads by title instead of by board.
+test("Every company is saved with every sector, kept by Find roles for me, and checked strictly", async () => {
+  await withEnv(ENV, async () => {
+    const cloud = fakeCloud();
+    await withFetch(cloud.fake, async () => {
+      const choices = (await (await readSetup(signedIn("/api/setup"))).json()).choices;
+      assert.equal(choices.everyCompanies, everyCompanyCount());
+      assert.ok(choices.everyCompanies > 9000, "the starter companies and the directory's");
+
+      const bad = await saveSetup(signedIn("/api/setup", { method: "POST", body: JSON.stringify({ everyCompany: "yes", sectors: ["ai"] }) }));
+      assert.equal(bad.status, 400);
+      const res = await saveSetup(signedIn("/api/setup", { method: "POST", body: JSON.stringify({ everyCompany: true, roles: ["strategy"], cities: ["newYork"], sectors: [], maxAgeDays: 14 }) }));
+      assert.equal(res.status, 200, await res.clone().text());
+      assert.equal((await res.json()).companies, everyCompanyCount());
+      assert.equal(savedPrefs(cloud.db).setup.everyCompany, true);
+      assert.deepEqual(savedPrefs(cloud.db).setup.sectors, Object.keys(STARTER_SECTORS), "every sector is saved with it");
+      assert.equal((await (await readSetup(signedIn("/api/setup"))).json()).picked.everyCompany, true);
+
+      const auto = await chooseForMe();
+      assert.equal(auto.status, 200);
+      assert.equal(savedPrefs(cloud.db).setup.everyCompany, true, "Find roles for me keeps the choice");
+      assert.equal(auto.body.companies, everyCompanyCount());
+
+      const off = await saveSetup(signedIn("/api/setup", { method: "POST", body: JSON.stringify({ roles: ["strategy"], sectors: ["ai"], maxAgeDays: 14 }) }));
+      assert.equal(off.status, 200);
+      assert.equal(savedPrefs(cloud.db).setup.everyCompany, undefined, "saving without it turns it off");
+    });
+  });
+});
+
+test("an Every company check asks the database by title and place, and counts what that search left out", async () => {
+  await withEnv(ENV, async () => {
+    const cloud = fakeCloud();
+    cloud.db.preferences[0].prefs = { ...PREFS, setup: { ...PREFS.setup, everyCompany: true } };
+    const asked = [];
+    const counting = async (url, opts = {}) => {
+      const u = new URL(url);
+      if (u.pathname === "/rest/v1/postings" && (opts.method || "GET") === "GET") asked.push({ query: decodeURIComponent(u.search), prefer: opts.headers?.Prefer });
+      // The window holds 1,000 more roles than the title search returned.
+      if (/count=exact/.test(opts.headers?.Prefer || "")) {
+        return { ok: true, status: 206, headers: new Headers({ "content-range": `0-0/${POSTINGS.length + 1000}` }), json: async () => [] };
+      }
+      return cloud.fake(url, opts);
+    };
+    await withFetch(counting, async () => {
+      const latest = await runCloudCheck(USER, { env: ENV, fetchImpl: counting, now: NOW });
+      const search = asked.find((a) => a.query.includes("and=("));
+      assert.ok(search, "one search by title");
+      assert.ok(!search.query.includes("board=in."), "no list of boards");
+      assert.ok(search.query.includes('title.ilike."*Strategy*"'), search.query);
+      assert.ok(search.query.includes('location.ilike."*New York*"') && search.query.includes("location.is.null"), "a place on their list, or none");
+      assert.ok(asked.some((a) => /count=exact/.test(a.prefer || "")), "the window is counted");
+      assert.equal(latest.summary.everyCompany, true);
+      assert.equal(latest.summary.companies, everyCompanyCount());
+      assert.equal(latest.summary.found, POSTINGS.length + 1000, "found counts every role in the window");
+      assert.deepEqual(latest.droppedByReason.find((d) => d.reason === LEFT_OUT), { reason: LEFT_OUT, count: 1000 });
     });
   });
 });
