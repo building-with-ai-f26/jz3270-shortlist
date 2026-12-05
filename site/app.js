@@ -44,6 +44,12 @@
   }
 
   const day = (iso) => (iso ? new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "");
+  // 2026-12-04 in this person's own time zone, for the spreadsheet (toISOString would give tomorrow's date on a US evening).
+  function isoDay(when) {
+    const d = new Date(when);
+    if (Number.isNaN(d.getTime())) return "";
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
   function ago(iso) {
     const mins = Math.round((Date.now() - Date.parse(iso)) / 60000);
     if (!(mins >= 1)) return "just now";
@@ -66,6 +72,10 @@
   // "Find roles for me": true while it runs, and the reason for the last picks, kept only on this page (never saved).
   let choosing = false;
   let chosen = null;
+  // This person's decisions on roles, by posting id: { decision, reason, snapshot, decidedAt }. The board shows "open"
+  // (everything not passed on) or one kind of decision as a list.
+  let decisions = new Map();
+  let view = "open";
   let picks = { recruiting: "fulltime-2027", roles: new Set(), cities: new Set(), sectors: new Set(), age: 14 };
 
   async function api(path, { method = "GET", body, headers = {} } = {}) {
@@ -95,8 +105,10 @@
       return showCard("signedOut");
     }
     try {
-      const [m, st, last] = await Promise.all([api("/api/me"), api("/api/setup"), api("/api/check")]);
+      const [m, st, last, mine] = await Promise.all([api("/api/me"), api("/api/setup"), api("/api/check"),
+        api("/api/decision").catch(() => ({ decisions: [] }))]);
       me = m;
+      decisions = new Map((mine.decisions || []).map((d) => [d.postingId, d]));
       setup = st;
       board = last.latest;
       ai = last.ai || null;
@@ -442,7 +454,7 @@
     const fit = byAI
       ? el("div", { className: `fit ${t}`, "aria-label": `AI fit ${r.fit ?? 0}` }, el("b", { text: String(r.fit ?? 0) }), el("small", { text: "fit" }))
       : el("div", { className: "fit waiting", "aria-label": "Not AI-scored yet" }, el("small", { text: "waiting" }));
-    return el("article", { className: "role" },
+    const card = el("article", { className: "role" },
       fit,
       el("div", {},
         el("h3", { text: r.title }),
@@ -450,7 +462,29 @@
         r.dealbreaker ? el("p", { className: "bar", text: r.dealbreaker }) : null,
         byAI && r.why ? el("p", { className: "why", text: r.why }) : null,
         byAI && r.gap ? el("p", { className: "gap", text: `Gap: ${r.gap}` }) : null,
-        links));
+        links,
+        // A role passed on leaves the open board at once; Undo in "Passed on" brings it back.
+        decisionSlot(r.id, (decision) => { if (decision === "passed" && view === "open") dropCard(card); })));
+    return card;
+  }
+
+  // Takes a passed role off the board without redrawing it, so "Show all" and the scroll position stay. A tier
+  // heading left with no roles under it goes too, and the column counts follow.
+  function dropCard(card) {
+    const list = card.parentElement;
+    card.remove();
+    for (const head of list.querySelectorAll("p.tier")) {
+      if (!head.nextElementSibling?.matches("article.role")) head.remove();
+    }
+    if (!list.querySelector("article.role, .more")) list.append(el("p", { className: "note", text: "Nothing left here. Roles you passed on are under Passed on." }));
+    columnCounts();
+  }
+
+  function columnCounts() {
+    const shown = (board?.results || []).filter((r) => decisions.get(r.id)?.decision !== "passed");
+    $("gradCount").textContent = String(shown.filter((r) => r.cohort === GRAD).length);
+    $("openCount").textContent = String(shown.filter((r) => r.cohort !== GRAD).length);
+    return shown;
   }
 
   function fillColumn(listId, roles, showAll = false) {
@@ -484,14 +518,17 @@
       count(s.aiScored, "AI-scored so far"),
       count(s.newCount, "New since last check", "new"));
     $("methodNote").textContent = methodNote(s);
-    const grad = results.filter((r) => r.cohort === GRAD);
-    const open = results.filter((r) => r.cohort !== GRAD);
+    renderViews();
+    $("cols").hidden = view !== "open";
+    $("tracker").hidden = view === "open";
+    if (view !== "open") renderTracker();
+    const shown = columnCounts();
+    const grad = shown.filter((r) => r.cohort === GRAD);
+    const open = shown.filter((r) => r.cohort !== GRAD);
     // The columns follow what this person is recruiting for; a board saved before Dec 4 has no labels and keeps the old ones.
     const [first, second] = s.columns || [];
     if (first) { $("gradLabel").textContent = first.title; $("gradNote").textContent = first.note; }
     if (second) { $("openLabel").textContent = second.title; $("openNote").textContent = second.note; }
-    $("gradCount").textContent = String(grad.length);
-    $("openCount").textContent = String(open.length);
     fillColumn("gradList", grad);
     fillColumn("openList", open);
     const dropped = board.droppedByReason || [];
@@ -527,10 +564,131 @@
     return parts.join(" ");
   }
 
+  // ---------- Decisions: Save, Applied, Not for me ----------
+
+  const PASS_LABELS = { function: "Wrong function", senior: "Too senior", location: "Wrong location", company: "Not interested in the company", other: "Something else" };
+  const VIEWS = [{ key: "open", label: "Open" }, { key: "saved", label: "Saved" }, { key: "applied", label: "Applied" }, { key: "passed", label: "Passed on" }];
+  const DECIDED = { saved: "Saved", applied: "Applied", passed: "Passed on" };
+
+  // The buttons under a role. Not for me first asks why; once decided, the role shows its tag, the day, and Undo.
+  // onChange(decision) runs after each saved change, so the board or the list can update around it.
+  function decisionSlot(id, onChange) {
+    const slot = el("div", { className: "decide" });
+    let asking = false;
+    const send = async (decision, reason) => {
+      for (const b of slot.querySelectorAll("button")) b.disabled = true;
+      try {
+        await setDecision(id, decision, reason);
+        asking = false;
+        paint();
+        onChange?.(decision);
+      } catch (err) {
+        toast(err.message, true);
+        paint();
+      }
+    };
+    const button = (text, onclick, className) => el("button", { type: "button", className, text, onclick });
+    function paint() {
+      const d = decisions.get(id);
+      if (asking) {
+        slot.replaceChildren(el("span", { text: "Why not?" }),
+          ...Object.entries(PASS_LABELS).map(([key, label]) => button(label, () => send("passed", key))),
+          button("Cancel", () => { asking = false; paint(); }, "linkish"));
+      } else if (!d) {
+        slot.replaceChildren(button("Save", () => send("saved")), button("Applied", () => send("applied")),
+          button("Not for me", () => { asking = true; paint(); }));
+      } else {
+        const tag = d.decision === "passed" ? `Passed on: ${PASS_LABELS[d.reason] || "Something else"}` : DECIDED[d.decision];
+        // replaceChildren would print a null as the word "null", so the optional button is left out instead.
+        slot.replaceChildren(...[el("span", { className: `dtag ${d.decision}`, text: tag }), el("span", { text: day(d.decidedAt) }),
+          d.decision === "saved" ? button("Applied", () => send("applied")) : null,
+          button("Undo", () => send("clear"), "linkish")].filter(Boolean));
+      }
+    }
+    paint();
+    return slot;
+  }
+
+  async function setDecision(id, decision, reason) {
+    const r = await api("/api/decision", { method: "POST", body: { postingId: id, decision, reason } });
+    if (decision === "clear") decisions.delete(id);
+    else decisions.set(id, r.decision);
+    if (decision === "saved") track("role_saved");
+    if (decision === "applied") track("role_applied");
+    if (decision === "passed") track("role_passed", { reason });
+    renderViews();
+  }
+
+  function renderViews() {
+    const n = { open: (board?.results || []).filter((r) => decisions.get(r.id)?.decision !== "passed").length };
+    for (const k of Object.keys(DECIDED)) n[k] = [...decisions.values()].filter((d) => d.decision === k).length;
+    $("views").replaceChildren(...VIEWS.map((v) => el("button", {
+      type: "button", className: "chip", "aria-pressed": String(view === v.key), onclick: () => { view = v.key; renderBoard(); }
+    }, v.label, el("small", { text: ` ${n[v.key]}` }))));
+  }
+
+  // Saved, Applied or Passed on: every role with that decision, newest first, from the snapshot kept when it was made,
+  // so a role stays on the list after it leaves the board.
+  function renderTracker() {
+    const list = [...decisions.entries()].filter(([, d]) => d.decision === view)
+      .sort((a, b) => Date.parse(b[1].decidedAt) - Date.parse(a[1].decidedAt));
+    $("trackerTitle").textContent = `${DECIDED[view]} (${list.length})`;
+    $("trackerNote").textContent = view === "passed"
+      ? "Roles you passed on, and why. Undo puts a role back on your board."
+      : "Your list stays until you delete your account, even after Start over. The spreadsheet has every role you saved, applied to or passed on.";
+    $("trackerList").replaceChildren(...(list.length
+      ? list.map(([id, d]) => trackerCard(id, d))
+      : [el("li", { className: "note", text: view === "passed" ? "Nothing passed on yet." : `Nothing ${DECIDED[view].toLowerCase()} yet. Use the buttons under a role on your board.` })]));
+  }
+
+  function trackerCard(id, d) {
+    const s = d.snapshot || {};
+    const byAI = s.method === "ai" && typeof s.fit === "number";
+    const t = !byAI ? "waiting" : s.dealbreaker ? "long" : s.fit >= 75 ? "strong" : s.fit >= 50 ? "possible" : "long";
+    return el("li", { className: "role" },
+      byAI ? el("div", { className: `fit ${t}`, "aria-label": `AI fit ${s.fit}` }, el("b", { text: String(s.fit) }), el("small", { text: "fit" }))
+        : el("div", { className: "fit waiting", "aria-label": "No AI fit" }, el("small", { text: "no fit" })),
+      el("div", {},
+        el("h3", { text: s.title || "A role" }),
+        el("p", { className: "meta" }, el("b", { text: s.company || "" }), s.location ? el("span", { text: s.location }) : null),
+        s.url ? el("p", { className: "rlinks" }, el("a", { href: s.url, target: "_blank", rel: "noopener noreferrer", text: "Open posting ↗" })) : null,
+        decisionSlot(id, () => renderBoard())));
+  }
+
+  // The spreadsheet, made in this browser from this person's own decisions and sent nowhere. Job board text that
+  // starts with = + - @ could be read as a formula by a spreadsheet, so those cells start with an apostrophe.
+  function csvCell(v) {
+    let text = v === null || v === undefined ? "" : String(v);
+    if (/^[=+\-@\t\r]/.test(text)) text = `'${text}`;
+    return `"${text.replace(/"/g, '""')}"`;
+  }
+  function downloadList() {
+    const order = { applied: 0, saved: 1, passed: 2 };
+    const rows = [["Status", "Decided on", "Company", "Role", "Location", "AI fit", "Why not", "Link"],
+      ...[...decisions.values()]
+        .sort((a, b) => order[a.decision] - order[b.decision] || Date.parse(b.decidedAt) - Date.parse(a.decidedAt))
+        .map((d) => {
+          const s = d.snapshot || {};
+          return [DECIDED[d.decision], isoDay(d.decidedAt), s.company, s.title, s.location, s.method === "ai" ? s.fit : "",
+            d.decision === "passed" ? PASS_LABELS[d.reason] || "" : "", s.url || ""];
+        })];
+    const csv = "\ufeff" + rows.map((r) => r.map(csvCell).join(",")).join("\r\n") + "\r\n";
+    const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+    // A blob: address made on this page, not text from a server, so it is set here rather than through el().
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `rolehop-list-${isoDay(Date.now())}.csv`;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    track("list_downloaded");
+  }
+
   // ---------- Your data ----------
 
   async function startOver() {
-    if (!window.confirm("Remove your resume and every score and check made from it? Your choices stay.")) return;
+    if (!window.confirm("Remove your resume and every score and check made from it? Your choices and your saved, applied and passed roles stay.")) return;
     try {
       await api("/api/resume", { method: "DELETE" });
       track("resume_removed");
@@ -629,6 +787,7 @@
     $("removeResume").addEventListener("click", startOver);
     $("checkBtn").addEventListener("click", runCheck);
     $("startOver").addEventListener("click", startOver);
+    $("downloadList").addEventListener("click", downloadList);
     $("deleteAccount").addEventListener("click", deleteAccount);
   }
 
