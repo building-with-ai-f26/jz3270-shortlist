@@ -17,6 +17,7 @@ import { POST as runCheck } from "../api/check.js";
 import { POST as saveSetup } from "../api/setup.js";
 import { DELETE as deleteAccount } from "../api/account.js";
 import { GET as refresh } from "../api/refresh-postings.js";
+import { GET as readDecisions, POST as decide, DECISIONS_PER_HOUR } from "../api/decision.js";
 
 const KEY_B64 = crypto.randomBytes(32).toString("base64");
 const ENV = {
@@ -71,6 +72,7 @@ function fakeSupabase(state) {
       return reply(first ? state.postings : []);
     }
     if (method === "GET" && table === "scores") return reply(state.scores || []);
+    if (method === "GET" && table === "decisions") return reply(u.search.includes("decided_at=gte") ? (state.recentDecisions || []) : (state.decisions || []));
     // A check reserves its run row first; the fake hands back an id and counts the row as a recent check.
     if (method === "POST" && table === "runs") {
       state.recentRuns = [...(state.recentRuns || []), { id: (state.recentRuns || []).length + 1 }];
@@ -248,6 +250,51 @@ test("an internship search keeps internships, drops full-time roles and other ye
       const reasons = board.droppedByReason.map((d) => d.reason);
       assert.ok(reasons.includes("Track is Full-time") && reasons.includes("For another year"), reasons.join(", "));
       assert.deepEqual(board.summary.columns.map((c) => c.title), ["MBA summer internships", "Other internships"]);
+    });
+  });
+});
+
+test("decisions are read as the person, and saved by the server from their own board only", async () => {
+  await withEnv(ENV, async () => {
+    const onBoard = { id: "greenhouse:acme:1", title: "Strategy Analyst", company: "Acme", location: "New York, NY", url: "https://boards.greenhouse.io/acme/jobs/1",
+      fit: 72, method: "ai", dealbreaker: null, track: "Full-time", cohort: "Open now", ageDays: 2 };
+    const state = { lastRun: [{ summary: { results: [onBoard] } }], decisions: [], recentDecisions: [] };
+    const { fake, calls } = fakeSupabase(state);
+    const post = (body) => decide(signedIn("/api/decision", { method: "POST", body: JSON.stringify(body) }));
+    await withFetch(fake, async () => {
+      assert.equal((await decide(new Request("https://site.test/api/decision", { method: "POST", body: "{}" }))).status, 401);
+      assert.equal((await post({ postingId: onBoard.id, decision: "starred" })).status, 400);
+      assert.equal((await post({ postingId: onBoard.id, decision: "passed" })).status, 400, "a pass needs a reason");
+      assert.equal((await post({ postingId: onBoard.id, decision: "passed", reason: "toString" })).status, 400);
+      const missing = await post({ postingId: "greenhouse:other:9", decision: "saved" });
+      assert.equal(missing.status, 400, "a role on nobody's board, or someone else's, is refused");
+
+      const res = await post({ postingId: onBoard.id, decision: "passed", reason: "senior", snapshot: { title: "Made up" } });
+      assert.equal(res.status, 200, await res.clone().text());
+      const write = calls.find((c) => c.method === "POST" && c.path === "/rest/v1/decisions");
+      assert.equal(write.key, ENV.SUPABASE_SECRET_KEY, "written by the server");
+      assert.equal(write.body.user_id, USER.id);
+      assert.equal(write.body.snapshot.title, "Strategy Analyst", "the snapshot comes from the board, never the request");
+      assert.equal(write.body.snapshot.url, onBoard.url);
+      assert.equal(write.body.reason, "senior");
+
+      // A role that left the board can still change, from the snapshot kept with its decision.
+      state.lastRun = [];
+      state.decisions = [{ snapshot: { title: "Strategy Analyst" } }];
+      assert.equal((await post({ postingId: onBoard.id, decision: "applied" })).status, 200);
+      const cleared = await post({ postingId: onBoard.id, decision: "clear" });
+      assert.equal(cleared.status, 200);
+      const del = calls.find((c) => c.method === "DELETE" && c.path === "/rest/v1/decisions");
+      assert.ok(del.query.includes(`user_id=eq.${USER.id}`) && del.query.includes(`posting_id=eq.${onBoard.id}`), "only this person's row");
+
+      state.recentDecisions = Array.from({ length: DECISIONS_PER_HOUR }, (_, i) => ({ posting_id: String(i) }));
+      assert.equal((await post({ postingId: onBoard.id, decision: "saved" })).status, 429);
+
+      state.decisions = [{ posting_id: onBoard.id, decision: "saved", reason: null, snapshot: { title: "Strategy Analyst" }, decided_at: "2026-12-04T15:00:00Z" }];
+      const list = await readDecisions(signedIn("/api/decision"));
+      assert.equal((await list.json()).decisions[0].postingId, onBoard.id);
+      const reads = calls.filter((c) => c.method === "GET" && c.path === "/rest/v1/decisions");
+      assert.ok(reads.every((c) => c.asUserToken === "Bearer good-token"), "every read is as the person");
     });
   });
 });

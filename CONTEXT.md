@@ -204,6 +204,12 @@ This repository is public. Never put resume content, keys, emails or anything fr
   - After: Workday and SmartRecruiters in the daily fetch, Add a company from a careers link (one migration), the dials, Vercel Schedules, server-side checks, a weekly email and an upkeep email to Jordan.
 - **The name:** Rolehop, so the domain could be better. Jordan first picked Big Board, then found it sounded odd; that commit was never pushed. The site and email move to a new domain Jordan buys, with the old address redirecting to it. Only visible text changes; the repository, `package.json`, Vercel and Supabase projects and file names keep `shortlist`. The privacy page says the site was called Shortlist until December 2026. The board design is still called the Big Board in `DESIGN.md`.
 - **Email:** Jordan sets up Resend (free plan, 100 emails a day) on the new domain. Nothing is sent until he adds the keys and approves the AI cost.
+- **Domain:** Jordan registered rolehop.ai. He adds it in Vercel and to Supabase prod's redirect list first; the Site URL, the redirect from `jz3270-shortlist.vercel.app` and Google's consent screen change only after the rename merges.
+- **What you're recruiting for** (`cloud/recruiting-for`): "A full-time role after graduating in 2027" (the default, so no board changes) or "A summer 2027 internship (first-years)". The choice sets the tracks, the column names and a drop for titles naming another year. Decided along the way:
+  - The MBA internship column first matched any master's or graduate wording (14 roles on dev, mostly engineering), so it now needs MBA, business school or summer associate (3 roles, all Formlabs).
+  - The plan had sent the choice to PostHog with `setup_saved`; it was left out, since analytics never carry choices.
+  - Renaming the 2027 programs dial waits for the dials step.
+- **Save, Applied, Not for me** (`cloud/decisions`): the laptop app's decisions on the hosted board, with Saved, Applied and Passed on lists and a spreadsheet download. The role's copy comes from the person's own latest board, never from the page, so nobody can store a made-up role or decide on a role from someone else's board. Start over keeps the list (it is about roles, not the resume); Delete my account removes it. Walking it in the browser found three things, all fixed: a passed role's card showed the word "null" after its date, the spreadsheet dated an evening decision as the next day (UTC), and a tier heading stayed on the board after its last role was passed on.
 
 ## Open questions
 

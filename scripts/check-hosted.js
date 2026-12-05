@@ -41,7 +41,8 @@ const api = {
   setup: await import("../api/setup.js"),
   check: await import("../api/check.js"),
   account: await import("../api/account.js"),
-  me: await import("../api/me.js")
+  me: await import("../api/me.js"),
+  decision: await import("../api/decision.js")
 };
 const site = (token, method, route, { body, headers = {}, query = "" } = {}) =>
   api[route][method](new Request(`https://hosted-check.test/api/${route}${query}`, {
@@ -164,7 +165,20 @@ try {
   check("no role was paid for twice: AI scores saved equal roles counted", (await aiScoresOf(a.id)) === usage.roles_scored && fakeAI.calls === usage.roles_scored,
     `${usage.roles_scored} counted, ${fakeAI.calls} calls`);
   res = await site(a.token, "GET", "check");
-  check("A's last board comes back", res.status === 200 && (await res.json()).latest?.summary?.scored > 0);
+  const aBoard = (await res.json()).latest;
+  check("A's last board comes back", res.status === 200 && aBoard?.summary?.scored > 0);
+
+  // Decisions: A saves one role, passes on another with a reason, and undoes a third; the server keeps the snapshot.
+  const [r1, r2, r3] = aBoard?.results || [];
+  const decide = (who, body) => site(who.token, "POST", "decision", { body: JSON.stringify(body) });
+  const saved = await decide(a, { postingId: r1?.id, decision: "saved", snapshot: { title: "Made up" } });
+  const passed = await decide(a, { postingId: r2?.id, decision: "passed", reason: "senior" });
+  await decide(a, { postingId: r3?.id, decision: "applied" });
+  const undone = await decide(a, { postingId: r3?.id, decision: "clear" });
+  const aDecisions = (await (await site(a.token, "GET", "decision")).json()).decisions || [];
+  check("A saves, passes with a reason and undoes, and the list comes back", saved.status === 200 && passed.status === 200 && undone.status === 200 &&
+    aDecisions.length === 2 && aDecisions.some((d) => d.decision === "passed" && d.reason === "senior"), `${aDecisions.length} decisions`);
+  check("the saved snapshot is the board's, not what the page sent", aDecisions.find((d) => d.postingId === r1?.id)?.snapshot?.title === r1?.title);
 
   // The end of the allowance: with 2 left, a check can AI-score at most 2.
   await rest("PATCH", `/rest/v1/ai_usage?user_id=eq.${a.id}&day=eq.${today}`, { key: SECRET, body: { roles_scored: AI_ROLES_PER_DAY - 2 } });
@@ -178,6 +192,11 @@ try {
   check("B cannot read A's resume", rows(await rest("GET", `/rest/v1/profiles?select=resume_ciphertext&user_id=eq.${a.id}`, { token: b.token })).length === 0);
   check("B cannot read A's scores", rows(await rest("GET", `/rest/v1/scores?select=posting_id&user_id=eq.${a.id}`, { token: b.token })).length === 0);
   check("B cannot read A's checks", rows(await rest("GET", `/rest/v1/runs?select=id&user_id=eq.${a.id}`, { token: b.token })).length === 0);
+  check("B cannot read A's decisions", rows(await rest("GET", `/rest/v1/decisions?select=posting_id&user_id=eq.${a.id}`, { token: b.token })).length === 0);
+  res = await site(b.token, "POST", "decision", { body: JSON.stringify({ postingId: r1?.id, decision: "saved" }) });
+  check("B cannot decide on a role from A's board", res.status === 400, `HTTP ${res.status}`);
+  const forgedDecision = await rest("POST", "/rest/v1/decisions", { token: b.token, body: { user_id: b.id, posting_id: "made-up", decision: "saved", snapshot: {} } });
+  check("B cannot write a decision directly", forgedDecision.status === 401 || forgedDecision.status === 403, `HTTP ${forgedDecision.status}`);
   const forged = await rest("POST", "/rest/v1/scores", { token: b.token, body: { user_id: b.id, posting_id: first.results?.[0]?.id || "x", method: "keywords", cache_key: "x", fit: 100 } });
   check("B cannot write a score for itself", forged.status === 401 || forged.status === 403, `HTTP ${forged.status}`);
   check("B cannot read A's AI usage", rows(await rest("GET", `/rest/v1/ai_usage?select=roles_scored&user_id=eq.${a.id}`, { token: b.token })).length === 0);

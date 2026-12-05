@@ -7,15 +7,10 @@ import path from "node:path";
 import { paths, readJson } from "./pipeline.js";
 import { matchesAny } from "./filter.js";
 import { rankSignals } from "./setup.js";
+import { DECISIONS, PASS_REASONS, decisionProblem, snapshot } from "./decision-rules.js";
 
-export const DECISIONS = ["saved", "applied", "passed"];
-export const PASS_REASONS = {
-  function: "Wrong function",
-  senior: "Too senior",
-  location: "Wrong location",
-  company: "Not interested in the company",
-  other: "Something else"
-};
+// The kinds, the reasons and the snapshot are shared with the hosted site (src/decision-rules.js).
+export { DECISIONS, PASS_REASONS };
 // A rule is suggested once this many roles passed on for the same reason share a title word.
 const SUGGEST_AT = 3;
 // Words that say nothing about the job, so they are never suggested as a rule.
@@ -38,15 +33,6 @@ function findRole(id, demo) {
   return found ? { role: found, from: "explore", method: explored.summary?.method || null } : null;
 }
 
-// What the learning model will need later, as Rolehop showed it at the moment of the decision.
-function snapshot({ role, from, method }) {
-  return {
-    title: role.title, company: role.company, location: role.location || "", ats: role.id.split(":")[0],
-    fit: role.fit ?? null, method, dealbreaker: Boolean(role.dealbreaker), track: role.track || null,
-    cohort: role.cohort || null, ageDays: role.ageDays ?? null, from
-  };
-}
-
 // decision is "saved", "applied", "passed" (with a reason from PASS_REASONS) or "clear" to undo.
 export function decide(id, decision, reason, { demo = false, now = Date.now() } = {}) {
   if (typeof id !== "string" || !id) throw new Error("Pick a role first.");
@@ -54,8 +40,8 @@ export function decide(id, decision, reason, { demo = false, now = Date.now() } 
   if (decision === "clear") {
     delete store.decisions[id];
   } else {
-    if (!DECISIONS.includes(decision)) throw new Error(`Unknown decision: ${decision}`);
-    if (decision === "passed" && !(reason in PASS_REASONS)) throw new Error("Pick why it is not for you.");
+    const problem = decisionProblem(decision, reason);
+    if (problem) throw new Error(problem);
     const found = findRole(id, demo);
     if (!found) throw new Error("That role is not in your latest check or explore results.");
     store.decisions[id] = {
