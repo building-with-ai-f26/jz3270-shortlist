@@ -1,6 +1,6 @@
-# Shortlist
+# Rolehop
 
-> **One-line pitch:** For MBA students recruiting off-cycle, Shortlist checks the job boards of every company on your list in one run, drops the roles you cannot get, and ranks the rest against your resume with a reason for each.
+> **One-line pitch:** For MBA students recruiting off-cycle, Rolehop checks the job boards of every company on your list in one run, drops the roles you cannot get, and ranks the rest against your resume with a reason for each.
 
 - **Builder:** Jordan Zhu (`@jz3270`)
 - **Pod:** [Pod 9]
@@ -52,7 +52,7 @@ npm test            # 89 automated tests
 npm start           # live mode on http://localhost:3000
 ```
 
-The first time, a setup screen opens in the browser. Add your resume, then pick the kinds of roles, cities, sectors of companies to watch, and your schools, and write a few sentences on what you are looking for. Choose free keyword scoring, or paste an OpenRouter key for AI scoring. Save, and Shortlist runs its first check. Settings, under the logo, reopens setup any time.
+The first time, a setup screen opens in the browser. Add your resume, then pick the kinds of roles, cities, sectors of companies to watch, and your schools, and write a few sentences on what you are looking for. Choose free keyword scoring, or paste an OpenRouter key for AI scoring. Save, and Rolehop runs its first check. Settings, under the logo, reopens setup any time.
 
 Everything you enter stays in `data/`, which is gitignored:
 
