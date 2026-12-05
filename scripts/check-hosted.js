@@ -222,7 +222,16 @@ try {
   check("it counts as 1 of B's AI scores today, at its real cost", bUsage.roles_scored === bUsedBefore + 1 && auto.ai?.left === AI_ROLES_PER_DAY - bUsedBefore - 1 &&
     Math.abs(Number(bUsage.cost_usd) - FAKE_COST) < 1e-6, `${auto.ai?.left} of ${auto.ai?.limit} left`);
   res = await site(b.token, "GET", "setup");
-  check("the page reads the picks back, marked as chosen by AI", res.status === 200 && (await res.json()).picked?.auto === "ai");
+  const bSetup = await res.json();
+  check("the page reads the picks back, marked as chosen by AI", res.status === 200 && bSetup.picked?.auto === "ai");
+  check("a Class of 2027 resume is read as a full-time search", bSetup.picked?.recruiting === "fulltime-2027" && bSetup.choices?.recruiting?.length === 2,
+    bSetup.picked?.recruiting);
+  // What they are recruiting for: B switches to a summer internship (setup saves are 2 seconds apart).
+  await new Promise((r) => setTimeout(r, 2100));
+  res = await site(b.token, "POST", "setup", { body: JSON.stringify({ recruiting: "internship-2027", roles: ["strategy"], sectors: ["ai"], maxAgeDays: 30 }) });
+  const bIntern = rows(await rest("GET", `/rest/v1/preferences?select=prefs&user_id=eq.${b.id}`, { key: SECRET }))[0]?.prefs;
+  check("B can switch to a summer internship search, which keeps only internships", res.status === 200 &&
+    bIntern?.setup?.recruiting === "internship-2027" && JSON.stringify(bIntern.tracks) === '["Internship"]', `HTTP ${res.status}`);
 
   // The per-person rate limit (five checks in ten minutes, counted from rows written before any work) and one
   // check at a time.

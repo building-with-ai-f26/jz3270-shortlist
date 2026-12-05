@@ -218,6 +218,40 @@ test("a check reads shared postings as the person, ranks what passes, and saves 
   });
 });
 
+test("an internship search keeps internships, drops full-time roles and other years, and names its columns", async () => {
+  await withEnv(ENV, async () => {
+    const posting = (id, title) => ({
+      id: `greenhouse:acme:${id}`, ats: "greenhouse", board: "acme", company: "Acme", title, location: "New York, NY",
+      url: `https://boards.greenhouse.io/acme/jobs/${id}`, department: "", posted_at: new Date(NOW - DAY).toISOString(),
+      first_seen: new Date(NOW - DAY).toISOString()
+    });
+    const state = {
+      recentRuns: [],
+      lastRun: [],
+      profile: { resume_ciphertext: encryptResume(RESUME, USER.id, encryptionKey(ENV)), looking_for: "" },
+      prefs: buildPreferences({ recruiting: "internship-2027", roles: ["strategy"], cities: ["newYork"] }),
+      postings: [
+        posting(1, "MBA Summer Associate, Strategy"),
+        posting(2, "Strategy Intern"),
+        posting(3, "Strategy & Operations Analyst"),
+        posting(4, "2026 Summer Intern, Strategy")
+      ]
+    };
+    state.prefs.setup.sectors = ["ai"];
+    const { fake } = fakeSupabase(state);
+    await withFetch(fake, async () => {
+      const res = await runCheck(signedIn("/api/check", { method: "POST" }));
+      assert.equal(res.status, 200, await res.clone().text());
+      const board = await res.json();
+      const cohort = Object.fromEntries(board.results.map((r) => [r.title, r.cohort]));
+      assert.deepEqual(cohort, { "MBA Summer Associate, Strategy": "2027 grad", "Strategy Intern": "Open now" });
+      const reasons = board.droppedByReason.map((d) => d.reason);
+      assert.ok(reasons.includes("Track is Full-time") && reasons.includes("For another year"), reasons.join(", "));
+      assert.deepEqual(board.summary.columns.map((c) => c.title), ["MBA summer internships", "Other internships"]);
+    });
+  });
+});
+
 test("setup only accepts known choices, and needs a sector", async () => {
   await withEnv(ENV, async () => {
     const { fake, calls } = fakeSupabase({});
@@ -232,6 +266,8 @@ test("setup only accepts known choices, and needs a sector", async () => {
       assert.equal(saved.key, ENV.SUPABASE_SECRET_KEY, "saved by the server, after every choice was checked");
       assert.deepEqual(saved.body.prefs.setup.sectors, ["ai"]);
       assert.deepEqual(saved.body.prefs.networkSchools, ["NYU Stern"]);
+      const unknown = await saveSetup(signedIn("/api/setup", { method: "POST", body: JSON.stringify({ recruiting: "constructor", sectors: ["ai"] }) }));
+      assert.equal(unknown.status, 400, "only known recruiting choices");
     });
   });
 });

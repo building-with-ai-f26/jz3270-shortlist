@@ -11,8 +11,9 @@ import { asUser, asServer, ok } from "../src/cloud/supabase.js";
 import { ROLE_FAMILIES, CITIES, AGE_CHOICES, STARTER_SECTORS, buildPreferences } from "../src/setup.js";
 import { hostedStarter } from "../src/cloud/postings.js";
 import { checkPrefs } from "../src/cloud/check.js";
+import { RECRUITING, DEFAULT_RECRUITING } from "../src/filter.js";
 import { decryptResume, encryptionKey } from "../src/cloud/crypto.js";
-import { choosePicks } from "../src/cloud/picks.js";
+import { choosePicks, guessRecruiting } from "../src/cloud/picks.js";
 import { aiStatus } from "../src/cloud/allowance.js";
 import { handle, json, requireUser, readJsonBody, HttpError } from "../src/cloud/http.js";
 
@@ -28,6 +29,7 @@ function choices() {
     roles: Object.entries(ROLE_FAMILIES).map(([key, r]) => ({ key, label: r.label })),
     cities: Object.entries(CITIES).map(([key, c]) => ({ key, label: c.label })),
     ages: AGE_CHOICES,
+    recruiting: Object.entries(RECRUITING).map(([key, r]) => ({ key, label: r.label })),
     sectors: Object.entries(STARTER_SECTORS).map(([key, label]) => ({ key, label, companies: starter.filter((c) => c.sector === key).length }))
   };
 }
@@ -49,6 +51,7 @@ export const GET = handle(async (request) => {
   return json({
     choices: choices(),
     picked: prefs?.setup ? {
+      recruiting: prefs.setup.recruiting || DEFAULT_RECRUITING,
       roles: prefs.setup.roles || [],
       cities: prefs.setup.cities || [],
       sectors: prefs.setup.sectors || [],
@@ -85,8 +88,10 @@ async function chooseForMe(user) {
 
   const picks = await choosePicks(user, { resume, lookingFor });
   const sectors = Object.keys(STARTER_SECTORS);
+  // A saved choice of what they are recruiting for is kept; the first time, the resume decides it, for free.
+  const recruiting = existing.setup?.recruiting || guessRecruiting(resume);
   const prefs = buildPreferences({
-    roles: picks.roles, cities: picks.cities, maxAgeDays: AUTO_AGE_DAYS, schools: existing.networkSchools || [], scoring: "keywords"
+    recruiting, roles: picks.roles, cities: picks.cities, maxAgeDays: AUTO_AGE_DAYS, schools: existing.networkSchools || [], scoring: "keywords"
   }, existing);
   prefs.setup = { ...prefs.setup, sectors, auto: picks.by };
   await savePrefs(user, prefs);
@@ -94,7 +99,7 @@ async function chooseForMe(user) {
   return {
     saved: true,
     companies: hostedStarter().length,
-    picked: { roles: picks.roles, cities: picks.cities, sectors, maxAgeDays: AUTO_AGE_DAYS, school: (prefs.networkSchools || [])[0] || "", lookingFor, auto: picks.by },
+    picked: { recruiting, roles: picks.roles, cities: picks.cities, sectors, maxAgeDays: AUTO_AGE_DAYS, school: (prefs.networkSchools || [])[0] || "", lookingFor, auto: picks.by },
     chosen: { by: picks.by, why: picks.why, paused: picks.paused, costUsd: Number(picks.costUsd.toFixed(6)) },
     ai: await aiStatus(user).catch(() => null)
   };
@@ -118,6 +123,7 @@ export const POST = handle(async (request) => {
   let prefs;
   try {
     prefs = buildPreferences({
+      recruiting: body.recruiting,
       roles: body.roles || [],
       cities: body.cities || [],
       maxAgeDays: body.maxAgeDays ?? 14,

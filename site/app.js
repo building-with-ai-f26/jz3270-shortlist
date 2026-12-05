@@ -66,7 +66,7 @@
   // "Find roles for me": true while it runs, and the reason for the last picks, kept only on this page (never saved).
   let choosing = false;
   let chosen = null;
-  let picks = { roles: new Set(), cities: new Set(), sectors: new Set(), age: 14 };
+  let picks = { recruiting: "fulltime-2027", roles: new Set(), cities: new Set(), sectors: new Set(), age: 14 };
 
   async function api(path, { method = "GET", body, headers = {} } = {}) {
     const isFile = body instanceof Blob;
@@ -163,7 +163,7 @@
 
   function loadPicks() {
     const p = setup.picked;
-    picks = { roles: new Set(p?.roles || []), cities: new Set(p?.cities || []), sectors: new Set(p?.sectors || []), age: p?.maxAgeDays || 14 };
+    picks = { recruiting: p?.recruiting || "fulltime-2027", roles: new Set(p?.roles || []), cities: new Set(p?.cities || []), sectors: new Set(p?.sectors || []), age: p?.maxAgeDays || 14 };
     $("school").value = p?.school || "";
     $("lookingFor").value = p?.lookingFor || "";
     editing = false;
@@ -184,6 +184,10 @@
   }
   function renderChips() {
     const c = setup.choices;
+    $("recruiting").replaceChildren(...(c.recruiting || []).map((r) => chip(r.label, picks.recruiting === r.key, (e) => {
+      picks.recruiting = r.key;
+      for (const b of $("recruiting").children) b.setAttribute("aria-pressed", String(b === e.currentTarget));
+    })));
     $("roles").replaceChildren(...c.roles.map((r) => chip(r.label, picks.roles.has(r.key), toggleChip(picks.roles, r.key))));
     $("cities").replaceChildren(...c.cities.map((r) => chip(r.label, picks.cities.has(r.key), toggleChip(picks.cities, r.key))));
     $("sectors").replaceChildren(...c.sectors.map((s) => chip(s.label, picks.sectors.has(s.key), toggleChip(picks.sectors, s.key), String(s.companies))));
@@ -206,12 +210,14 @@
       const cities = labelsOf(setup.choices.cities, picks.cities);
       const sectors = labelsOf(setup.choices.sectors, picks.sectors);
       const every = sectors.length === setup.choices.sectors.length;
+      const recruiting = (setup.choices.recruiting || []).find((r) => r.key === picks.recruiting);
       $("wantsLine").textContent = [
-        roles.length ? roles.join(", ") : "MBA and 2027 roles of any kind",
+        recruiting ? recruiting.label : null,
+        roles.length ? roles.join(", ") : "MBA roles of any kind",
         cities.length ? cities.join(", ") : "any city",
         `posted in the last ${picks.age} days`,
         every ? `every sector (${companiesPicked()} companies)` : `${sectors.join(", ")} (${companiesPicked()} companies)`
-      ].join(" · ");
+      ].filter(Boolean).join(" · ");
       const by = setup.picked.auto;
       $("wantsBy").hidden = !by;
       $("wantsBy").textContent = by === "ai" ? "Chosen for you by AI" : "Chosen for you from your resume";
@@ -271,7 +277,7 @@
     $("saveWants").disabled = true;
     try {
       const body = {
-        roles: [...picks.roles], cities: [...picks.cities], sectors: [...picks.sectors], maxAgeDays: picks.age,
+        recruiting: picks.recruiting, roles: [...picks.roles], cities: [...picks.cities], sectors: [...picks.sectors], maxAgeDays: picks.age,
         school: $("school").value.trim(), lookingFor: $("lookingFor").value.trim()
       };
       const r = await api("/api/setup", { method: "POST", body });
@@ -480,6 +486,10 @@
     $("methodNote").textContent = methodNote(s);
     const grad = results.filter((r) => r.cohort === GRAD);
     const open = results.filter((r) => r.cohort !== GRAD);
+    // The columns follow what this person is recruiting for; a board saved before Dec 4 has no labels and keeps the old ones.
+    const [first, second] = s.columns || [];
+    if (first) { $("gradLabel").textContent = first.title; $("gradNote").textContent = first.note; }
+    if (second) { $("openLabel").textContent = second.title; $("openNote").textContent = second.note; }
     $("gradCount").textContent = String(grad.length);
     $("openCount").textContent = String(open.length);
     fillColumn("gradList", grad);

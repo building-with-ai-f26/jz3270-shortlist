@@ -5,6 +5,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { LOOKING_FOR } from "./resume.js";
 import { hasRealKey } from "./env.js";
+import { RECRUITING, DEFAULT_RECRUITING } from "./filter.js";
 
 const CONFIG = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "config");
 const SAMPLE_PROFILE = path.join(CONFIG, "profile.example.md");
@@ -102,18 +103,26 @@ export function buildPreferences(answers = {}, existing = {}) {
   const schools = unique((Array.isArray(answers.schools) ? answers.schools : [])
     .map((s) => String(s).trim().slice(0, 80))
     .filter(Boolean));
+  // What they are recruiting for (src/filter.js RECRUITING). Only the hosted setup asks; when it is not sent, a
+  // saved choice is kept, and without one the person's own tracks are kept too.
+  const recruitingKey = answers.recruiting === undefined ? existing.setup?.recruiting : answers.recruiting;
+  if (recruitingKey !== undefined && !Object.hasOwn(RECRUITING, recruitingKey)) throw new Error(`Unknown recruiting choice: ${recruitingKey}`);
+  const recruiting = recruitingKey === undefined ? null : RECRUITING[recruitingKey];
+  const year = String(recruiting?.year || RECRUITING[DEFAULT_RECRUITING].year);
+  const forYear = (list) => list.map((w) => (w === "2027" ? year : w));
 
   return {
     ...DEFAULTS,
     ...existing,
-    titleInclude: unique([...BASE_TITLES, ...roles.flatMap((r) => ROLE_FAMILIES[r].titles)]),
+    titleInclude: unique([...forYear(BASE_TITLES), ...roles.flatMap((r) => ROLE_FAMILIES[r].titles)]),
     locations: unique(cities.flatMap((c) => CITIES[c].locations)),
-    workdaySearch: unique([...BASE_SEARCHES, ...roles.flatMap((r) => ROLE_FAMILIES[r].searches)]),
+    workdaySearch: unique([...forYear(BASE_SEARCHES), ...roles.flatMap((r) => ROLE_FAMILIES[r].searches)]),
     networkSchools: schools,
     scoring,
     ...age,
+    ...(recruiting ? { tracks: recruiting.tracks } : {}),
     // The choices themselves, so the setup screen can show them again later.
-    setup: { roles, cities }
+    setup: { roles, cities, ...(recruiting ? { recruiting: recruitingKey } : {}) }
   };
 }
 
