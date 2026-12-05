@@ -315,7 +315,7 @@
       ? "Upload your resume first."
       : !setup?.picked
         ? "Find roles for me, or narrow it down yourself."
-        : `Covers ${companiesPicked()} companies on Greenhouse, Lever and Ashby. ${aiReady() ? (board ? "Only new roles get AI-scored, so later checks are quicker." : "The first check AI-scores every role that passes, in about a minute.") : "Takes a few seconds."}`;
+        : `Covers ${companiesPicked()} companies' job boards. ${aiReady() ? (board ? "Only new roles get AI-scored, so later checks are quicker." : "The first check AI-scores every role that passes, in about a minute.") : "Takes a few seconds."}`;
     renderAiLeft();
   }
 

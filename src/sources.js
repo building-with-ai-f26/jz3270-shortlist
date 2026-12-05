@@ -365,6 +365,43 @@ async function sitemapWorkday(entry, fetchImpl, wd, opts) {
   return finish();
 }
 
+// The hosted site's daily fetch reads Workday this way: the sitemap only, one request per company, no searches and
+// no detail pages (those come later, only for roles about to be scored). Titles and locations come from the links,
+// and the date stays unknown until a detail page gives it. Pass one gate to every company of a fetch, so after
+// WORKDAY_GIVE_UP_AFTER refusals the rest are skipped instead of waited on.
+export async function workdaySitemapBoard(entry, fetchImpl = fetch, { gate = { refused: 0 }, wait = sleep, pauseMs = 250 } = {}) {
+  const wd = parseWorkdayUrl(entry.url || "");
+  if (!wd) return { entry, postings: [], error: "Workday entry needs a careers link like https://company.wd5.myworkdayjobs.com/SiteName" };
+  if (gate.refused >= WORKDAY_GIVE_UP_AFTER) return { entry, postings: [], error: WORKDAY_THROTTLED };
+  const request = workdayRequester(fetchImpl, { wait, pauseMs });
+  try {
+    const res = await request(`${wd.base}/siteMap.xml`, { headers: { Accept: "application/xml" } });
+    if (isThrottled(res)) {
+      gate.refused++;
+      return { entry, postings: [], error: WORKDAY_THROTTLED };
+    }
+    if (!res.ok) return { entry, postings: [], error: `Workday returned HTTP ${res.status} for the sitemap` };
+    const listed = parseWorkdaySitemap(await res.text());
+    if (!listed.length) return { entry, postings: [], error: "Workday sitemap listed no jobs" };
+    return { entry, postings: listed.map((job) => workdayPosting(entry, wd, job.externalPath, job)), error: null };
+  } catch (err) {
+    return { entry, postings: [], error: `Could not reach Workday: ${describeError(err)}` };
+  }
+}
+
+// A fetch for Workday detail pages on the hosted site, with the same pauses and retries as everything else sent to
+// Workday. Share one gate across a check: after WORKDAY_GIVE_UP_AFTER refused requests the rest are not sent.
+// Each request gets a fresh timeout, so waiting out a refusal never counts against it.
+export function workdayFetch(fetchImpl = fetch, { gate = { refused: 0 }, wait = sleep, pauseMs = 250 } = {}) {
+  const request = workdayRequester(fetchImpl, { wait, pauseMs });
+  return async (url, init = {}) => {
+    if (gate.refused >= WORKDAY_GIVE_UP_AFTER) return new Response(null, { status: 429 });
+    const res = await request(url, { headers: init.headers });
+    if (isThrottled(res)) gate.refused++;
+    return res;
+  };
+}
+
 // ---------- SmartRecruiters ----------
 // SmartRecruiters publishes an official, documented Posting API. Like Workday, big employers can have
 // thousands of postings, so I run the same search terms instead of downloading everything.
@@ -406,6 +443,28 @@ async function fetchSmartRecruiters(entry, fetchImpl, { searches = WORKDAY_DEFAU
     if (!anyOk) return { entry, postings: [], error: `Could not reach SmartRecruiters: ${describeError(err)}` };
   }
   if (!anyOk) return { entry, postings: [], error: "SmartRecruiters did not answer any search" };
+  return { entry, postings: normalizeSmartRecruiters([...found.values()], entry), error: null };
+}
+
+// The hosted site's daily fetch reads a SmartRecruiters company's whole list instead of searching, 100 at a time,
+// up to maxPages pages, since it is shared by everyone and cannot know anyone's search words.
+export const SR_PAGE = 100;
+export async function smartRecruitersList(entry, fetchImpl = fetch, { maxPages = 10 } = {}) {
+  const found = new Map();
+  try {
+    for (let page = 0; page < maxPages; page++) {
+      const res = await fetchImpl(`${SR_API}/${encodeURIComponent(entry.board)}/postings?limit=${SR_PAGE}&offset=${page * SR_PAGE}`, requestOptions());
+      if (!res.ok) {
+        if (page > 0) break;
+        return { entry, postings: [], error: res.status === 404 ? `SmartRecruiters company "${entry.board}" not found (check the name)` : `SmartRecruiters returned HTTP ${res.status}` };
+      }
+      const list = (await res.json()).content || [];
+      for (const job of list) if (!found.has(job.id)) found.set(job.id, job);
+      if (list.length < SR_PAGE) break;
+    }
+  } catch (err) {
+    if (!found.size) return { entry, postings: [], error: `Could not reach SmartRecruiters: ${describeError(err)}` };
+  }
   return { entry, postings: normalizeSmartRecruiters([...found.values()], entry), error: null };
 }
 
@@ -499,22 +558,46 @@ export async function fillDetails(postings, fetchImpl = fetch, concurrency = 8, 
   });
 }
 
+// A role read back from the hosted site's database has no detail address, so it is rebuilt from the role's id and
+// its own link. Only Workday's and SmartRecruiters' own hosts can come out of this (parseWorkdayUrl accepts nothing
+// else), so a stored link can never send the server somewhere else.
+export function detailUrlOf(p) {
+  if (p.detailUrl) return p.detailUrl;
+  const id = String(p.id || "");
+  const [ats, board] = id.split(":");
+  if (ats === "workday") {
+    const wd = parseWorkdayUrl(p.url || "");
+    const path = id.slice(`workday:${board}:`.length);
+    return wd && `${wd.tenant}/${wd.site}` === board && path.startsWith("/job/") ? `https://${wd.host}/wday/cxs/${wd.tenant}/${wd.site}${path}` : null;
+  }
+  if (ats === "smartrecruiters") {
+    const jobId = id.split(":")[2];
+    return board && jobId ? `${SR_API}/${encodeURIComponent(board)}/postings/${encodeURIComponent(jobId)}` : null;
+  }
+  return null;
+}
+
 async function detailFor(p, fetchImpl) {
   if (p.text) return p;
-  if (p.source === "workday" && p.detailUrl) {
+  const detailUrl = detailUrlOf(p);
+  if (p.source === "workday" && detailUrl) {
     try {
-      const res = await fetchImpl(p.detailUrl, requestOptions());
+      const res = await fetchImpl(detailUrl, requestOptions());
       if (!res.ok) return p;
       const info = (await res.json()).jobPostingInfo || {};
       const loc = p.location || [info.location, ...(info.additionalLocations || [])].filter(Boolean).join("; ");
-      return { ...p, text: htmlToText(info.jobDescription), location: loc };
+      // A role from the sitemap has no date yet; the detail page has it.
+      const start = info.startDate ? Date.parse(info.startDate) : NaN;
+      const age = workdayAgeDays(info.postedOn);
+      const postedAt = p.postedAt || (Number.isFinite(start) ? new Date(start).toISOString() : age === null ? null : new Date(Date.now() - age * DAY_MS).toISOString());
+      return { ...p, text: htmlToText(info.jobDescription), location: loc, postedAt };
     } catch {
       return p;
     }
   }
-  if (p.source === "smartrecruiters" && p.detailUrl) {
+  if (p.source === "smartrecruiters" && detailUrl) {
     try {
-      const res = await fetchImpl(p.detailUrl, requestOptions());
+      const res = await fetchImpl(detailUrl, requestOptions());
       if (!res.ok) return p;
       const sec = (await res.json()).jobAd?.sections || {};
       const text = ["jobDescription", "qualifications", "additionalInformation"].map((k) => htmlToText(sec[k]?.text)).filter(Boolean).join("\n");

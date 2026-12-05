@@ -12,7 +12,7 @@
 // While a check runs, its row in runs says how far it has got, for the page's cover screen (checkProgress).
 import { runFilter, prefilter, classifyCohort, recruitingOf, COHORTS } from "../filter.js";
 import { scoreAll, DEFAULT_MODEL } from "../score.js";
-import { fillDetails } from "../sources.js";
+import { fillDetails, workdayFetch, WORKDAY_CONCURRENCY } from "../sources.js";
 import { peopleLinks } from "../people.js";
 import { scoreCacheKey, reasonType } from "../pipeline.js";
 import { asUser, asServer, readAll, ok } from "./supabase.js";
@@ -29,6 +29,11 @@ export const KEYWORD_CAP = 300;
 export const AI_AT_ONCE = 8;
 export const AI_BATCH = 40;
 export const AI_SECONDS = 180;
+// Workday roles come from its sitemap with no description or date, so the AI stage reads each one's detail page
+// first: at most WORKDAY_DETAILS a check, 2 at a time with Workday's pauses. The rest wait for a later check, and
+// what one check reads is saved for everyone.
+export const WORKDAY_DETAILS = 40;
+const NEEDS_DETAIL = ["workday", "smartrecruiters"];
 const PROGRESS_MS = 1500;
 // A per-person rate limit: at most CHECKS_PER_WINDOW checks in WINDOW_MINUTES, counted from the runs table.
 export const CHECKS_PER_WINDOW = 5;
@@ -169,13 +174,26 @@ async function readDescriptions(user, ids, { env, fetchImpl }) {
 }
 
 // Descriptions for roles about to be scored: from the database when an earlier check or the daily fetch saved one,
-// else from Greenhouse, and then saved for the next person.
-async function withDescriptions(user, roles, { env, fetchImpl, onEach }) {
+// else from the job board, and then saved for the next person. Workday's detail pages are read only when asked
+// (the AI stage), through workdayFetch, and also give the date its sitemap lacks, which is saved too.
+async function withDescriptions(user, roles, { env, fetchImpl, onEach, workday = false, wait }) {
   const known = await readDescriptions(user, roles.map((x) => x.id), { env, fetchImpl });
-  const filled = await fillDetails(roles.map((x) => ({ ...x, text: known.get(x.id) || "" })), fetchImpl, 8, onEach);
+  const start = roles.map((x) => ({ ...x, text: known.get(x.id) || "" }));
+  const isWorkday = (x) => x.source === "workday" && !x.text;
+  let done = workday ? 0 : start.filter(isWorkday).length;
+  const each = () => onEach && onEach(++done, start.length);
+  const [rest, wd] = await Promise.all([
+    fillDetails(start.filter((x) => !isWorkday(x)), fetchImpl, 8, each),
+    workday ? fillDetails(start.filter(isWorkday), workdayFetch(fetchImpl, { gate: { refused: 0 }, ...(wait ? { wait } : {}) }), WORKDAY_CONCURRENCY, each) : []
+  ]);
+  const byId = new Map([...rest, ...wd].map((x) => [x.id, x]));
+  const filled = start.map((x) => byId.get(x.id) || x);
   const newlyFilled = filled.filter((x) => x.text && !known.has(x.id));
   if (newlyFilled.length) {
-    await upsertPostings(newlyFilled.map((x) => ({ id: x.id, ats: x.source, board: x.board, company: x.company, title: x.title, description: x.text.slice(0, 8000) })), { env, fetchImpl });
+    await upsertPostings(newlyFilled.map((x) => ({
+      id: x.id, ats: x.source, board: x.board, company: x.company, title: x.title, description: x.text.slice(0, 8000),
+      ...(x.source === "workday" && x.postedAt ? { posted_at: x.postedAt } : {})
+    })), { env, fetchImpl });
   }
   return filled;
 }
@@ -191,8 +209,8 @@ const saveScores = async (rows, { env, fetchImpl }) => {
 // The link on a card must be a real web address, never javascript: or data:, whatever a job board sent.
 const safeUrl = (u) => (/^https?:\/\//i.test(u || "") ? u : "");
 
-// `clock` measures how long the check has run (tests pass their own).
-export async function runCloudCheck(user, { env = process.env, fetchImpl = fetch, now = Date.now(), clock = Date.now } = {}) {
+// `clock` measures how long the check has run, and `wait` is how Workday's pauses wait (tests pass their own).
+export async function runCloudCheck(user, { env = process.env, fetchImpl = fetch, now = Date.now(), clock = Date.now, wait } = {}) {
   const runId = await reserveRun(user, new Date(now).toISOString(), { env, fetchImpl });
   if (await recentChecks(user, { env, fetchImpl, now }) > CHECKS_PER_WINDOW) {
     await finishRun(runId, { status: "refused" }, { env, fetchImpl });
@@ -204,7 +222,7 @@ export async function runCloudCheck(user, { env = process.env, fetchImpl = fetch
   }
   const progress = progressWriter(runId, { env, fetchImpl, clock });
   try {
-    const latest = await check(user, { env, fetchImpl, now, clock, progress });
+    const latest = await check(user, { env, fetchImpl, now, clock, progress, wait });
     await progress.settled();
     await ok(await finishRun(runId, { ...latest, status: "done" }, { env, fetchImpl }), "Saving the check");
     // The counter is read fresh for the page and not saved with the board.
@@ -217,7 +235,7 @@ export async function runCloudCheck(user, { env = process.env, fetchImpl = fetch
   }
 }
 
-async function check(user, { env, fetchImpl, now, clock, progress }) {
+async function check(user, { env, fetchImpl, now, clock, progress, wait }) {
   const started = clock();
   const { profile, prefs, lastRunAt } = await readInputs(user, { env, fetchImpl });
   const boards = boardsFor(prefs);
@@ -248,6 +266,7 @@ async function check(user, { env, fetchImpl, now, clock, progress }) {
   // Some roles only show their real location or seniority in the description, so the filter runs again.
   const toScore = [];
   const lateDropped = new Set();
+  const fresher = new Map();
   for (const x of filled) {
     const again = prefilter(x, prefs, now);
     if (again.keep) toScore.push({ ...again.posting, cohort: classifyCohort(x.title, x.text, recruiting) });
@@ -272,17 +291,38 @@ async function check(user, { env, fetchImpl, now, clock, progress }) {
     .sort((a, b) => (saved.get(b.id).fit ?? -1) - (saved.get(a.id).fit ?? -1) || (a.ageDays ?? 999) - (b.ageDays ?? 999));
   const ai = { scored: 0, failed: 0, paused: null, stopped: false, tokensIn: 0, tokensOut: 0, costUsd: 0 };
   if (aiOn(env) && candidates.length) {
+    // A Workday role whose detail page nobody has read yet takes one of this check's WORKDAY_DETAILS; past those it
+    // waits, so it never holds the place of a role that is ready.
+    const read = await readDescriptions(user, candidates.filter((c) => c.source === "workday").map((c) => c.id), { env, fetchImpl });
+    let detailsLeft = WORKDAY_DETAILS;
+    const ready = candidates.filter((c) => c.source !== "workday" || read.has(c.id) || detailsLeft-- > 0);
     let hold = null;
     try {
-      hold = await reserveAI(user, candidates.length, { env, fetchImpl, now });
-      ai.paused = hold.paused;
+      hold = ready.length ? await reserveAI(user, ready.length, { env, fetchImpl, now }) : null;
+      ai.paused = hold?.paused ?? null;
     } catch {
       ai.paused = "busy";
     }
     if (hold?.granted) {
       try {
-        const picked = (await withDescriptions(user, candidates.slice(0, hold.granted), { env, fetchImpl }))
-          .map((x) => ({ ...x, cohort: classifyCohort(x.title, x.text, recruiting) }));
+        progress({ stage: "details", done: 0, total: hold.granted });
+        const picked = [];
+        for (const x of await withDescriptions(user, ready.slice(0, hold.granted), {
+          env, fetchImpl, workday: true, wait, onEach: (done, total) => progress({ stage: "details", done, total })
+        })) {
+          // Workday and SmartRecruiters roles are listed without a description; one whose page could not be read
+          // waits for a later check rather than being scored on its title. The rest pass the filter again, now
+          // with the description and, for Workday, the date.
+          if (NEEDS_DETAIL.includes(x.source) && !x.text) continue;
+          const again = prefilter(x, prefs, now);
+          if (!again.keep) {
+            dropped.push({ ...again.posting, reason: again.reason, text: undefined });
+            lateDropped.add(x.id);
+            continue;
+          }
+          fresher.set(x.id, again.posting);
+          picked.push({ ...again.posting, cohort: classifyCohort(x.title, x.text, recruiting) });
+        }
         let done = 0;
         progress({ stage: "ai", done, total: picked.length });
         for (const batch of chunks(picked, AI_BATCH)) {
@@ -319,7 +359,9 @@ async function check(user, { env, fetchImpl, now, clock, progress }) {
   // score never leaves the server: a waiting role has no fit and no reason.
   const results = kept
     .filter((k) => (savedAI.has(k.id) || saved.has(k.id)) && !lateDropped.has(k.id))
-    .map((k) => {
+    .map((listed) => {
+      // A Workday role dated by its detail page in this check shows that date now, not after the next check.
+      const k = fresher.get(listed.id) || listed;
       const method = savedAI.has(k.id) ? "ai" : "keywords";
       const s = method === "ai" ? savedAI.get(k.id) : saved.get(k.id);
       const role = {
@@ -352,7 +394,7 @@ async function check(user, { env, fetchImpl, now, clock, progress }) {
     aiScored: aiOnBoard,
     aiScoredThisRun: ai.scored,
     aiFailed: ai.failed,
-    aiWaiting: Math.max(0, candidates.length - ai.scored),
+    aiWaiting: Math.max(0, candidates.filter((c) => !lateDropped.has(c.id)).length - ai.scored),
     aiPaused: ai.paused,
     aiStopped: ai.stopped,
     newCount: results.filter((r) => r.isNew).length,
