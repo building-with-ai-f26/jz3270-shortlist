@@ -9,7 +9,8 @@ import { handle, json, HttpError, cronAuthorized } from "../src/cloud/http.js";
 
 export const GET = handle(async (request) => {
   if (!cronAuthorized(request)) throw new HttpError("Not allowed.", 401);
-  const added = await addedBoards();
+  // If people's companies cannot be read, the starter companies are still fetched.
+  const added = await addedBoards().catch(() => []);
   const summary = await refreshPostings([...hostedStarter(), ...added]);
   // Companies people removed are erased here, so none is kept more than a day.
   const erased = await forgetRemoved().then(() => true, () => false);
