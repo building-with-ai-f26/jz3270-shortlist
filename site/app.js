@@ -76,6 +76,11 @@
   // (everything not passed on) or one kind of decision as a list.
   let decisions = new Map();
   let view = "open";
+  // Tune your ranking: the saved dials and what the math needs ({ weights, context } from /api/scoring), and the
+  // score math itself, the laptop app's src/yourscore.js, which the build copies to /vendor/.
+  let scoring = null;
+  let scoreMath = null;
+  import("/vendor/yourscore.js").then((m) => { scoreMath = m; renderBoard(); }).catch(() => {});
   let picks = { recruiting: "fulltime-2027", roles: new Set(), cities: new Set(), sectors: new Set(), every: false, age: 14 };
 
   async function api(path, { method = "GET", body, headers = {} } = {}) {
@@ -105,13 +110,14 @@
       return showCard("signedOut");
     }
     try {
-      const [m, st, last, mine] = await Promise.all([api("/api/me"), api("/api/setup"), api("/api/check"),
-        api("/api/decision").catch(() => ({ decisions: [] }))]);
+      const [m, st, last, mine, sc] = await Promise.all([api("/api/me"), api("/api/setup"), api("/api/check"),
+        api("/api/decision").catch(() => ({ decisions: [] })), api("/api/scoring").catch(() => null)]);
       me = m;
       decisions = new Map((mine.decisions || []).map((d) => [d.postingId, d]));
       setup = st;
       board = last.latest;
       ai = last.ai || null;
+      scoring = sc;
       $("who").textContent = me.email || "your account";
       $("landing").hidden = true;
       $("account").hidden = false;
@@ -398,6 +404,8 @@
     try {
       board = await api("/api/check", { method: "POST" });
       if (board.ai) ai = board.ai;
+      // What you want may have changed just before this check, and with it the kinds of role and the top city.
+      scoring = await api("/api/scoring").catch(() => scoring);
       track("check_run", {
         ranked: board.summary.scored, new_count: board.summary.newCount, scoring: board.summary.method,
         ai_scored: board.summary.aiScoredThisRun || 0, ai_paused: board.summary.aiPaused || "none"
@@ -418,7 +426,7 @@
 
   // ---------- The board ----------
 
-  // Roles are tiered by AI fit, as on the laptop app. A role without an AI fit yet waits in a group of its own, in
+  // Roles are tiered by AI fit, or by your score once a dial is on, as on the laptop app. A role without an AI fit yet waits in a group of its own, in
   // the order keyword ranking put it, with no number: keyword scores only decide which roles get AI-scored first.
   const TIERS = [
     { key: "strong", name: "Strong fit", range: "AI fit 75 and up" },
@@ -429,7 +437,8 @@
   function tier(r) {
     if (r.method !== "ai") return "waiting";
     if (r.dealbreaker) return "long";
-    return r.fit >= 75 ? "strong" : r.fit >= 50 ? "possible" : "long";
+    const v = r.score ?? r.fit;
+    return v >= 75 ? "strong" : v >= 50 ? "possible" : "long";
   }
   // Why the roles still waiting have no AI fit yet: "off", "site", "person", "busy", "time" or "next".
   function waitingWhy(s = board?.summary || {}) {
@@ -458,14 +467,18 @@
       people.length ? el("span", { text: "Reach out:" }) : null,
       people.map((p) => el("a", { href: p.url, target: "_blank", rel: "noopener noreferrer", text: p.label, onclick: () => track("people_link_opened", { link_type: linkType(p.label) }) })));
     const byAI = r.method === "ai";
+    const tunedRole = byAI && r.parts?.length > 0;
+    const shownScore = r.score ?? r.fit ?? 0;
     const fit = byAI
-      ? el("div", { className: `fit ${t}`, "aria-label": `AI fit ${r.fit ?? 0}` }, el("b", { text: String(r.fit ?? 0) }), el("small", { text: "fit" }))
+      ? el("div", { className: `fit ${t}`, "aria-label": tunedRole ? `Your score ${shownScore}, from an AI fit of ${r.fit}` : `AI fit ${r.fit ?? 0}` },
+        el("b", { text: String(shownScore) }), el("small", { text: tunedRole ? "score" : "fit" }))
       : el("div", { className: "fit waiting", "aria-label": "Not AI-scored yet" }, el("small", { text: "waiting" }));
     const card = el("article", { className: "role" },
       fit,
       el("div", {},
         el("h3", { text: r.title }),
         meta,
+        tunedRole ? el("p", { className: "math", text: mathLine(r) }) : null,
         r.dealbreaker ? el("p", { className: "bar", text: r.dealbreaker }) : null,
         byAI && r.why ? el("p", { className: "why", text: r.why }) : null,
         byAI && r.gap ? el("p", { className: "gap", text: `Gap: ${r.gap}` }) : null,
@@ -500,7 +513,7 @@
     for (const t of TIERS) {
       const inTier = shown.filter((r) => tier(r) === t.key);
       if (!inTier.length) continue;
-      const range = t.key === "waiting" ? WAITING_RANGE[waitingWhy()] : t.range;
+      const range = t.key === "waiting" ? WAITING_RANGE[waitingWhy()] : tuned() ? t.range.replace("AI fit", "Your score") : t.range;
       nodes.push(el("p", { className: `tier ${t.key}` }, el("i", { "aria-hidden": "true" }), el("b", { text: t.name }), el("span", { text: range })));
       nodes.push(...inTier.map(roleCard));
     }
@@ -526,10 +539,11 @@
       count(s.newCount, "New since last check", "new"));
     $("methodNote").textContent = methodNote(s);
     renderViews();
+    renderTune();
     $("cols").hidden = view !== "open";
     $("tracker").hidden = view === "open";
     if (view !== "open") renderTracker();
-    const shown = columnCounts();
+    const shown = columnCounts().map(withScore).sort(byScore);
     const grad = shown.filter((r) => r.cohort === GRAD);
     const open = shown.filter((r) => r.cohort !== GRAD);
     // The columns follow what this person is recruiting for; a board saved before Dec 4 has no labels and keeps the old ones.
@@ -569,6 +583,122 @@
     if (s.aiFailed) parts.push(`${s.aiFailed} AI answer${s.aiFailed === 1 ? "" : "s"} could not be read; those roles are tried again next time.`);
     if (s.waiting) parts.push(`${roles(s.waiting)} more get looked at on your next checks.`);
     return parts.join(" ");
+  }
+
+  // ---------- Tune your ranking ----------
+
+  // Your score is the AI fit plus the dials, at most 25 points either way (src/yourscore.js). The dials cost nothing:
+  // moving one re-ranks the board here, and the dials are saved a moment after the last move. No check runs.
+  const DIAL_KEYS = ["size", "topCity", "seniority", "programs", "freshness"];
+  const LEVEL = ["off", "a little", "a lot"];
+  const dialCount = (w) => (!w ? 0 : Object.values(w.roles || {}).filter(Boolean).length + DIAL_KEYS.filter((k) => w[k]).length +
+    ((w.dream || []).length ? 1 : 0) + ((w.avoid || []).length ? 1 : 0));
+  const tuned = () => Boolean(scoreMath && scoring && dialCount(scoring.weights));
+  const signed = (n) => (n > 0 ? `+${n}` : String(n));
+
+  // A role with an AI fit gets its score and every point behind it; a role still waiting keeps its place at the end.
+  function withScore(r) {
+    if (r.method !== "ai" || !scoreMath || !scoring) return r;
+    const y = scoreMath.yourScore(r, scoring.weights, scoring.context);
+    return { ...r, score: y.score, parts: y.parts, capped: y.capped };
+  }
+  const byScore = (a, b) => (a.method === "ai" ? 0 : 1) - (b.method === "ai" ? 0 : 1) || (b.score ?? b.fit ?? -1) - (a.score ?? a.fit ?? -1);
+  // "AI fit 70 · Dream company +10 = 80", saying so when the dials hit their cap or the sum passes 100 (or 0).
+  const mathLine = (r) => {
+    const adjust = Math.max(-25, Math.min(25, r.parts.reduce((sum, p) => sum + p.points, 0)));
+    return `AI fit ${r.fit} · ${r.parts.map((p) => `${p.label} ${signed(p.points)}`).join(" · ")}` +
+      `${r.capped ? " (dials capped at 25)" : ""} = ${r.score}${r.fit + adjust !== r.score ? " (scores run 0 to 100)" : ""}`;
+  };
+
+  // The panel is drawn once for each set of dials from the server, so a slider is never redrawn under the pointer.
+  let drawnFor = null;
+  function renderTune() {
+    const panel = $("tune");
+    panel.hidden = !board || !scoring || !scoreMath || view !== "open";
+    if (panel.hidden) return;
+    const n = dialCount(scoring.weights);
+    $("tuneState").textContent = n ? `(${n} on)` : "(all off)";
+    if (drawnFor === scoring) return;
+    drawnFor = scoring;
+    const w = scoring.weights;
+    const c = scoring.context || {};
+    const group = (text) => el("p", { className: "dial-group", text });
+    const families = (c.families || []).filter((f) => f.chosen);
+    // replaceChildren takes nodes only, so the list is flattened and its gaps dropped first.
+    $("dials").replaceChildren(...[
+      families.length ? group("Kinds of role") : null,
+      families.map((f) => slider(`role:${f.key}`, f.label, "When the title names this kind of role.", w.roles?.[f.key] || 0)),
+      group("Company and place"),
+      slider("size", "Startups or large companies", "A guess from the job system each company uses.", w.size || 0, { min: -2, left: "Large companies", right: "Startups" }),
+      c.topCity ? slider("topCity", `In ${c.topCity.label}`, "Your first city.", w.topCity || 0) : null,
+      group("The role itself"),
+      slider("programs", c.programs?.label || "2027 and new grad", "Roles in your first column.", w.programs || 0),
+      slider("freshness", "Newly posted", "Posted this week, the last 3 days most.", w.freshness || 0),
+      slider("seniority", "Senior titles", "Senior, Lead, Principal, Director, Head of and similar titles lose points.", w.seniority || 0, { sign: -1, left: "Leave them", right: "Push down" }),
+      group("Companies"),
+      names("dream", "Dream companies", "Each one gains 10 points. Separate names with commas.", w.dream || []),
+      names("avoid", "Companies to avoid", "Each one loses 15 points.", w.avoid || [])
+    ].flat().filter(Boolean));
+  }
+
+  // One dial as a slider: left is less, right is more. Size runs from large companies on the left to startups.
+  function slider(key, name, help, value, { min = 0, left = "Less", right = "More", sign = 1 } = {}) {
+    const show = (v) => (v ? signed(sign * scoreMath.POINTS[Math.abs(v)]) : "Off");
+    const spoken = (v) => (v ? `${v < 0 ? `${left}, ` : ""}${LEVEL[Math.abs(v)]}, ${show(v)} points` : "off");
+    const out = el("output", { text: show(value) });
+    const input = el("input", { type: "range", min, max: 2, step: 1, value, "aria-label": name, "aria-valuetext": spoken(value) });
+    input.addEventListener("input", () => {
+      const v = Number(input.value);
+      out.textContent = show(v);
+      input.setAttribute("aria-valuetext", spoken(v));
+      setDial(key, v);
+    });
+    return el("div", { className: "dial" },
+      el("div", {}, el("b", { text: name }), help ? el("small", { text: help }) : null),
+      el("div", { className: "slider" }, input, el("div", { className: "scale", "aria-hidden": "true" }, el("span", { text: left }), el("span", { text: right }))),
+      out);
+  }
+
+  function names(kind, name, help, list) {
+    const input = el("input", { type: "text", value: list.join(", "), "aria-label": name, autocomplete: "off", maxlength: 1800, placeholder: "Names, separated by commas" });
+    input.addEventListener("input", () => setDial(kind, input.value.split(",").map((x) => x.trim()).filter(Boolean).slice(0, 30)));
+    return el("div", { className: "dial names" }, el("div", {}, el("b", { text: name }), el("small", { text: help })), input);
+  }
+
+  let saveTimer = null;
+  function setDial(key, v) {
+    const w = scoring.weights;
+    if (key.startsWith("role:")) {
+      w.roles = { ...(w.roles || {}) };
+      if (v) w.roles[key.slice(5)] = v; else delete w.roles[key.slice(5)];
+    } else {
+      w[key] = v;
+    }
+    renderBoard();
+    $("tuneSaved").textContent = "";
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(saveDials, 1200);
+  }
+
+  async function saveDials(retried = false) {
+    $("tuneSaved").textContent = "Saving...";
+    try {
+      await api("/api/scoring", { method: "POST", body: { weights: scoring.weights } });
+      $("tuneSaved").textContent = "Saved.";
+      track("dials_saved", { dials_on: dialCount(scoring.weights) });
+    } catch (err) {
+      // Saving What you want a moment ago counts too; try once more after the 2 second gap.
+      if (err.status === 429 && !retried) { saveTimer = setTimeout(() => saveDials(true), 2500); return; }
+      $("tuneSaved").textContent = `Not saved: ${err.message}`;
+    }
+  }
+
+  function resetDials() {
+    if (!scoring || !scoreMath) return;
+    scoring = { ...scoring, weights: structuredClone(scoreMath.EMPTY_WEIGHTS) };
+    renderBoard();
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(saveDials, 300);
   }
 
   // ---------- Decisions: Save, Applied, Not for me ----------
@@ -775,6 +905,7 @@
       }
     });
 
+    $("tuneReset").addEventListener("click", resetDials);
     $("signOut").addEventListener("click", async () => {
       await client.auth.signOut();
       say("Signed out.");

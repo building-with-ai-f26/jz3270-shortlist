@@ -42,7 +42,8 @@ const api = {
   check: await import("../api/check.js"),
   account: await import("../api/account.js"),
   me: await import("../api/me.js"),
-  decision: await import("../api/decision.js")
+  decision: await import("../api/decision.js"),
+  scoring: await import("../api/scoring.js")
 };
 const site = (token, method, route, { body, headers = {}, query = "" } = {}) =>
   api[route][method](new Request(`https://hosted-check.test/api/${route}${query}`, {
@@ -267,6 +268,20 @@ try {
     every.summary.found > every.summary.passedFilter && (every.droppedByReason || []).some((d) => /^No target keyword in title, or a place/.test(d.reason)),
     res.status === 200 ? `${every.summary?.found?.toLocaleString("en-US")} roles in the window, ${every.summary?.passedFilter} passed, ${every.summary?.aiScoredThisRun} AI-scored, ${everySeconds} seconds`
       : `HTTP ${res.status}: ${every.error}`);
+
+  // Tune your ranking: the dials are checked like the laptop app's, belong to one person, and saving them runs nothing.
+  await new Promise((r) => setTimeout(r, 2100));
+  const runsOf = async (id) => rows(await rest("GET", `/rest/v1/runs?select=id&user_id=eq.${id}`, { key: SECRET })).length;
+  const bRunsBefore = await runsOf(b.id);
+  res = await site(b.token, "POST", "scoring", { body: JSON.stringify({ weights: { size: 7 } }) });
+  check("dials outside the scale are refused", res.status === 400, `HTTP ${res.status}`);
+  res = await site(b.token, "POST", "scoring", { body: JSON.stringify({ weights: { roles: { strategy: 2 }, freshness: 1, dream: ["Acme"] } }) });
+  const bDials = rows(await rest("GET", `/rest/v1/preferences?select=prefs&user_id=eq.${b.id}`, { key: SECRET }))[0]?.prefs?.weights;
+  check("B can save dials, and saving them runs no check", res.status === 200 && bDials?.roles?.strategy === 2 && bDials?.dream?.[0] === "Acme" &&
+    (await runsOf(b.id)) === bRunsBefore, `HTTP ${res.status}`);
+  res = await site(a.token, "GET", "scoring");
+  const aDials = await res.json();
+  check("A reads only its own dials", res.status === 200 && !aDials.weights?.roles?.strategy && !(aDials.weights?.dream || []).length, `HTTP ${res.status}`);
 
   // The per-person rate limit (five checks in ten minutes, counted from rows written before any work) and one
   // check at a time.

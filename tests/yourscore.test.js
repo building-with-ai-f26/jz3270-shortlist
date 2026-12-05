@@ -29,6 +29,13 @@ test("each dial adds or takes away points, and every point is explained", () => 
   assert.equal(r.capped, true);
 });
 
+test("the first-column dial is named by the context, so the hosted site can follow what you recruit for", () => {
+  const w = { ...EMPTY_WEIGHTS, programs: 1 };
+  const intern = yourScore(role({ cohort: "2027 grad" }), w, { ...context, programs: { part: "MBA summer internship" } });
+  assert.deepEqual(labels(intern), ["MBA summer internship 5"]);
+  assert.deepEqual(labels(yourScore(role({ cohort: "2027 grad" }), w, context)), ["2027 or new grad role 5"], "the laptop app keeps its name");
+});
+
 test("large companies are guessed from the job system, and a company to avoid loses 15", () => {
   const big = yourScore(role({ id: "workday:acme/Careers:/job/x" }), { ...EMPTY_WEIGHTS, size: -2 }, context);
   assert.deepEqual(labels(big), ["Large company (approx.) 10"]);

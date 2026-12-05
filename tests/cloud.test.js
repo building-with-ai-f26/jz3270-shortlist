@@ -149,6 +149,14 @@ test("the logo: the favicon, the phone icon and the link preview are on the site
   assert.doesNotMatch(svg, /<script|href=|url\(/i, "the icon loads nothing and runs nothing");
 });
 
+test("the hosted dials run the laptop app's score math, copied in by the build", () => {
+  const build = fs.readFileSync(new URL("../scripts/build-site.js", import.meta.url), "utf8");
+  const app = fs.readFileSync(new URL("../site/app.js", import.meta.url), "utf8");
+  assert.match(build, /path\.join\(ROOT, "src", "yourscore\.js"\), path\.join\(ROOT, "site", "vendor", "yourscore\.js"\)/);
+  assert.match(app, /import\("\/vendor\/yourscore\.js"\)/, "from this site, so the security policy stays strict");
+  assert.doesNotMatch(fs.readFileSync(new URL("../src/yourscore.js", import.meta.url), "utf8"), /^import /m, "the math imports nothing, so a browser can load it as it is");
+});
+
 test("the Product Page, the demo and the laptop app use the same mark as the hosted site", () => {
   const file = (f) => fs.readFileSync(new URL(`../${f}`, import.meta.url));
   for (const f of ["icon.svg", "favicon-32.png", "apple-touch-icon.png"]) {
