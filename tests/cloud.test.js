@@ -129,6 +129,18 @@ test("the site is called Rolehop, and the privacy page says it was called Shortl
   assert.equal(privacy.match(/Shortlist/g).length, 1, "only the line that names the old name");
 });
 
+test("Send feedback is a plain email link, one address everywhere, and the privacy page gives the same one", () => {
+  const page = fs.readFileSync(new URL("../site/index.html", import.meta.url), "utf8");
+  const privacy = fs.readFileSync(new URL("../site/privacy.html", import.meta.url), "utf8");
+  const links = [...page.matchAll(/<a href="([^"]+)" data-feedback="([a-z_]+)">/g)];
+  assert.deepEqual(links.map((m) => m[2]).sort(), ["footer", "header"], "in the header and the footer");
+  const addresses = new Set(links.map((m) => new URL(m[1]).pathname));
+  assert.equal(addresses.size, 1, "one feedback address");
+  const [address] = addresses;
+  assert.match(address, /^[a-z.]+@rolehop\.ai$/, "an address on the site's own domain");
+  assert.ok(privacy.includes(`mailto:${address}`), "the privacy page gives the same address");
+});
+
 test("the security policy lets the page talk only to itself, the two Supabase projects and PostHog", () => {
   const vercel = JSON.parse(fs.readFileSync(new URL("../vercel.json", import.meta.url), "utf8"));
   const csp = vercel.headers[0].headers.find((h) => h.key === "Content-Security-Policy").value;

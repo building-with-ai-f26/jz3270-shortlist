@@ -789,6 +789,8 @@
     $("startOver").addEventListener("click", startOver);
     $("downloadList").addEventListener("click", downloadList);
     $("deleteAccount").addEventListener("click", deleteAccount);
+    // Send feedback opens the person's own email app. Only that it was opened, and from where, goes to PostHog.
+    for (const a of document.querySelectorAll("a[data-feedback]")) a.addEventListener("click", () => track("feedback_opened", { from: a.dataset.feedback }));
   }
 
   start();
