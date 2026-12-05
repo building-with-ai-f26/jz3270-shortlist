@@ -5,6 +5,7 @@ import { loadEnv } from "../src/env.js";
 import { ROOT } from "../src/pipeline.js";
 import { refreshPostings, hostedStarter } from "../src/cloud/postings.js";
 import { serverEnv } from "../src/cloud/supabase.js";
+import { addedBoards } from "../src/cloud/watchlist.js";
 
 loadEnv(ROOT);
 if ((process.env.SUPABASE_URL || "").includes("ohagjyhptkisbynowupl")) {
@@ -16,9 +17,11 @@ if (!serverEnv()) {
   process.exit(1);
 }
 
-const boards = hostedStarter();
+// The starter companies plus every company people added that no other fetch reads, as on production.
+const added = await addedBoards();
+const boards = [...hostedStarter(), ...added];
 let last = 0;
-console.log(`Fetching ${boards.length} job boards into the development database...`);
+console.log(`Fetching ${boards.length} job boards (${added.length} added by people) into the development database...`);
 const summary = await refreshPostings(boards, {
   onBoard: (done, total) => {
     if (done - last >= 25 || done === total) { last = done; console.log(`  ${done} of ${total} boards`); }

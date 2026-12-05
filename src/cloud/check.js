@@ -56,11 +56,23 @@ export function profileText(resume, lookingFor = "") {
 // What "Every company" calls the roles the database search left out, under Filtered out.
 export const LEFT_OUT = "No target keyword in title, or a place not on your list";
 
-// The companies a person's check covers: the hosted starter companies in their chosen sectors (with "Every
-// company", every starter company and the directory's, read by title instead; readEveryPosting).
-export function boardsFor(prefs = {}) {
+// The companies a person's check covers: the hosted starter companies in their chosen sectors, plus the companies
+// they added from a careers link (with "Every company", every posting is read by title instead; readEveryPosting).
+const boardKey = (b) => `${b.ats}:${String(b.board).toLowerCase()}`;
+export function boardsFor(prefs = {}, own = []) {
   const sectors = prefs.setup?.sectors || [];
-  return hostedStarter().filter((c) => sectors.includes(c.sector));
+  const picked = hostedStarter().filter((c) => sectors.includes(c.sector));
+  const have = new Set(picked.map(boardKey));
+  return [...picked, ...own.filter((o) => !have.has(boardKey(o)))];
+}
+
+// A company someone added keeps the name they gave it on their own board. The shared postings carry its known name.
+export function withOwnNames(postings, own = []) {
+  const names = new Map(own.map((o) => [boardKey(o), o.company]));
+  return postings.map((p) => {
+    const name = names.get(boardKey({ ats: p.source, board: p.board }));
+    return name ? { ...p, company: name } : p;
+  });
 }
 
 // Every check, finished or not, has a row in runs. The row is written before any work and counted after, so
@@ -136,20 +148,22 @@ export function checkPrefs(prefs) {
 }
 
 async function readInputs(user, { env, fetchImpl }) {
-  const [profileRes, prefsRes, lastRes] = await Promise.all([
+  const [profileRes, prefsRes, lastRes, ownRes] = await Promise.all([
     asUser(user, `/rest/v1/profiles?select=resume_ciphertext,looking_for&user_id=eq.${q(user.id)}`, { env, fetchImpl }),
     asUser(user, `/rest/v1/preferences?select=prefs&user_id=eq.${q(user.id)}`, { env, fetchImpl }),
-    asUser(user, `/rest/v1/runs?select=run_at&user_id=eq.${q(user.id)}&summary->>status=eq.done&order=run_at.desc&limit=1`, { env, fetchImpl })
+    asUser(user, `/rest/v1/runs?select=run_at&user_id=eq.${q(user.id)}&summary->>status=eq.done&order=run_at.desc&limit=1`, { env, fetchImpl }),
+    asUser(user, `/rest/v1/watchlist?select=company,ats,board&user_id=eq.${q(user.id)}&removed_at=is.null&order=added_at&limit=100`, { env, fetchImpl })
   ]);
-  for (const [res, what] of [[profileRes, "Reading your profile"], [prefsRes, "Reading your choices"], [lastRes, "Reading your last check"]]) await ok(res, what);
+  for (const [res, what] of [[profileRes, "Reading your profile"], [prefsRes, "Reading your choices"], [lastRes, "Reading your last check"], [ownRes, "Reading your companies"]]) await ok(res, what);
   const profile = (await profileRes.json())[0];
   const prefs = (await prefsRes.json())[0]?.prefs;
   const lastRunAt = (await lastRes.json())[0]?.run_at || null;
+  const own = (await ownRes.json()).filter((o) => HOSTED_ATS.includes(o.ats));
   if (!profile?.resume_ciphertext) throw new HttpError("Upload your resume first.");
   if (!prefs?.setup?.sectors?.length) throw new HttpError("Pick at least one sector of companies first.");
   checkPrefs(prefs);
   const resume = decryptResume(profile.resume_ciphertext, user.id, encryptionKey(env));
-  return { profile: profileText(resume, profile.looking_for), prefs, lastRunAt };
+  return { profile: profileText(resume, profile.looking_for), prefs, lastRunAt, own };
 }
 
 // Today's open postings for these boards, without descriptions (those are read only for roles about to be scored).
@@ -276,8 +290,8 @@ export async function runCloudCheck(user, { env = process.env, fetchImpl = fetch
 
 async function check(user, { env, fetchImpl, now, clock, progress, wait }) {
   const started = clock();
-  const { profile, prefs, lastRunAt } = await readInputs(user, { env, fetchImpl });
-  const boards = boardsFor(prefs);
+  const { profile, prefs, lastRunAt, own } = await readInputs(user, { env, fetchImpl });
+  const boards = boardsFor(prefs, own);
   // What they are recruiting for decides the columns. The model's new-grad flag is about full-time MBA roles, so it
   // moves a role to the first column only for a full-time search.
   const recruiting = recruitingOf(prefs);
@@ -286,7 +300,9 @@ async function check(user, { env, fetchImpl, now, clock, progress, wait }) {
 
   // 1. Today's postings for these companies, and 2. the free filter.
   const every = Boolean(prefs.setup?.everyCompany);
-  const { postings: all, leftOut } = await readPostings(user, boards, { env, fetchImpl, since, prefs });
+  const read = await readPostings(user, boards, { env, fetchImpl, since, prefs });
+  const all = withOwnNames(read.postings, own);
+  const { leftOut } = read;
   const { kept, dropped } = runFilter(all, prefs, now);
 
   // 3. Scores saved for this resume are reused: keyword ranks, and AI fits (paid for once).
@@ -427,6 +443,7 @@ async function check(user, { env, fetchImpl, now, clock, progress, wait }) {
     model: aiOnBoard ? DEFAULT_MODEL : null,
     companies: every ? everyCompanyCount() : boards.length,
     everyCompany: every,
+    ownCompanies: own.length,
     found: all.length + leftOut,
     passedFilter: kept.length - lateDropped.size,
     scored: results.length,

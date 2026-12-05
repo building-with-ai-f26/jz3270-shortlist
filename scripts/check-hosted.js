@@ -43,7 +43,8 @@ const api = {
   account: await import("../api/account.js"),
   me: await import("../api/me.js"),
   decision: await import("../api/decision.js"),
-  scoring: await import("../api/scoring.js")
+  scoring: await import("../api/scoring.js"),
+  watchlist: await import("../api/watchlist.js")
 };
 const site = (token, method, route, { body, headers = {}, query = "" } = {}) =>
   api[route][method](new Request(`https://hosted-check.test/api/${route}${query}`, {
@@ -282,6 +283,26 @@ try {
   res = await site(a.token, "GET", "scoring");
   const aDials = await res.json();
   check("A reads only its own dials", res.status === 200 && !aDials.weights?.roles?.strategy && !(aDials.weights?.dream || []).length, `HTTP ${res.status}`);
+
+  // Add a company from its careers link: only the five job systems' own hosts, a list only its owner sees or
+  // changes, the server alone writes it, and Remove.
+  const addCompany = (token, link, name) => site(token, "POST", "watchlist", { body: JSON.stringify({ link, name }) });
+  res = await addCompany(b.token, "https://evil.example.com/careers");
+  check("a link outside the five job systems is refused", res.status === 400, `HTTP ${res.status}`);
+  res = await addCompany(b.token, "https://job-boards.greenhouse.io/anthropic", "B's pick");
+  const bAdded = await res.json();
+  check("B can add a company the daily fetch already reads, under B's own name", res.status === 200 && bAdded.added && bAdded.company?.company === "B's pick" && /already reads/.test(bAdded.note || ""), `HTTP ${res.status}`);
+  res = await addCompany(b.token, `https://jobs.lever.co/rolehop-check-${crypto.randomBytes(4).toString("hex")}`);
+  check("a board that does not answer is refused", res.status === 400 && /did not answer/.test((await res.json()).error || ""), `HTTP ${res.status}`);
+  res = await site(a.token, "GET", "watchlist");
+  check("A cannot see B's companies", res.status === 200 && (await res.json()).companies.length === 0, `HTTP ${res.status}`);
+  res = await site(a.token, "DELETE", "watchlist", { query: `?id=${bAdded.company?.id}` });
+  check("A cannot remove B's company", res.status === 404, `HTTP ${res.status}`);
+  const forgedCompany = await rest("POST", "/rest/v1/watchlist", { token: b.token, body: { user_id: b.id, company: "Made up", ats: "lever", board: "made-up" } });
+  check("B cannot write the list directly", forgedCompany.status === 401 || forgedCompany.status === 403, `HTTP ${forgedCompany.status}`);
+  res = await site(b.token, "DELETE", "watchlist", { query: `?id=${bAdded.company?.id}` });
+  const bLeft = await (await site(b.token, "GET", "watchlist")).json();
+  check("B can remove its company", res.status === 200 && bLeft.companies.length === 0, `HTTP ${res.status}`);
 
   // The per-person rate limit (five checks in ten minutes, counted from rows written before any work) and one
   // check at a time.

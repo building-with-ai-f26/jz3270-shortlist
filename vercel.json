@@ -7,9 +7,10 @@
   "functions": {
     "api/check.js": { "maxDuration": 300, "includeFiles": "config/ats-directory.csv" },
     "api/resume.js": { "maxDuration": 30 },
-    "api/refresh-postings.js": { "maxDuration": 300 },
+    "api/refresh-postings.js": { "maxDuration": 300, "includeFiles": "config/ats-directory.csv" },
     "api/refresh-directory.js": { "maxDuration": 300, "includeFiles": "config/ats-directory.csv" },
-    "api/setup.js": { "includeFiles": "config/ats-directory.csv" }
+    "api/setup.js": { "includeFiles": "config/ats-directory.csv" },
+    "api/watchlist.js": { "maxDuration": 60, "includeFiles": "config/ats-directory.csv" }
   },
   "crons": [
     { "path": "/api/refresh-postings", "schedule": "0 10 * * *" },

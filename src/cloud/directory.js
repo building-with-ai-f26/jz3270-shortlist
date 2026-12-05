@@ -8,13 +8,17 @@ import { parseDirectory, explorePool } from "../explore.js";
 import { hostedStarter, refreshPostings } from "./postings.js";
 
 export const DIRECTORY_SLICES = 24;
+let whole = null;
 let cached = null;
 
+// Every line of the directory, starters included (a company someone adds by its link takes its name from here).
+export function fullDirectory() {
+  if (!whole) whole = parseDirectory(fs.readFileSync(new URL("../../config/ats-directory.csv", import.meta.url), "utf8"));
+  return whole;
+}
+
 export function directoryBoards() {
-  if (!cached) {
-    const csv = fs.readFileSync(new URL("../../config/ats-directory.csv", import.meta.url), "utf8");
-    cached = explorePool(parseDirectory(csv), hostedStarter());
-  }
+  if (!cached) cached = explorePool(fullDirectory(), hostedStarter());
   return cached;
 }
 
