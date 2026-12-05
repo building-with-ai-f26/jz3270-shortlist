@@ -53,7 +53,7 @@ if (renamed.length) {
   for (const r of renamed) console.log(`  ${r.company} -> ${r.ats}:${r.board} (board says "${r.boardName}")`);
 }
 if (unsupported.length) {
-  console.log(`\n${unsupported.length} links point to a system Shortlist cannot read yet (often a company's own site):`);
+  console.log(`\n${unsupported.length} links point to a system Rolehop cannot read yet (often a company's own site):`);
   console.log("  " + unsupported.join("\n  "));
 }
 if (notFound.length) {

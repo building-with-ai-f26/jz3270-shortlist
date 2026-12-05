@@ -14,7 +14,7 @@ The main moment is on a laptop, a few times a week: sit down, press "Check my li
 
 ## Product Purpose
 
-Shortlist checks the public job boards (Greenhouse, Lever, Ashby, Workday, SmartRecruiters) of the companies on a personal watchlist, drops roles that fail the user's rules with a reason for every drop, scores the rest against the user's resume with a model, and shows two ranked columns with what is new. Success is a student spending their few minutes on the five roles worth applying to, not scrolling hundreds.
+Rolehop checks the public job boards (Greenhouse, Lever, Ashby, Workday, SmartRecruiters) of the companies on a personal watchlist, drops roles that fail the user's rules with a reason for every drop, scores the rest against the user's resume with a model, and shows two ranked columns with what is new. Success is a student spending their few minutes on the five roles worth applying to, not scrolling hundreds.
 
 ## Positioning
 
@@ -38,7 +38,7 @@ It is the student's own watchlist, checked directly at the source, ranked agains
 
 ## Brand Commitments
 
-- Name: Shortlist. The earlier NYU violet is not a commitment; the product is now for students at any school.
+- Name: Rolehop (Dec 4, 2026; called Shortlist through Build 4, renamed so the site could have a better domain). The earlier NYU violet is not a commitment; the product is now for students at any school.
 - Voice: plain language, short paragraphs, no em dashes or en dashes in UI copy or docs.
 
 ## Evidence on Hand

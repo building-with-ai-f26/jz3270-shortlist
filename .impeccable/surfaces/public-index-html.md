@@ -5,7 +5,7 @@ primary_target: "public/index.html"
 related_targets: []
 ---
 
-# Surface brief: Shortlist app (public/index.html)
+# Surface brief: Rolehop app (public/index.html)
 
 Scope: the whole local app page. Main board plus a static first-run setup mock reachable at `/#setup` (to be wired to `/api/setup` by a later session).
 Mode: Operate. Laptop first, a few times a week; the phone is a glance.

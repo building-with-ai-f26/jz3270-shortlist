@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "generatedAt": "2026-11-10T15:30:18.957Z",
-  "title": "Design System: Shortlist",
+  "title": "Design System: Rolehop",
   "extensions": {
     "colorMeta": {
       "board": {
@@ -301,7 +301,7 @@
       },
       "wordmark": {
         "displayName": "Wordmark",
-        "purpose": "Shortlist in the top band. Uppercase."
+        "purpose": "Rolehop in the top band. Uppercase."
       },
       "headline": {
         "displayName": "Headline",
@@ -485,7 +485,7 @@
   ],
   "narrative": {
     "northStar": "The Big Board",
-    "overview": "Shortlist is a draft room war board, not a job site. The page is a cool enamel board. Each role is a paper strip pinned to it in a ranked tier, with a colored magnet tile carrying the fit score. The eye lands on the tile first, then reads the scouting report beside it: why it fits, the gap, the dealbreaker, and who to reach out to.\n\nThe density is a working tool's density. Strips share hairlines inside one ruled panel per tier instead of floating as separate cards. Rank decides how much room a role gets: strong fits show the full report at a 76px tile, possible fits tighten to 60px, and long shots fold to a single 48px line until opened. Condensed, heavy display type is reserved for names and numbers; everything you read in sentences is a plain, sturdy grotesque.\n\nThe world refuses the category default of a sidebar plus stacked white cards with a rounded match badge. Corners are square, borders are hairlines, and the only lift in the system is the strip you are working on.",
+    "overview": "Rolehop is a draft room war board, not a job site. The page is a cool enamel board. Each role is a paper strip pinned to it in a ranked tier, with a colored magnet tile carrying the fit score. The eye lands on the tile first, then reads the scouting report beside it: why it fits, the gap, the dealbreaker, and who to reach out to.\n\nThe density is a working tool's density. Strips share hairlines inside one ruled panel per tier instead of floating as separate cards. Rank decides how much room a role gets: strong fits show the full report at a 76px tile, possible fits tighten to 60px, and long shots fold to a single 48px line until opened. Condensed, heavy display type is reserved for names and numbers; everything you read in sentences is a plain, sturdy grotesque.\n\nThe world refuses the category default of a sidebar plus stacked white cards with a rounded match badge. Corners are square, borders are hairlines, and the only lift in the system is the strip you are working on.",
     "keyCharacteristics": [
       "Enamel board ground with paper white strips on hairline rules.",
       "The fit score is a square magnet tile: green, amber or slate, with a red strike for a dealbreaker.",

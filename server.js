@@ -204,7 +204,7 @@ server.requestTimeout = 0;
 
 server.listen(PORT, () => {
   const s = status(DEMO);
-  console.log(`Shortlist running at http://localhost:${PORT}`);
+  console.log(`Rolehop running at http://localhost:${PORT}`);
   console.log(DEMO
     ? "Mode: DEMO (fictional sample postings, keyword scoring, no API calls)"
     : `Mode: LIVE (${s.watchlistCount} companies, scoring with ${s.aiOn ? s.model + " via OpenRouter" : s.keywordsChosen ? "keywords (chosen in setup)" : "keywords (no OPENROUTER_API_KEY in .env)"})`);

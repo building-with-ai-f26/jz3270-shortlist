@@ -1,6 +1,6 @@
 // Decisions are what the user does with a role: saved it, applied, or not for me (with a reason).
 // They are the data the accuracy check and the learning model will learn from, so each one keeps a
-// snapshot of the role as Shortlist showed it. The snapshot comes from the app's own saved results,
+// snapshot of the role as Rolehop showed it. The snapshot comes from the app's own saved results,
 // never from the page, and everything stays in data/.
 import fs from "node:fs";
 import path from "node:path";
@@ -38,7 +38,7 @@ function findRole(id, demo) {
   return found ? { role: found, from: "explore", method: explored.summary?.method || null } : null;
 }
 
-// What the learning model will need later, as Shortlist showed it at the moment of the decision.
+// What the learning model will need later, as Rolehop showed it at the moment of the decision.
 function snapshot({ role, from, method }) {
   return {
     title: role.title, company: role.company, location: role.location || "", ats: role.id.split(":")[0],

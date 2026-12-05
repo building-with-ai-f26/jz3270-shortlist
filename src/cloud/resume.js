@@ -88,7 +88,7 @@ export async function readUpload(buffer, fileName) {
     text = await extractText(buffer, fileName, { maxPages: MAX_PDF_PAGES });
   } catch (err) {
     if (/pages; a resume should fit/.test(err.message)) throw new HttpError(err.message, 422);
-    throw new HttpError("Shortlist could not read that file. Try the PDF or Word version.", 422);
+    throw new HttpError("Rolehop could not read that file. Try the PDF or Word version.", 422);
   }
   const cleaned = cleanResume(String(text || "").slice(0, MAX_RAW_CHARS)).slice(0, MAX_RESUME_CHARS);
   if (cleaned.length < MIN_RESUME_CHARS) {
