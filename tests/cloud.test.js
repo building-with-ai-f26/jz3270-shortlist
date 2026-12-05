@@ -123,10 +123,41 @@ test("the site is called Rolehop, and the privacy page says it was called Shortl
   const app = fs.readFileSync(new URL("../site/app.js", import.meta.url), "utf8");
   const privacy = fs.readFileSync(new URL("../site/privacy.html", import.meta.url), "utf8");
   assert.match(page, /<title>Rolehop<\/title>/);
-  assert.match(page, /class="wordmark">Rolehop</);
+  assert.match(page, /class="wordmark"><svg class="mark"[^]*?<\/svg>Rolehop</, "the mark, then the name as text");
   for (const text of [page, app]) assert.doesNotMatch(text, /Shortlist/, "no old name on the page");
   assert.match(privacy, /<title>Privacy · Rolehop<\/title>/);
   assert.equal(privacy.match(/Shortlist/g).length, 1, "only the line that names the old name");
+});
+
+test("the logo: the favicon, the phone icon and the link preview are on the site, and the mark is decoration", () => {
+  const read = (f) => fs.readFileSync(new URL(`../site/${f}`, import.meta.url));
+  const page = read("index.html").toString();
+  const privacy = read("privacy.html").toString();
+  for (const html of [page, privacy]) {
+    assert.match(html, /<link rel="icon" href="\/favicon-32\.png" sizes="32x32" type="image\/png" \/>/);
+    assert.match(html, /<link rel="icon" href="\/icon\.svg" type="image\/svg\+xml" \/>/);
+    assert.match(html, /<link rel="apple-touch-icon" href="\/apple-touch-icon\.png" \/>/);
+    assert.match(html, /<svg class="mark"[^>]*aria-hidden="true"/, "screen readers read the name beside it, not the drawing");
+  }
+  assert.match(page, /<meta property="og:image" content="https:\/\/rolehop\.ai\/og\.png" \/>/);
+  const size = (f) => { const b = read(f); return [b.readUInt32BE(16), b.readUInt32BE(20)]; };
+  assert.deepEqual(size("favicon-32.png"), [32, 32]);
+  assert.deepEqual(size("apple-touch-icon.png"), [180, 180]);
+  assert.deepEqual(size("og.png"), [1200, 630], "the size link previews ask for");
+  const svg = read("icon.svg").toString();
+  assert.match(svg, /prefers-color-scheme: dark/, "the tab icon follows the browser's theme");
+  assert.doesNotMatch(svg, /<script|href=|url\(/i, "the icon loads nothing and runs nothing");
+});
+
+test("the Product Page, the demo and the laptop app use the same mark as the hosted site", () => {
+  const file = (f) => fs.readFileSync(new URL(`../${f}`, import.meta.url));
+  for (const f of ["icon.svg", "favicon-32.png", "apple-touch-icon.png"]) {
+    assert.ok(file(`docs/${f}`).equals(file(`site/${f}`)), `docs/${f} is a copy of site/${f}`);
+  }
+  assert.match(file("docs/index.html").toString(), /<link rel="icon" href="icon\.svg" type="image\/svg\+xml" \/>/);
+  const iconLine = (f) => file(f).toString().split("\n").find((l) => l.includes('rel="icon"'));
+  assert.equal(iconLine("docs/demo/index.html"), iconLine("public/index.html"), "the demo is built from the laptop app's page");
+  assert.ok(decodeURIComponent(iconLine("public/index.html")).includes("M262.5 554A421.5 421.5 0 0 1 662.1 139.1"), "the laptop app's icon is the mark");
 });
 
 test("Send feedback is a plain email link, one address everywhere, and the privacy page gives the same one", () => {

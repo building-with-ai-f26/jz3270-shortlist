@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy · Rolehop</title>
   <meta name="description" content="What Rolehop stores about you, who can see it, and how to delete it." />
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <!-- The privacy policy Google's sign-in setup links to. Keep it true to the code: update it whenever what the
        hosted site stores, or who processes it, changes. Plain language, no em or en dashes. -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -20,7 +23,11 @@
     body { margin: 0; background: var(--board); color: var(--ink); font: 16px/1.6 var(--text); }
     main { max-width: 760px; margin: 0 auto; padding: 32px 16px 56px; }
     a { color: inherit; text-underline-offset: 3px; }
-    .home { font-family: var(--display); font-weight: 900; font-size: 34px; line-height: 0.9; text-transform: uppercase; text-decoration: none; }
+    .home { display: inline-flex; align-items: center; gap: 0.24em; font-family: var(--display); font-weight: 900; font-size: 34px; line-height: 0.9; text-transform: uppercase; text-decoration: none; }
+    /* The mark (Jordan's logo, Dec 5) sits on an ink tile beside the wordmark, as in the logo lockup. */
+    .mark { flex: none; width: 0.875em; height: 0.875em; fill: var(--strip); }
+    .mark .tile { fill: var(--ink); }
+    .mark .hop { fill: none; stroke: var(--strip); stroke-width: 54; }
     h1 { margin: 24px 0 4px; font-family: var(--display); font-weight: 900; font-size: 64px; line-height: 0.9; text-transform: uppercase; }
     h2 { margin: 30px 0 8px; font-size: 20px; }
     .updated { margin: 0 0 18px; color: var(--ink-2); font-size: 14px; }
@@ -31,7 +38,7 @@
 </head>
 <body>
   <main>
-    <a class="home" href="/">Rolehop</a>
+    <a class="home" href="/"><svg class="mark" viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><rect class="tile" width="1024" height="1024"/><path class="hop" d="M262.5 554A421.5 421.5 0 0 1 662.1 139.1"/><circle cx="768" cy="170.5" r="75"/><rect x="171" y="640" width="170" height="213"/><rect x="427" y="469" width="170" height="384"/><rect x="683" y="299" width="170" height="554"/></svg>Rolehop</a>
     <h1>Privacy</h1>
     <p class="updated">Last updated December 5, 2026. Rolehop (called Shortlist until December 2026) is a student project built for an NYU Stern course, in early access.</p>
 

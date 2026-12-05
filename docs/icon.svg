@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="92 54 840 840">
+  <!-- The Rolehop mark (Jordan's logo, Dec 5): three rising bars, the tallest dotted like an i, and the hop from
+       the first bar to the dot. Paper and ink from DESIGN.md, swapped when the browser is in dark mode. -->
+  <style>
+    .bg { fill: #fbfbf9; } .fg { fill: #141618; } .hop { fill: none; stroke: #141618; stroke-width: 54; }
+    @media (prefers-color-scheme: dark) { .bg { fill: #141618; } .fg { fill: #fbfbf9; } .hop { stroke: #fbfbf9; } }
+  </style>
+  <rect class="bg" x="92" y="54" width="840" height="840"/>
+  <path class="hop" d="M262.5 554A421.5 421.5 0 0 1 662.1 139.1"/>
+  <circle class="fg" cx="768" cy="170.5" r="75"/>
+  <rect class="fg" x="171" y="640" width="170" height="213"/>
+  <rect class="fg" x="427" y="469" width="170" height="384"/>
+  <rect class="fg" x="683" y="299" width="170" height="554"/>
+</svg>

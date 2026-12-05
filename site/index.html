@@ -5,6 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rolehop</title>
   <meta name="description" content="Off-cycle roles, ranked against your resume. Sign in to try the hosted Rolehop." />
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://rolehop.ai/" />
+  <meta property="og:title" content="Rolehop" />
+  <meta property="og:description" content="Off-cycle roles, ranked against your resume." />
+  <meta property="og:image" content="https://rolehop.ai/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="The Rolehop logo: three rising bars, and a hop from the first bar to the top of the last." />
+  <meta name="twitter:card" content="summary_large_image" />
   <!-- The hosted site (CLOUD-PLAN.md, steps 3 and 5): sign in, upload a resume, pick what you want, check. All
        scripts load from this site (Supabase's library is copied in at build time), so the strict security policy
        stays strict. Everything from the server or a job board goes in as text, never as HTML (site/app.js). -->
@@ -41,7 +53,11 @@
     .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
     header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 22px; padding-bottom: 18px; }
-    .wordmark { margin: 0; font-family: var(--display); font-weight: 900; font-size: 44px; line-height: 0.9; text-transform: uppercase; }
+    .wordmark { display: flex; align-items: center; gap: 0.24em; margin: 0; font-family: var(--display); font-weight: 900; font-size: 44px; line-height: 0.9; text-transform: uppercase; }
+    /* The mark (Jordan's logo, Dec 5) sits on an ink tile beside the wordmark, as in the logo lockup. */
+    .mark { flex: none; width: 0.875em; height: 0.875em; fill: var(--strip); }
+    .mark .tile { fill: var(--ink); }
+    .mark .hop { fill: none; stroke: var(--strip); stroke-width: 54; }
     .account { display: flex; align-items: center; gap: 14px; font-size: 14px; color: var(--ink-2); min-width: 0; }
     .account b { color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 28ch; }
     .account a { color: inherit; font-weight: 700; text-underline-offset: 3px; }
@@ -204,12 +220,14 @@
       .fit { width: 52px; height: 52px; }
       .fit b { font-size: 28px; }
     }
+    /* Under 480px the email is cut at 11 characters, so the logo, the email and Sign out fit a 360px phone. */
+    @media (max-width: 480px) { .account b { max-width: 11ch; } }
   </style>
 </head>
 <body>
   <header>
     <div class="wrap">
-      <p class="wordmark">Rolehop</p>
+      <p class="wordmark"><svg class="mark" viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><rect class="tile" width="1024" height="1024"/><path class="hop" d="M262.5 554A421.5 421.5 0 0 1 662.1 139.1"/><circle cx="768" cy="170.5" r="75"/><rect x="171" y="640" width="170" height="213"/><rect x="427" y="469" width="170" height="384"/><rect x="683" y="299" width="170" height="554"/></svg>Rolehop</p>
       <div class="account ph-no-capture" id="account" hidden><b id="who"></b><a href="mailto:zhu@rolehop.ai?subject=Rolehop%20feedback" data-feedback="header">Feedback</a><button class="linkish" id="signOut" type="button">Sign out</button></div>
     </div>
   </header>
