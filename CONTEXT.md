@@ -253,6 +253,11 @@ This repository is public. Never put resume content, keys, emails or anything fr
 - **Checked in production:** `/api/health` shows `63f103d`, production and AI on; the hourly directory route refuses a request without the cron secret; the live page has the Every company choice; `check-secrets` clean.
 - **Waiting to see:** the first hourly directory slices, the first Workday fetch from Vercel's addresses, and a real Every company check.
 - **Video shot list:** `BUILD5.md` now says a check reads up to 242 companies (almost 10,000 with Every company), 58 automated checks, and that adding a company from its careers link comes next.
+### Dec 5: the logo
+- **Asked:** Jordan shared his logos (the mark on light and dark, and the wordmark both ways) and said yes to putting them on the site.
+- **Built** (branch `site/logo`): the tab icon (an SVG redrawn from his PNG, following the browser's light or dark theme, with a 32 pixel PNG for browsers without SVG icons), the iPhone home screen icon, a 1200 by 630 link preview for Slack and iMessage, and the mark on an ink tile before the wordmark on the site and the privacy page.
+- **Found while checking:** the wider wordmark pushed Sign out off a 375 pixel phone when the email is long, so under 480 pixels the email is now cut at 11 characters.
+- **Not yet:** Google's consent screen logo (after Dec 7, since a new logo can send the branding back to review), and the Product Page and demo icons (the Product Page diff waits for Jordan's yes).
 
 ## Open questions
 

@@ -277,7 +277,7 @@ A quiet, cool neutral board with three score colors, one alarm red, and one rese
 
 ### Hierarchy
 - **Display** (900, 56px, 0.92): the setup page title and the drop overlay message. Uppercase. Steps down to 42px and 36px on phones.
-- **Wordmark** (900, 44px, 0.9, 0.01em): "Rolehop" in the top band. Uppercase.
+- **Wordmark** (900, 44px, 0.9, 0.01em): "Rolehop" in the top band. Uppercase. The mark sits before it: an ink tile 0.875em square (a little taller than the capitals, as in the logo lockup) with the paper mark, three rising bars and the hop to the dot, 0.24em from the word. The mark is decoration (`aria-hidden`); the word stays text.
 - **Headline** (900, 34px, 1, 0.01em): board names, uppercase, sitting on a 3px ink rule with the count beside them in 700 at 26px in Third Ink.
 - **Title** (800, 28px, 1.05): setup question headings. "Filtered out" uses the same voice at 22px.
 - **Tier Label** (800, 17px, 0.06em): Strong fit, Possible, Long shot. Uppercase, followed by a hairline that runs to the count.
