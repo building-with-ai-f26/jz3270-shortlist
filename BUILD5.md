@@ -1,17 +1,17 @@
 # Build 5: what is done and what is left
 
-Due Monday, December 7, at noon New York time. Live at https://rolehop.ai (merge `eb844f6`, Dec 5).
+Due Monday, December 7, at noon New York time. Live at https://rolehop.ai (merge `2da7831`, Dec 5).
 
 ## The requirements
 
 | Build 5 asks for | Where it stands | Who |
 | --- | --- | --- |
-| The app deployed and linked from the Product Page | Live at rolehop.ai since Dec 5; the old address redirects there. The Product Page's main button, "Open Rolehop", links to it once this branch merges. | Merge this branch |
-| Someone else completes the workflow on their own, with PostHog tracking it | Not yet. See "The outside run" below. | Jordan |
+| The app deployed and linked from the Product Page | Done. Live at rolehop.ai since Dec 5; the old address redirects there, and the Product Page's main button, "Open Rolehop", links to it. | Done |
+| Someone else completes the workflow on their own, with PostHog tracking it | Done Dec 6. A classmate signed in and ran the workflow on their own: one PostHog session of 6 minutes 47 seconds and 15 events (`sign_in_started`, `resume_uploaded`, `setup_saved`, `check_run` twice, `role_saved` three times, `dials_saved` three times, `posting_opened`), with the replay masked. | Done |
 | Keys only in environment variables, none in browser code or Git history | Done. On Dec 5, `npm run check-secrets` searched 139 tracked files, 39,929 lines of history and 14 live pages and scripts (rolehop.ai included) and found nothing. | Done |
 | An AI spending cap | Done, in code: 150 roles a check, 300 a person a day, $5 a day across the site (`src/cloud/allowance.js`). Each OpenRouter key also has a credit limit (set Nov 22). | Done |
 | Find the build and runtime logs | Not yet. See "Logs" below. | Jordan |
-| Roll back a release in under 2 minutes | Rehearsed Nov 19; the Build 5 timing is not done yet. See "Rollback" below. | Jordan |
+| Roll back a release in under 2 minutes | Done Dec 6, in about 10 seconds. See "Rollback" below. | Done |
 | A 2-minute video on the Product Page | Not yet. Shot list below. | Jordan |
 | The PRD and the Build 5 log | In `docs/index.html` (PRD v5 and the Build 5 entry), saved Dec 5, with blanks in brackets for the numbers only Jordan has. | Jordan fills the brackets |
 
@@ -33,6 +33,8 @@ Their first check AI-scores up to 150 roles, about $0.09 to $0.15, inside the ca
 1. Start a stopwatch. In Vercel, Deployments, open the production deployment before the latest one, and choose Instant Rollback.
 2. Open https://rolehop.ai/api/health. When `commit` shows the older commit, stop the stopwatch.
 3. Promote the latest deployment again and check that `/api/health` shows it.
+
+**Done Dec 6.** Jordan rolled production back from `2da7831` to `e73ccd3` and timed about 10 seconds from the click to `/api/health` showing the older commit. A script reading `/api/health` once a second saw the switch at 12:35:26 New York time. After the promote, one read about 5 seconds later still showed `e73ccd3` while the change spread, and every read from 12:36:07 showed `2da7831` (20 of 20 in a row).
 
 While a rollback is in place, merges do not go live until a deployment is promoted, so do this when no pull request is waiting. No release since Build 4 changed the database, so rolling back one release is safe for everyone's data.
 
