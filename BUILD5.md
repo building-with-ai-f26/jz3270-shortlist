@@ -25,7 +25,7 @@ Their first check AI-scores up to 150 roles, about $0.09 to $0.15, inside the ca
 
 ## Logs
 
-- **Build logs:** Vercel, the project, Deployments, the latest production deployment, Build Logs.
+- **Build logs:** Vercel, the project, Deployments, the latest production deployment, Deploy Logs (the build log is under that name now; the deployment's Logs tab is runtime logs from the last 30 minutes only).
 - **Runtime logs:** Vercel, the project, Logs. Filter by `/api/check` to see one check's lines. The functions never write resumes or AI prompts to the logs, so a screenshot is safe.
 
 ## Rollback (time it)
