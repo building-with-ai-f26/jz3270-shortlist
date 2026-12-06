@@ -292,6 +292,7 @@ This repository is public. Never put resume content, keys, emails or anything fr
 - **Why the fetch and the check changed too:** Workday more than doubles (42 to 97 companies), and banks and retailers list thousands of jobs each. The daily fetch now saves as it goes and stops starting Workday companies after 200 of its 300 seconds, and a check by sector reads Workday roles by title, as Every company does, with the rest counted under Filtered out.
 - **The unreadable companies:** McKinsey, BCG, Bain, the big four, Goldman Sachs, JPMorgan, Evercore, Lazard, PepsiCo, Nike, Netflix and others use their own career sites or systems Rolehop has no reader for (Eightfold, Avature, SuccessFactors, Oracle, iCIMS, Phenom). After Dec 7: a pilot on about 5 of them with one general reader (career-site sitemaps and the job details pages publish for Google's job search), checked against each site's rules, plus roles added by hand in the part 3 tracker.
 - **Merged the same afternoon** (pull requests #25 and #26), before the Workday links were tested from Vercel. Nothing in it needed a yes (no migration, no key, no cost change), and a bad link only leaves its own company empty, so the production daily fetch became the test.
+- **The test:** Jordan ran the daily fetch from Vercel at 1:32 pm and a read-only query in Supabase showed 53 of the 55 new Workday companies read. Conde Nast and Mars were not, so they came out of the starter list (322 companies now). CVS Health alone brought 17,594 roles, which is why a check by sector reads Workday by title.
 
 ## Open questions
 
