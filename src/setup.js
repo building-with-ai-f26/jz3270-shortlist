@@ -26,9 +26,21 @@ export const ROLE_FAMILIES = {
   strategy: { label: "Strategy and operations", titles: ["Strategy", "Strategist", "Operations", "Business", "Chief of Staff", "Deployment"], searches: ["strategy", "operations"], signals: ["Strategy", "Strategist", "Strategic", "Operations", "BizOps", "Chief of Staff"] },
   product: { label: "Product management", titles: ["Product Manager", "Product Management"], searches: ["product manager"], signals: ["Product Manager", "Product Management", "Product Lead"] },
   finance: { label: "Finance and corporate development", titles: ["Finance", "Corporate Development", "Corp Dev", "FP&A", "Investment"], searches: ["finance", "corporate development"], signals: ["Finance", "Financial", "Corporate Development", "Corp Dev", "FP&A", "Investment"] },
+  // Added Dec 6 so the choices fit classmates beyond strategy and product. Signals stay narrow, since "Find roles
+  // for me" counts them in a resume when AI is off: plain "Analytics", "Venture", "Impact" and "Insights" are left out
+  // for that reason, since resumes use them for other things.
+  banking: { label: "Banking and capital markets", titles: ["Investment Banking", "M&A", "Mergers", "Capital Markets", "Leveraged Finance", "Restructuring"], searches: ["investment banking"], signals: ["Investment Banking", "Investment Banker", "M&A", "Mergers", "Capital Markets", "Leveraged Finance"] },
+  investing: { label: "Venture capital and investing", titles: ["Venture", "Private Equity", "Investor", "Investing", "Growth Equity"], searches: ["venture"], signals: ["Venture Capital", "Venture Partner", "Venture Associate", "Venture Investor", "Private Equity", "Growth Equity", "Investor Relations", "Investing"] },
+  consulting: { label: "Consulting", titles: ["Consultant", "Consulting", "Advisory", "Transformation"], searches: ["consulting"], signals: ["Consultant", "Consulting", "Advisory", "Transformation"] },
+  bizDev: { label: "Business development and partnerships", titles: ["Business Development", "Partnerships", "Partnership", "Alliances", "Partner Manager"], searches: ["business development"], signals: ["Business Development", "Strategic Partnerships", "Partnerships", "Alliances", "Partner Manager"] },
+  goToMarket: { label: "Go-to-market and revenue strategy", titles: ["Go-to-Market", "Go to Market", "GTM", "Revenue Operations", "RevOps", "Sales Strategy", "Sales Operations", "Commercial Strategy", "Monetization"], searches: ["go-to-market"], signals: ["Go-to-Market", "Go to Market", "GTM", "Revenue Operations", "RevOps", "Sales Strategy", "Commercial Strategy", "Monetization"] },
+  marketing: { label: "Marketing", titles: ["Marketing", "Brand", "Growth"], searches: ["marketing"], signals: ["Marketing", "Brand Manager", "Growth Marketing"] },
+  analytics: { label: "Analytics and insights", titles: ["Analytics", "Insights", "Business Intelligence", "Pricing", "Data Strategy"], searches: ["analytics"], signals: ["Business Analytics", "Analytics Manager", "Analytics Lead", "Product Analytics", "Marketing Analytics", "Business Intelligence", "Consumer Insights", "Pricing Strategy", "Data Strategy"] },
+  generalManagement: { label: "General management", titles: ["General Manager", "General Management", "Business Lead", "Founder", "Entrepreneur in Residence", "Launch"], searches: ["general manager"], signals: ["General Manager", "General Management", "Business Lead", "Founder's Associate", "Entrepreneur in Residence", "Launch Manager"] },
   supplyChain: { label: "Supply chain", titles: ["Supply Chain", "Sourcing", "Procurement", "Logistics"], searches: ["supply chain"], signals: ["Supply Chain", "Sourcing", "Procurement", "Logistics", "Fulfillment"] },
   realEstate: { label: "Real estate", titles: ["Real Estate", "Acquisitions", "Development"], searches: ["real estate"], signals: ["Real Estate", "Acquisitions", "Development Manager", "Asset Management", "Site Selection"] },
-  marketing: { label: "Marketing", titles: ["Marketing", "Brand", "Growth"], searches: ["marketing"], signals: ["Marketing", "Brand Manager", "Growth Marketing"] },
+  sustainability: { label: "Sustainability and impact", titles: ["Sustainability", "ESG", "Climate", "Social Impact", "Impact Investing", "Decarbonization", "Energy Transition"], searches: ["sustainability"], signals: ["Sustainability", "ESG", "Climate", "Social Impact", "Impact Investing", "Decarbonization", "Energy Transition"] },
+  people: { label: "People and HR strategy", titles: ["People Operations", "People Strategy", "People Partner", "HR Business Partner", "HRBP", "Human Resources", "Talent Management", "Organizational Development"], searches: ["people operations"], signals: ["People Operations", "People Strategy", "People Partner", "HR Business Partner", "HRBP", "Talent Management", "Organizational Development"] },
   programs: { label: "Rotational and leadership programs", titles: ["Rotational", "Leadership", "Program"], searches: ["leadership program"], signals: ["Rotational", "Rotation", "Leadership Development", "Leadership Program"] }
 };
 
@@ -303,7 +315,7 @@ export function cleanWeights(input = {}) {
     roles,
     size: level(input.size, -2, 2, "Company size"),
     topCity: level(input.topCity, 0, 2, "Top city"),
-    seniority: level(input.seniority, 0, 2, "Seniority"),
+    junior: level(input.junior, 0, 2, "Junior titles"),
     programs: level(input.programs, 0, 2, "Programs"),
     freshness: level(input.freshness, 0, 2, "Freshness"),
     dream: names(input.dream, "dream companies"),

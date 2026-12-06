@@ -8,13 +8,19 @@ export const POINTS = { 1: 5, 2: 10 };
 export const CAP = 25;
 const DREAM = 10;
 const AVOID = -15;
-// Titles above the level most post-MBA hires join at. "Manager" is left out on purpose: many MBA roles use it.
-const SENIOR = /\b(senior|sr|lead|principal|staff|director|head of|vice president|vp)\b/i;
+// Titles below the level most post-MBA hires join at (Jordan, Dec 6: the filter already drops Director, Principal
+// and Senior Manager titles, so roles that are too junior are the ones left to push down). "Associate" alone is left
+// out on purpose, since it is the MBA title at banks and consulting firms, and so is "Assistant" before a senior
+// title ("Assistant Vice President"). APM, Associate Analyst and Associate Consultant are the undergraduate tracks.
+const JUNIOR = /\b(junior|jr|entry[- ]level|coordinator|assistant(?!\s+(vice president|vp|director|general counsel|controller|treasurer|secretary|professor))|representative|rep|clerk|trainee|apprentice|receptionist|administrative|associate (product manager|analyst|consultant))\b/i;
+// A level one title: "Analyst I", "Specialist 1, Operations" or "Associate I (Remote)". Capital I only.
+const LEVEL_ONE = /\s(I|1)(?=\s*($|[,(|/\-\u2013\u2014]))/;
+export const isJuniorTitle = (title = "") => JUNIOR.test(title) || LEVEL_ONE.test(title);
 // Workday and SmartRecruiters are mostly used by large employers; startups mostly use Greenhouse, Lever or Ashby.
 // It is an approximation, and the page says so.
 const LARGE_ATS = new Set(["workday", "smartrecruiters"]);
 
-export const EMPTY_WEIGHTS = { roles: {}, size: 0, topCity: 0, seniority: 0, programs: 0, freshness: 0, dream: [], avoid: [] };
+export const EMPTY_WEIGHTS = { roles: {}, size: 0, topCity: 0, junior: 0, programs: 0, freshness: 0, dream: [], avoid: [] };
 
 const escapeRegex = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const hasWord = (text, phrase) => new RegExp(`(^|[^a-z0-9])${escapeRegex(phrase.trim())}(s|es)?(?![a-z0-9])`, "i").test(text || "");
@@ -42,7 +48,7 @@ export function yourScore(role, weights = EMPTY_WEIGHTS, context = {}) {
   if (w.topCity > 0 && context.topCity && context.topCity.words.some((c) => hasWord(role.location, c))) {
     parts.push({ label: `In ${context.topCity.label}`, points: POINTS[w.topCity] });
   }
-  if (w.seniority > 0 && SENIOR.test(role.title || "")) parts.push({ label: "Senior title", points: -POINTS[w.seniority] });
+  if (w.junior > 0 && isJuniorTitle(role.title || "")) parts.push({ label: "Junior title", points: -POINTS[w.junior] });
   if (w.programs > 0 && role.cohort === "2027 grad") parts.push({ label: context.programs?.part || "2027 or new grad role", points: POINTS[w.programs] });
   if (w.freshness > 0 && typeof role.ageDays === "number" && role.ageDays <= 7) {
     parts.push({ label: role.ageDays <= 3 ? "Posted in the last 3 days" : "Posted this week", points: role.ageDays <= 3 ? POINTS[w.freshness] : Math.round(POINTS[w.freshness] / 2) });

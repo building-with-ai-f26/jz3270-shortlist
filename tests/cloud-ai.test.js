@@ -679,6 +679,9 @@ test("word picks: kinds of role by their title phrases, cities as resumes write 
     "Before that, an analyst in New York, NY. MBA candidate at NYU, class of 2027.";
   assert.deepEqual(picksFromWords(resume), { roles: ["product"], cities: ["newYork", "seattle"], why: "" }, "New York twice (NYU does not count), Seattle once");
   assert.deepEqual(picksFromWords("Taught piano for six years."), { roles: [], cities: [], why: "" }, "nothing found means MBA titles and any city");
+  const consultant = "Senior Consultant at a consulting firm (2020 to 2025): advisory work on M&A and capital markets deals for banks. " +
+    "Built partnerships with clients. Used analytics daily. MBA candidate, class of 2027.";
+  assert.deepEqual(picksFromWords(consultant).roles, ["consulting", "banking"], "the kinds added Dec 6 can be picked, and plain \"analytics\" does not count");
 });
 
 test("an answer counts only when it names a known kind of role", () => {
@@ -783,7 +786,7 @@ test("the dials are saved only through the laptop app's checks, kept by What you
     await withFetch(cloud.fake, async () => {
       const dials = (body) => saveDials(signedIn("/api/scoring", { method: "POST", body: JSON.stringify(body) }));
       const first = await (await readDials(signedIn("/api/scoring"))).json();
-      assert.deepEqual(first.weights, { roles: {}, size: 0, topCity: 0, seniority: 0, programs: 0, freshness: 0, dream: [], avoid: [] });
+      assert.deepEqual(first.weights, { roles: {}, size: 0, topCity: 0, junior: 0, programs: 0, freshness: 0, dream: [], avoid: [] });
       assert.equal(first.context.programs.label, "2027 and new grad", "the first column's name");
 
       for (const bad of [{}, { weights: [] }, { weights: { size: 5 } }, { weights: { roles: { astronaut: 1 } } }, { weights: { dream: "Acme" } }]) {
@@ -793,7 +796,7 @@ test("the dials are saved only through the laptop app's checks, kept by What you
 
       const res = await dials({ weights: { roles: { strategy: 2 }, size: 1, freshness: 2, dream: [" Acme ", "Acme"], avoid: [] } });
       assert.equal(res.status, 200, await res.clone().text());
-      assert.deepEqual(savedPrefs(cloud.db).weights, { roles: { strategy: 2 }, size: 1, topCity: 0, seniority: 0, programs: 0, freshness: 2, dream: ["Acme"], avoid: [] });
+      assert.deepEqual(savedPrefs(cloud.db).weights, { roles: { strategy: 2 }, size: 1, topCity: 0, junior: 0, programs: 0, freshness: 2, dream: ["Acme"], avoid: [] });
       assert.equal(cloud.ai.length, 0, "no AI call");
       assert.equal(cloud.db.runs.length, 0, "no check");
       assert.deepEqual((await (await readDials(signedIn("/api/scoring"))).json()).weights.roles, { strategy: 2 });

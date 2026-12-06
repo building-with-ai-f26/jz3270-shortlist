@@ -1437,7 +1437,7 @@
     let scoringDraft = null;
     const LEVELS = [[0, "Ignore"], [1, "A little"], [2, "A lot"]];
     const SIZE_LEVELS = [[-2, "Prefer large"], [-1, "Lean large"], [0, "No preference"], [1, "Lean startups"], [2, "Prefer startups"]];
-    const dialCount = (w) => Object.values(w.roles).filter(Boolean).length + ["size", "topCity", "seniority", "programs", "freshness"].filter((k) => w[k]).length;
+    const dialCount = (w) => Object.values(w.roles).filter(Boolean).length + ["size", "topCity", "junior", "programs", "freshness"].filter((k) => w[k]).length;
     function dialHtml(key, label, help, value, levels = LEVELS) {
       return `<div class="dial"><div><p class="dial-name">${label}</p>${help ? `<p class="dial-help">${help}</p>` : ""}</div><span class="seg sm" role="group" aria-label="${esc(label)}">${levels.map(([v, l]) => `<button type="button" data-dial="${key}" data-value="${v}" aria-pressed="${value === v}">${l}</button>`).join("")}</span></div>`;
     }
@@ -1464,7 +1464,7 @@
           ${s.context.topCity ? dialHtml("topCity", `Your top city: ${esc(s.context.topCity.label)}`, "The first city in your Settings.", w.topCity) : ""}
         </section>
         <section class="q"><h2>The role itself</h2>
-          ${dialHtml("seniority", "Avoid senior titles", "Senior, Lead, Principal, Director, Head of and similar titles lose points.", w.seniority)}
+          ${dialHtml("junior", "Avoid junior titles", "Junior, Entry level, Coordinator, Assistant, Representative, Associate Product Manager and level one titles (Analyst I) lose points.", w.junior)}
           ${dialHtml("programs", "2027 and new grad roles", "Roles in the 2027 and new grad column gain points.", w.programs)}
           ${dialHtml("freshness", "Newly posted", "Roles posted this week gain points, the last 3 days most.", w.freshness)}
         </section>
@@ -1833,14 +1833,14 @@
     }
 
     // Three made-up roles that show what the dials do before there are any real ones. Each dial moves at
-    // least one of them: a senior role at a large company, a fresh 2027 role at a startup in your top city,
+    // least one of them: a junior role at a large company, a fresh 2027 role at a startup in your top city,
     // and a startup role at your first dream company.
     function startSampleRoles() {
       const city = start.setup.options.cities.find((c) => startPicked("cities").includes(c.key));
       return {
         context: { families: [], topCity: city ? { label: city.label, words: [city.label] } : null },
         roles: [
-          { key: "a", id: "workday:sample:a", title: "Senior Strategy Manager", company: "A large company", location: "Chicago", ageDays: 12, cohort: "Open now", fit: 70 },
+          { key: "a", id: "workday:sample:a", title: "Strategy Analyst I", company: "A large company", location: "Chicago", ageDays: 12, cohort: "Open now", fit: 70 },
           { key: "b", id: "greenhouse:sample:b", title: "Strategy Associate, MBA 2027", company: "A seed-stage startup", location: city ? city.label : "New York", ageDays: 2, cohort: "2027 grad", fit: 62 },
           { key: "c", id: "ashby:sample:c", title: "Product Operations Manager", company: start.weights.dream[0] || "A growth-stage startup", location: "Remote, US", ageDays: 6, cohort: "Open now", fit: 64 }
         ]
@@ -1938,7 +1938,7 @@
           ${city ? dialHtml("topCity", `Your top city: ${esc(city.label)}`, "The first city you picked.", w.topCity) : ""}
         </section>
         <section class="q"><h2>The role itself</h2>
-          ${dialHtml("seniority", "Avoid senior titles", "Senior, Lead, Principal, Director, Head of and similar titles lose points.", w.seniority)}
+          ${dialHtml("junior", "Avoid junior titles", "Junior, Entry level, Coordinator, Assistant, Representative, Associate Product Manager and level one titles (Analyst I) lose points.", w.junior)}
           ${dialHtml("programs", "2027 and new grad roles", "Roles in the 2027 and new grad column gain points.", w.programs)}
           ${dialHtml("freshness", "Newly posted", "Roles posted this week gain points, the last 3 days most.", w.freshness)}
         </section>

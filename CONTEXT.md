@@ -280,6 +280,12 @@ This repository is public. Never put resume content, keys, emails or anything fr
 - **The production count:** this laptop holds only dev keys, so Jordan ran two read-only queries in Supabase's production SQL editor. 96,661 open roles: Greenhouse 45,068, Lever 17,893, Workday 17,705 and Ashby 15,995. Workday answered Vercel for 40 of its 42 starter boards on the first daily fetch, which settles the open question below: Workday from the cloud works, at least once a day.
 - **Found:** some Workday sitemaps list thousands of jobs, not 100, and those rows have no date until a check reads their page, so large Workday companies may crowd a check with old roles. Noted in `AGENTS.md`; nothing changed yet.
 
+### Dec 6: more kinds of role, and Junior titles
+- **Asked:** broader choices for everyone ("Strategy and operations is great for me, PM is great for my friend who tested it, but there should be more options"), Junior titles in place of Senior titles, and more companies. Later in the same message: a tracker, in Google Sheets or "our own spreadsheet", for saved roles, coffee chats and the like.
+- **Decided:** three parts. Part 1 now (no database change, $0): nine more kinds of role and the Junior titles dial. Part 2, more sectors of companies, needs each company's board found and tested first, since McKinsey, Goldman Sachs and JPMorgan use their own career sites. Part 3, the tracker, after Dec 7: it needs a migration, coffee chats would store names people type (AGENTS.md rule 10 says never store anyone's name, written about scraping, so Jordan decides), and a live Sheets sync needs a Google permission that may send the consent screen to review.
+- **Built (part 1):** see `AGENTS.md` section 8. This also answers the Nov 23 note that the 7 kinds of role were Jordan's; the 242 companies still mostly are.
+- **Why Junior and not both:** the filter already drops Director, Principal, Senior Manager and Head of titles, so the Senior dial moved little, while titles below the MBA level ("Analyst I", "Coordinator", "Associate Product Manager") reached the board.
+
 ## Open questions
 
 - **Vercel and Supabase design:** how checks that take minutes run in the cloud (background jobs rather than a single web request). Sign-in, row level security, resume encryption and the AI caps are decided.

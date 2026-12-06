@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { yourScore, EMPTY_WEIGHTS } from "../src/yourscore.js";
+import { yourScore, EMPTY_WEIGHTS, isJuniorTitle } from "../src/yourscore.js";
 import { cleanWeights, saveScoring, readScoring, scoringContext } from "../src/setup.js";
 import { accuracyReport } from "../src/accuracy.js";
 
@@ -19,14 +19,27 @@ test("with no dials set, your score is the AI fit", () => {
 });
 
 test("each dial adds or takes away points, and every point is explained", () => {
-  const w = { roles: { strategy: 2, product: 1 }, size: 1, topCity: 1, seniority: 2, programs: 2, freshness: 1, dream: ["acme"], avoid: [] };
-  const r = yourScore(role({ title: "Senior Strategy Associate", cohort: "2027 grad", ageDays: 2 }), w, context);
+  const w = { roles: { strategy: 2, product: 1 }, size: 1, topCity: 1, junior: 2, programs: 2, freshness: 1, dream: ["acme"], avoid: [] };
+  const r = yourScore(role({ title: "Strategy Analyst I", cohort: "2027 grad", ageDays: 2 }), w, context);
   assert.deepEqual(labels(r), [
     "Strategy and operations role 10", "Startup or growth company (approx.) 5", "In New York 5",
-    "Senior title -10", "2027 or new grad role 10", "Posted in the last 3 days 5", "Dream company 10"
+    "Junior title -10", "2027 or new grad role 10", "Posted in the last 3 days 5", "Dream company 10"
   ]);
   assert.equal(r.score, 85, "35 in all, capped at 25");
   assert.equal(r.capped, true);
+});
+
+test("the Junior titles dial pushes down roles below the MBA level, and leaves MBA titles alone", () => {
+  const junior = ["Junior Product Manager", "Jr. Analyst", "Entry-Level Strategy Analyst", "Marketing Coordinator", "Executive Assistant",
+    "Assistant Manager, Operations", "Sales Development Representative", "Associate Product Manager", "Senior Associate Consultant",
+    "Analyst I", "Business Analyst I - Operations", "Specialist 1, Supply Chain"];
+  const notJunior = ["Associate, Corporate Development", "MBA Associate, Strategy", "Assistant Vice President, Strategy", "Strategy & Operations Associate",
+    "Product Manager II", "Chief of Staff", "Phase I Lead", "Senior Strategy Manager"];
+  assert.deepEqual(junior.filter((t) => !isJuniorTitle(t)), [], "each of these is junior");
+  assert.deepEqual(notJunior.filter(isJuniorTitle), [], "none of these is");
+  const w = { ...EMPTY_WEIGHTS, junior: 1 };
+  assert.deepEqual(labels(yourScore(role({ title: "Strategy Coordinator" }), w, context)), ["Junior title -5"]);
+  assert.deepEqual(yourScore(role({ title: "Strategy Coordinator", seniority: 2 }), { ...EMPTY_WEIGHTS, seniority: 2 }, context).parts, [], "an old Senior titles dial does nothing");
 });
 
 test("the first-column dial is named by the context, so the hosted site can follow what you recruit for", () => {
@@ -54,12 +67,14 @@ test("the highest matching kind of role counts once, posted this week gives half
 });
 
 test("dials are checked strictly", () => {
-  assert.deepEqual(cleanWeights({}), { roles: {}, size: 0, topCity: 0, seniority: 0, programs: 0, freshness: 0, dream: [], avoid: [] });
+  assert.deepEqual(cleanWeights({}), { roles: {}, size: 0, topCity: 0, junior: 0, programs: 0, freshness: 0, dream: [], avoid: [] });
+  assert.equal(cleanWeights({ seniority: 2 }).seniority, undefined, "the Senior titles dial was replaced on Dec 6, so a saved one is dropped");
+  assert.deepEqual(cleanWeights({ roles: { consulting: 1, people: 2 } }).roles, { consulting: 1, people: 2 }, "the kinds of role added on Dec 6 have dials");
   assert.deepEqual(cleanWeights({ roles: { strategy: 2, product: 0 }, dream: [" Stripe ", "stripe", "", "Ramp"] }).roles, { strategy: 2 });
   assert.deepEqual(cleanWeights({ dream: [" Stripe ", "Stripe", "", "Ramp"] }).dream, ["Stripe", "Ramp"]);
   assert.throws(() => cleanWeights({ roles: { astronaut: 1 } }), /Unknown role type/);
   assert.throws(() => cleanWeights({ size: 3 }), /from -2 to 2/);
-  assert.throws(() => cleanWeights({ seniority: 1.5 }), /whole number/);
+  assert.throws(() => cleanWeights({ junior: 1.5 }), /whole number/);
   assert.throws(() => cleanWeights({ dream: "Stripe" }), /must be a list/);
 });
 
@@ -68,12 +83,12 @@ test("saving dials changes only the dials, unless What I'm looking for changed",
   fs.writeFileSync(path.join(dir, "preferences.json"), JSON.stringify({ maxToScore: 40, setup: { roles: ["strategy"], cities: ["newYork"] } }));
   fs.writeFileSync(path.join(dir, "profile.md"), "## Resume\n\nMine\n\n## What I'm looking for\n\nStrategy roles.\n");
   const before = fs.readFileSync(path.join(dir, "profile.md"), "utf8");
-  const saved = saveScoring({ weights: { seniority: 2, dream: ["Stripe"] }, lookingFor: "Strategy roles." }, dir);
+  const saved = saveScoring({ weights: { junior: 2, dream: ["Stripe"] }, lookingFor: "Strategy roles." }, dir);
   assert.equal(saved.lookingForChanged, false);
   assert.equal(fs.readFileSync(path.join(dir, "profile.md"), "utf8"), before, "unchanged words do not trigger rescoring");
   const prefs = JSON.parse(fs.readFileSync(path.join(dir, "preferences.json"), "utf8"));
   assert.equal(prefs.maxToScore, 40, "other settings are kept");
-  assert.deepEqual([prefs.weights.seniority, prefs.weights.dream], [2, ["Stripe"]]);
+  assert.deepEqual([prefs.weights.junior, prefs.weights.dream], [2, ["Stripe"]]);
   assert.equal(readScoring(dir).context.topCity.label, "New York");
   const changed = saveScoring({ weights: {}, lookingFor: "Product roles in New York." }, dir);
   assert.equal(changed.lookingForChanged, true);
