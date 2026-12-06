@@ -7,7 +7,8 @@ const TRACK_RULES = [
   // Plurals count ("Internships", "Fellows", "Co-ops"); words that only start the same way ("International",
   // "Internal", "Cooperative") do not.
   { track: "Fellowship", pattern: /\bfellow(ship)?s?\b/i },
-  { track: "Internship", pattern: /\bintern(ship)?s?\b|summer (associate|analyst)|\bco-ops?\b/i },
+  // "Summer 2027 Student Associate" (the NFL) and "Summer 2027 MBA Associate" are internships too.
+  { track: "Internship", pattern: /\bintern(ship)?s?\b|summer (associate|analyst)|\bsummer 20\d\d\b|\bstudent (associate|analyst|worker|assistant)s?\b|\bco-ops?\b/i },
   { track: "Program", pattern: /rotation(al)?|leadership (development )?program|early career|new grad|\bmba\b.*program|program.*\bmba\b|associate program/i }
 ];
 
