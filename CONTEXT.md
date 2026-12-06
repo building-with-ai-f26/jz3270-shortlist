@@ -294,6 +294,12 @@ This repository is public. Never put resume content, keys, emails or anything fr
 - **Merged the same afternoon** (pull requests #25 and #26), before the Workday links were tested from Vercel. Nothing in it needed a yes (no migration, no key, no cost change), and a bad link only leaves its own company empty, so the production daily fetch became the test.
 - **The test:** Jordan ran the daily fetch from Vercel at 1:32 pm and a read-only query in Supabase showed 53 of the 55 new Workday companies read. Conde Nast and Mars were not, so they came out of the starter list (322 companies now). CVS Health alone brought 17,594 roles, which is why a check by sector reads Workday by title.
 
+### Dec 6: the Build 5 Product Page, video and README (branch `docs/build5-final`)
+- **What Jordan asked:** finish the Build 5 Product Page: the cost and time, a new showcase screenshot, the log and PostHog screenshots, the README's app link, and the two-minute video.
+- **What went in:** the cost line (about $0.25 on OpenRouter from Dec 4 to 6, $0 for testing, 5 to 6 hours); the demo board as the showcase screenshot (made with headless Chrome from `docs/demo/`, PostHog blocked so it recorded nothing); four screenshots under Launch Ops & Safety (the Dec 6 deploy log, production runtime logs, and the classmate's PostHog events and masked session, with the session and person IDs cropped off); the README's App line now rolehop.ai, plus the demo and video links and 265 tests; the video on Google Drive, linked in the Showcase, the Build 5 log and the README.
+- **Decided:** the video drops the PostHog and terminal shots (that evidence is on the Product Page) and spends the time on the board, Filtered out and the sliders; it was recorded in an incognito window on rolehop.ai with the fictional Taylor Brooks resume, never Jordan's own account. Vercel now names the build log "Deploy Logs"; a deployment's Logs tab is runtime logs from the last 30 minutes only.
+- **Open:** a signed-out request to the Drive link was asked to sign in, so its sharing may still be Restricted; Jordan checks "Anyone with the link" and plays it in an incognito window. Production's OpenRouter usage shows under a key named "Dev Key"; check which key production uses after Build 5.
+
 ## Open questions
 
 - **Vercel and Supabase design:** how checks that take minutes run in the cloud (background jobs rather than a single web request). Sign-in, row level security, resume encryption and the AI caps are decided.

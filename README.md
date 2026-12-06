@@ -7,6 +7,7 @@
 - **Product Page & Living PRD:** https://building-with-ai-f26.github.io/jz3270-shortlist/
 - **App:** https://rolehop.ai (sign in with Google or an email link). The old address, https://jz3270-shortlist.vercel.app, sends visitors there.
 - **Demo, no sign-in:** https://building-with-ai-f26.github.io/jz3270-shortlist/demo/ (real roles from a saved check, ranked against a fictional MBA resume)
+- **2-minute video:** https://drive.google.com/file/d/1uygeWjuRtEB6a-ioNK5ORIYJ4VqUOltE/view?usp=sharing
 
 ## Start here: Build 1
 

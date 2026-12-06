@@ -10,10 +10,10 @@ Due Monday, December 7, at noon New York time. Live at https://rolehop.ai (merge
 | Someone else completes the workflow on their own, with PostHog tracking it | Done Dec 6. A classmate signed in and ran the workflow on their own: one PostHog session of 6 minutes 47 seconds and 15 events (`sign_in_started`, `resume_uploaded`, `setup_saved`, `check_run` twice, `role_saved` three times, `dials_saved` three times, `posting_opened`), with the replay masked. | Done |
 | Keys only in environment variables, none in browser code or Git history | Done. On Dec 5, `npm run check-secrets` searched 139 tracked files, 39,929 lines of history and 14 live pages and scripts (rolehop.ai included) and found nothing. | Done |
 | An AI spending cap | Done, in code: 150 roles a check, 300 a person a day, $5 a day across the site (`src/cloud/allowance.js`). Each OpenRouter key also has a credit limit (set Nov 22). | Done |
-| Find the build and runtime logs | Not yet. See "Logs" below. | Jordan |
+| Find the build and runtime logs | Done Dec 6. Screenshots of the deploy log (commit `f9c1a89`) and production runtime logs are in the Build 5 log on the Product Page. | Done |
 | Roll back a release in under 2 minutes | Done Dec 6, in about 10 seconds. See "Rollback" below. | Done |
-| A 2-minute video on the Product Page | Not yet. Shot list below. | Jordan |
-| The PRD and the Build 5 log | In `docs/index.html` (PRD v5 and the Build 5 entry), saved Dec 5, with blanks in brackets for the numbers only Jordan has. | Jordan fills the brackets |
+| A 2-minute video on the Product Page | Done Dec 6, on Google Drive (https://drive.google.com/file/d/1uygeWjuRtEB6a-ioNK5ORIYJ4VqUOltE/view?usp=sharing), linked in the Showcase, the Build 5 log and the README. Recorded on rolehop.ai with the fictional Taylor Brooks resume. | Done |
+| The PRD and the Build 5 log | Done Dec 6. PRD v5 and the Build 5 entry in `docs/index.html`, with the cost and time (about $0.25, 5 to 6 hours), the log and PostHog screenshots, and the video link. | Done |
 
 ## The outside run
 
