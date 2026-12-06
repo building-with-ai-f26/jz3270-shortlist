@@ -273,10 +273,23 @@ This repository is public. Never put resume content, keys, emails or anything fr
 - **What happened:** the plan was for Jordan to open the pull request so its Action could add the columns to dev, then run the dev checks before merging. It was merged at once (pull request #23), so the migration reached production before any dev check. Everything passed when checked right after (68 of 68, 39 of 39, the browser, production health). Lesson for the next migration: say "open, don't merge" in the pull request title too.
 - **Found in the browser:** removing a company said its roles leave the board, which is wrong when the company is also in a chosen sector; now it just says it was removed (branch `docs/add-company-live`).
 
+### Dec 6: the outside run, the rollback, and Workday from Vercel
+- **Asked:** "Outside run complete! Now let's work on the rollback timing + product count query in supabase."
+- **The outside run:** a classmate used rolehop.ai on their own; PostHog shows 15 events in 6 minutes 47 seconds, from sign-in to three saved roles, with the replay masked.
+- **The rollback:** Jordan did it in Vercel (an "Ask me first" item, so his to do) while a script read `/api/health` once a second. About 10 seconds by his stopwatch; the script saw the older commit at 12:35:26 New York time and the current one back by 12:36:00, steady from 12:36:07.
+- **The production count:** this laptop holds only dev keys, so Jordan ran two read-only queries in Supabase's production SQL editor. 96,661 open roles: Greenhouse 45,068, Lever 17,893, Workday 17,705 and Ashby 15,995. Workday answered Vercel for 40 of its 42 starter boards on the first daily fetch, which settles the open question below: Workday from the cloud works, at least once a day.
+- **Found:** some Workday sitemaps list thousands of jobs, not 100, and those rows have no date until a check reads their page, so large Workday companies may crowd a check with old roles. Noted in `AGENTS.md`; nothing changed yet.
+
+### Dec 6: more kinds of role, and Junior titles
+- **Asked:** broader choices for everyone ("Strategy and operations is great for me, PM is great for my friend who tested it, but there should be more options"), Junior titles in place of Senior titles, and more companies. Later in the same message: a tracker, in Google Sheets or "our own spreadsheet", for saved roles, coffee chats and the like.
+- **Decided:** three parts. Part 1 now (no database change, $0): nine more kinds of role and the Junior titles dial. Part 2, more sectors of companies, needs each company's board found and tested first, since McKinsey, Goldman Sachs and JPMorgan use their own career sites. Part 3, the tracker, after Dec 7: it needs a migration, coffee chats would store names people type (AGENTS.md rule 10 says never store anyone's name, written about scraping, so Jordan decides), and a live Sheets sync needs a Google permission that may send the consent screen to review.
+- **Built (part 1):** see `AGENTS.md` section 8. This also answers the Nov 23 note that the 7 kinds of role were Jordan's; the 242 companies still mostly are.
+- **Why Junior and not both:** the filter already drops Director, Principal, Senior Manager and Head of titles, so the Senior dial moved little, while titles below the MBA level ("Analyst I", "Coordinator", "Associate Product Manager") reached the board.
+
 ## Open questions
 
 - **Vercel and Supabase design:** how checks that take minutes run in the cloud (background jobs rather than a single web request). Sign-in, row level security, resume encryption and the AI caps are decided.
 - **Apply assist:** add it to the roadmap next to the season tracker? Drafted answers would touch the "no cover letters" non-goal.
-- **Workday from the cloud:** Workday limits requests per visitor, and cloud servers share addresses, so cloud checks may be throttled more than a laptop.
+- **Workday from the cloud:** answered Dec 6: the daily fetch from Vercel read 40 of the 42 Workday starter boards. Whether the per-check detail reads (40 a check) are refused under load is still unseen.
 - **Learning model:** needs about 50 decisions with some long shots before it can be judged.
 - **Rename:** decided Dec 4: Rolehop.

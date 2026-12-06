@@ -642,7 +642,7 @@
 
   // Your score is the AI fit plus the dials, at most 25 points either way (src/yourscore.js). The dials cost nothing:
   // moving one re-ranks the board here, and the dials are saved a moment after the last move. No check runs.
-  const DIAL_KEYS = ["size", "topCity", "seniority", "programs", "freshness"];
+  const DIAL_KEYS = ["size", "topCity", "junior", "programs", "freshness"];
   const LEVEL = ["off", "a little", "a lot"];
   const dialCount = (w) => (!w ? 0 : Object.values(w.roles || {}).filter(Boolean).length + DIAL_KEYS.filter((k) => w[k]).length +
     ((w.dream || []).length ? 1 : 0) + ((w.avoid || []).length ? 1 : 0));
@@ -687,7 +687,7 @@
       group("The role itself"),
       slider("programs", c.programs?.label || "2027 and new grad", "Roles in your first column.", w.programs || 0),
       slider("freshness", "Newly posted", "Posted this week, the last 3 days most.", w.freshness || 0),
-      slider("seniority", "Senior titles", "Senior, Lead, Principal, Director, Head of and similar titles lose points.", w.seniority || 0, { sign: -1, left: "Leave them", right: "Push down" }),
+      slider("junior", "Junior titles", "Junior, Entry level, Coordinator, Assistant, Representative, Associate Product Manager and level one titles (Analyst I) lose points.", w.junior || 0, { sign: -1, left: "Leave them", right: "Push down" }),
       group("Companies"),
       names("dream", "Dream companies", "Each one gains 10 points. Separate names with commas.", w.dream || []),
       names("avoid", "Companies to avoid", "Each one loses 15 points.", w.avoid || [])

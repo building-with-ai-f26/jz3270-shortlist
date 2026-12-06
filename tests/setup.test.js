@@ -25,6 +25,23 @@ test("chosen roles add their title words and searches to the 2027 basics", () =>
   assert.deepEqual(p.locations, ["Chicago"]);
 });
 
+test("every kind of role has a label, title words, one Workday search and signals", () => {
+  assert.equal(Object.keys(ROLE_FAMILIES).length, 16, "7 to start, 9 more on Dec 6");
+  for (const [key, f] of Object.entries(ROLE_FAMILIES)) {
+    assert.ok(f.label && f.titles.length && f.signals.length, key);
+    assert.equal(f.searches.length <= 2, true, `${key}: each search is one more request per Workday company`);
+    assert.ok(!/[\u2013\u2014]/.test(f.label), `${key}: no dashes in labels`);
+  }
+});
+
+test("the kinds of role added on Dec 6 let their titles through the filter, and others stay out", () => {
+  const p = buildPreferences({ roles: ["consulting", "banking", "investing", "bizDev", "goToMarket", "analytics", "generalManagement", "sustainability", "people"], cities: [] });
+  const kept = ["Management Consultant", "Investment Banking Associate", "Venture Capital Associate", "Strategic Partnerships Manager",
+    "GTM Strategy Manager", "Pricing Strategy Manager", "General Manager, New Markets", "Sustainability Manager", "HR Business Partner"];
+  assert.deepEqual(kept.filter((t) => !prefilter(posting(t, "New York, NY"), p, NOW).keep), [], "each of these passes");
+  assert.equal(prefilter(posting("Registered Nurse", "New York, NY"), buildPreferences({ roles: ["people"], cities: [] }), NOW).reason, "No target keyword in title");
+});
+
 test("the filter keeps and drops what the choices say", () => {
   const p = buildPreferences({ roles: ["supplyChain"], cities: ["newYork", "remote"] });
   assert.equal(prefilter(posting("Supply Chain Manager", "New York, NY"), p, NOW).keep, true);
