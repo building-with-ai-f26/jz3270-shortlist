@@ -17,7 +17,8 @@ import { picksFromWords, parsePicks, WHY_CHARS } from "../src/cloud/picks.js";
 import { STARTER_SECTORS } from "../src/setup.js";
 import { hostedStarter } from "../src/cloud/postings.js";
 import { everyCompanyCount } from "../src/cloud/directory.js";
-import { LEFT_OUT } from "../src/cloud/check.js";
+import { LEFT_OUT, NO_TITLE_WORD } from "../src/cloud/check.js";
+import { prefilter } from "../src/filter.js";
 
 const ENV = {
   SUPABASE_URL: "https://dev-ref.supabase.co",
@@ -774,6 +775,36 @@ test("an Every company check asks the database by title and place, and counts wh
       assert.equal(latest.summary.companies, everyCompanyCount());
       assert.equal(latest.summary.found, POSTINGS.length + 1000, "found counts every role in the window");
       assert.deepEqual(latest.droppedByReason.find((d) => d.reason === LEFT_OUT), { reason: LEFT_OUT, count: 1000 });
+    });
+  });
+});
+
+test("a check by sector reads Workday roles by title, and counts the rest under the filter's own reason", async () => {
+  await withEnv(ENV, async () => {
+    const cloud = fakeCloud();
+    const asked = [];
+    const counting = async (url, opts = {}) => {
+      const u = new URL(url);
+      if (u.pathname === "/rest/v1/postings" && (opts.method || "GET") === "GET") asked.push({ query: decodeURIComponent(u.search), prefer: opts.headers?.Prefer });
+      // The person's Workday companies hold 500 roles in the window whose titles have none of their words.
+      if (/count=exact/.test(opts.headers?.Prefer || "")) {
+        return { ok: true, status: 206, headers: new Headers({ "content-range": "0-0/500" }), json: async () => [] };
+      }
+      return cloud.fake(url, opts);
+    };
+    await withFetch(counting, async () => {
+      const latest = await runCloudCheck(USER, { env: ENV, fetchImpl: counting, now: NOW });
+      const reads = asked.filter((a) => !/count=exact/.test(a.prefer || "") && a.query.includes("board=in."));
+      const workday = reads.filter((a) => a.query.includes("ats=eq.workday"));
+      const others = reads.filter((a) => !a.query.includes("ats=eq.workday"));
+      assert.ok(workday.length && workday.every((a) => a.query.includes('title.ilike."*Strategy*"')), "Workday is read by title");
+      assert.ok(others.length && others.every((a) => !a.query.includes("ilike")), "the other job systems are read whole, so every drop keeps its own reason");
+      const counts = asked.filter((a) => /count=exact/.test(a.prefer || ""));
+      assert.equal(counts.length, workday.length, "one count per Workday read");
+      assert.ok(counts.every((a) => a.query.includes("ats=eq.workday") && !a.query.includes("ilike")));
+      assert.equal(latest.summary.found, POSTINGS.length + 500);
+      assert.equal(NO_TITLE_WORD, prefilter({ title: "Store Associate", location: "New York, NY" }, { titleInclude: ["Strategy"] }).reason, "the filter's own words");
+      assert.deepEqual(latest.droppedByReason.find((d) => d.reason === NO_TITLE_WORD), { reason: NO_TITLE_WORD, count: 500 });
     });
   });
 });

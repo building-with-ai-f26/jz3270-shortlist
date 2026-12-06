@@ -169,19 +169,32 @@ async function readInputs(user, { env, fetchImpl }) {
 }
 
 // Today's open postings for these boards, without descriptions (those are read only for roles about to be scored).
+// Workday sitemaps list every job a big employer has open, store and branch roles included, with no dates, so a bank
+// or a retailer can bring thousands of rows. In a check by sector, Workday roles are therefore read by title, as
+// Every company reads every role: only those whose titles contain one of the person's title words, which is never
+// narrower than the filter. The rest of the window is counted (one more request) and shown under Filtered out with
+// the filter's own reason.
+const COLUMNS = "id,ats,board,company,title,location,url,department,posted_at,first_seen";
+export const NO_TITLE_WORD = "No target keyword in title";
 async function readPostings(user, boards, { env, fetchImpl, since, prefs }) {
   let rows = [];
   let leftOut = 0;
+  let leftOutReason = NO_TITLE_WORD;
   const call = (path, opts) => asUser(user, path, { ...opts, env, fetchImpl });
   if (prefs?.setup?.everyCompany) {
     ({ rows, leftOut } = await readEveryPosting(user, prefs, { env, fetchImpl, since }));
+    leftOutReason = LEFT_OUT;
   } else {
+    const words = prefs?.titleInclude || [];
     for (const ats of HOSTED_ATS) {
       const names = boards.filter((b) => b.ats === ats).map((b) => b.board);
       for (const group of chunks(names, 60)) {
-        const path = `/rest/v1/postings?select=id,ats,board,company,title,location,url,department,posted_at,first_seen` +
-          `&closed_at=is.null&ats=eq.${ats}&board=in.${q(inList(group))}&or=${q(`(posted_at.gte.${since},posted_at.is.null)`)}&order=id`;
-        rows.push(...await readAll(call, path));
+        const scope = `closed_at=is.null&ats=eq.${ats}&board=in.${q(inList(group))}`;
+        const byTitle = ats === "workday" && words.length > 0;
+        const filter = byTitle ? `and=${q(`(${inWindow(since)},${titleHasWord(words)})`)}` : `or=${q(`(${windowParts(since)})`)}`;
+        const found = await readAll(call, `/rest/v1/postings?select=${COLUMNS}&${scope}&${filter}&order=id`);
+        rows.push(...found);
+        if (byTitle) leftOut += Math.max(0, (await countWindow(call, scope, since) ?? found.length) - found.length);
       }
     }
   }
@@ -189,7 +202,7 @@ async function readPostings(user, boards, { env, fetchImpl, since, prefs }) {
     id: r.id, company: r.company, title: r.title, location: r.location || "", url: r.url || "",
     postedAt: r.posted_at, department: r.department || "", text: "", source: r.ats, board: r.board, firstSeen: r.first_seen
   }));
-  return { postings, leftOut };
+  return { postings, leftOut, leftOutReason };
 }
 
 // "Every company": about 10,000 companies cannot be named in one request, so the database is asked for open postings
@@ -197,26 +210,33 @@ async function readPostings(user, boards, { env, fetchImpl, since, prefs }) {
 // contain one of theirs or are blank. That is never narrower than the filter, which then runs as usual. The roles
 // it left out are counted (one more request), so they still show under Filtered out with their reason.
 const quoted = (v) => `"${String(v).replace(/["\\]/g, (c) => `\\${c}`)}"`;
+const windowParts = (since) => `posted_at.gte.${since},posted_at.is.null`;
+const inWindow = (since) => `or(${windowParts(since)})`;
+const titleHasWord = (words) => `or(${words.map((w) => `title.ilike.${quoted(`*${w}*`)}`).join(",")})`;
 export function everyCompanyQuery(prefs, since) {
   const words = prefs.titleInclude || [];
   if (!words.length) throw new HttpError("Pick at least one kind of role to search every company.");
   const places = prefs.locations || [];
   const parts = [
-    `or(posted_at.gte.${since},posted_at.is.null)`,
-    `or(${words.map((w) => `title.ilike.${quoted(`*${w}*`)}`).join(",")})`,
+    inWindow(since),
+    titleHasWord(words),
     ...(places.length ? [`or(${[...places.map((p) => `location.ilike.${quoted(`*${p}*`)}`), "location.is.null", 'location.eq.""'].join(",")})`] : [])
   ];
   return `closed_at=is.null&and=${q(`(${parts.join(",")})`)}`;
 }
 
+// How many open roles in the window match `scope`, or null if the database did not say.
+async function countWindow(call, scope, since) {
+  const res = await call(`/rest/v1/postings?select=id&${scope}&or=${q(`(${windowParts(since)})`)}`, { headers: { Prefer: "count=exact", Range: "0-0" } });
+  const total = Number((res.ok && res.headers?.get?.("content-range") || "").match(/\/(\d+)$/)?.[1]);
+  return Number.isFinite(total) ? total : null;
+}
+
 async function readEveryPosting(user, prefs, { env, fetchImpl, since }) {
   const call = (path, opts) => asUser(user, path, { ...opts, env, fetchImpl });
-  const rows = await readAll(call, `/rest/v1/postings?select=id,ats,board,company,title,location,url,department,posted_at,first_seen` +
-    `&${everyCompanyQuery(prefs, since)}&order=id`);
-  const res = await call(`/rest/v1/postings?select=id&closed_at=is.null&or=${q(`(posted_at.gte.${since},posted_at.is.null)`)}`,
-    { headers: { Prefer: "count=exact", Range: "0-0" } });
-  const total = Number((res.ok && res.headers?.get?.("content-range") || "").match(/\/(\d+)$/)?.[1]);
-  return { rows, leftOut: Number.isFinite(total) ? Math.max(0, total - rows.length) : 0 };
+  const rows = await readAll(call, `/rest/v1/postings?select=${COLUMNS}&${everyCompanyQuery(prefs, since)}&order=id`);
+  const total = await countWindow(call, "closed_at=is.null", since);
+  return { rows, leftOut: total === null ? 0 : Math.max(0, total - rows.length) };
 }
 
 async function readDescriptions(user, ids, { env, fetchImpl }) {
@@ -304,7 +324,7 @@ async function check(user, { env, fetchImpl, now, clock, progress, wait }) {
   const every = Boolean(prefs.setup?.everyCompany);
   const read = await readPostings(user, boards, { env, fetchImpl, since, prefs });
   const all = withOwnNames(read.postings, own);
-  const { leftOut } = read;
+  const { leftOut, leftOutReason } = read;
   const { kept, dropped } = runFilter(all, prefs, now);
 
   // 3. Scores saved for this resume are reused: keyword ranks, and AI fits (paid for once).
@@ -436,7 +456,7 @@ async function check(user, { env, fetchImpl, now, clock, progress, wait }) {
     const t = reasonType(d.reason);
     acc[t] = (acc[t] || 0) + 1;
     return acc;
-  }, { ...(leftOut ? { [LEFT_OUT]: leftOut } : {}) })).sort((a, b) => b[1] - a[1]).map(([reason, count]) => ({ reason, count }));
+  }, { ...(leftOut ? { [leftOutReason]: leftOut } : {}) })).sort((a, b) => b[1] - a[1]).map(([reason, count]) => ({ reason, count }));
 
   const aiOnBoard = results.filter((r) => r.method === "ai").length;
   const summary = {

@@ -36,6 +36,23 @@ test("plural titles count too: internships, interns, fellows, co-ops", () => {
   assert.equal(r.reason, "Track is Internship", "the drop keeps its reason");
 });
 
+// Found on a dev check of the new Media sector (Dec 6): the NFL's "Summer 2027 Student Associate" roles passed as
+// full-time, because the rule knew only "Summer Associate" and "Summer Analyst" side by side.
+test("a summer with a year, or a student role, is an internship", () => {
+  assert.equal(classifyTrack("Government Affairs & Social Impact - Summer 2027 Student Associate"), "Internship");
+  assert.equal(classifyTrack("HR Strategy & Alignment - Summer 2027 Graduate Student Associate"), "Internship");
+  assert.equal(classifyTrack("Summer 2027 MBA Associate, Investment Banking"), "Internship");
+  assert.equal(classifyTrack("Investment Banking Summer Associate"), "Internship");
+  assert.equal(classifyTrack("Student Analyst, Corporate Strategy"), "Internship");
+  assert.equal(classifyTrack("Student Worker - Marketing"), "Internship");
+  // A full-time role that only mentions summer, or student success, stays full-time.
+  assert.equal(classifyTrack("Summer Camp Program Manager"), "Full-time");
+  assert.equal(classifyTrack("Student Success Manager"), "Full-time");
+  assert.equal(classifyTrack("Manager, Student Lending Strategy"), "Full-time");
+  const r = prefilter(posting({ title: "Productions Talent Management - Summer 2027 Student Associate" }), { tracks: ["Full-time", "Program"] }, now);
+  assert.equal(r.reason, "Track is Internship", "the drop keeps its reason");
+});
+
 test("words that only start like intern or fellow stay full-time", () => {
   assert.equal(classifyTrack("International Strategy Manager"), "Full-time");
   assert.equal(classifyTrack("Internal Audit Associate"), "Full-time");

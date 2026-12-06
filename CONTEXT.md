@@ -286,6 +286,12 @@ This repository is public. Never put resume content, keys, emails or anything fr
 - **Built (part 1):** see `AGENTS.md` section 8. This also answers the Nov 23 note that the 7 kinds of role were Jordan's; the 242 companies still mostly are.
 - **Why Junior and not both:** the filter already drops Director, Principal, Senior Manager and Head of titles, so the Senior dial moved little, while titles below the MBA level ("Analyst I", "Coordinator", "Associate Product Manager") reached the board.
 
+### Dec 6: more companies, four new sectors (part 2)
+- **Asked:** "Yeah that's great, let's add those!" (the 86 companies proposed for consulting, banking and investing, consumer goods and retail, and media, sports and entertainment), and whether the companies Rolehop cannot read yet can ever be reached.
+- **Decided:** each new line is pinned to its board, so the rebuild never guesses a different company for it. The old starter list was rebuilt too, which dropped 5 boards that are gone or empty and matched Shield AI to the wrong board; Shield AI is now pinned. The 55 Workday links could not be checked from this laptop (Workday has refused it since Nov 17), so they are tested from Vercel through a preview before this merges, and any that fail are taken out.
+- **Why the fetch and the check changed too:** Workday more than doubles (42 to 97 companies), and banks and retailers list thousands of jobs each. The daily fetch now saves as it goes and stops starting Workday companies after 200 of its 300 seconds, and a check by sector reads Workday roles by title, as Every company does, with the rest counted under Filtered out.
+- **The unreadable companies:** McKinsey, BCG, Bain, the big four, Goldman Sachs, JPMorgan, Evercore, Lazard, PepsiCo, Nike, Netflix and others use their own career sites or systems Rolehop has no reader for (Eightfold, Avature, SuccessFactors, Oracle, iCIMS, Phenom). After Dec 7: a pilot on about 5 of them with one general reader (career-site sitemaps and the job details pages publish for Google's job search), checked against each site's rules, plus roles added by hand in the part 3 tracker.
+
 ## Open questions
 
 - **Vercel and Supabase design:** how checks that take minutes run in the cloud (background jobs rather than a single web request). Sign-in, row level security, resume encryption and the AI caps are decided.

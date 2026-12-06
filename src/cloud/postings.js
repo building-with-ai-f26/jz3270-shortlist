@@ -2,14 +2,16 @@
 // everyone, so the hosted site fetches them once a day into the postings table, and each person's check only
 // reads from it. Only the server writes postings (row level security lets signed-in people read them).
 //
-// It reads every starter company with a working board (242), in three separate passes so one job system's trouble
+// It reads every starter company with a working board (324), in three separate passes so one job system's trouble
 // never touches the others:
 //   * Greenhouse, Lever and Ashby: each board's whole list, 8 boards at a time.
-//   * Workday: only each company's sitemap, its newest 100 jobs with the title and location in each link, 2
-//     companies at a time with pauses and retries. Workday limits how fast one address may ask, and a cloud host
-//     shares its addresses, so it gets one request per company a day, no searches, and after 3 refused companies
-//     the rest wait for tomorrow. The sitemap has no dates or descriptions; a check fills those in from each job's
-//     detail page, only for roles about to be scored, and saves them here for everyone (src/cloud/check.js).
+//   * Workday: only each company's sitemap (usually its newest 100 jobs, though a few big employers list
+//     thousands), with the title and location in each link, 2 companies at a time with pauses and retries. Workday
+//     limits how fast one address may ask, and a cloud host shares its addresses, so it gets one request per
+//     company a day, no searches, and after 3 refused companies the rest wait for tomorrow. So do the companies
+//     not started within WORKDAY_BUDGET_MS, and the order flips each day so the same ones are not always last.
+//     The sitemap has no dates or descriptions; a check fills those in from each job's detail page, only for roles
+//     about to be scored, and saves them here for everyone (src/cloud/check.js).
 //   * SmartRecruiters: each company's whole list, 100 at a time.
 import { createRequire } from "node:module";
 import { fetchAll, workdaySitemapBoard, smartRecruitersList, WORKDAY_CONCURRENCY } from "../sources.js";
@@ -85,28 +87,10 @@ export async function upsertPostings(rows, { env, fetchImpl } = {}) {
   }
 }
 
-// Fetches the boards, saves what is open and recent, marks roles that left a board (or aged past 30 days) as
-// closed, and deletes roles closed for over 30 days. A board that fails keeps its roles as they were.
-// `wait` is how Workday's pauses and retries wait (tests pass one that returns at once).
-export async function refreshPostings(boards = hostedStarter(), { env = process.env, fetchImpl = fetch, now = Date.now(), onBoard, wait } = {}) {
-  const started = Date.now();
-  const list = boards.filter((b) => HOSTED_ATS.includes(b.ats));
-  let done = 0;
-  const tick = (r) => {
-    done++;
-    if (onBoard) onBoard(done, list.length);
-    return r;
-  };
-  const gate = { refused: 0 };
-  const passes = await Promise.all([
-    fetchAll(list.filter((b) => LISTED_WHOLE.includes(b.ats)), fetchImpl, 8, { onBoard: () => tick() }),
-    pool(list.filter((b) => b.ats === "workday"), WORKDAY_CONCURRENCY, (b) => workdaySitemapBoard(b, fetchImpl, { gate, ...(wait ? { wait } : {}) }).then(tick)),
-    pool(list.filter((b) => b.ats === "smartrecruiters"), 2, (b) => smartRecruitersList(b, fetchImpl).then(tick))
-  ]);
-  const results = passes.flat();
-  const rows = results.filter((r) => !r.error).flatMap((r) => toRows(r, now));
-  await upsertPostings(rows, { env, fetchImpl });
-
+// Marks roles that left a board as closed, for the boards a pass read without an error. A board that failed or was
+// not reached keeps its roles as they were. Workday's sitemap lists only the newest jobs, so its roles close only
+// after WORKDAY_CLOSE_DAYS out of it.
+async function closeMissing(results, { env, fetchImpl, now }) {
   const runStart = new Date(now).toISOString();
   for (const ats of HOSTED_ATS) {
     const fine = results.filter((r) => !r.error && r.entry.ats === ats).map((r) => r.entry.board);
@@ -118,18 +102,74 @@ export async function refreshPostings(boards = hostedStarter(), { env = process.
       }), "Closing postings");
     }
   }
+}
+
+// The Workday pass stops starting new companies after this long, so the whole fetch ends inside Vercel's 300
+// seconds with time left to save and close. A company it did not reach keeps its roles and waits for tomorrow.
+export const WORKDAY_BUDGET_MS = 200 * 1000;
+export const WORKDAY_NOT_REACHED = "Not reached today: the daily fetch ran out of time before this company.";
+
+// On odd days the Workday companies go in reverse order, so the ones a short fetch did not reach (out of time, or
+// after Workday refused 3 companies) go first the next day.
+export function workdayOrder(list, now = Date.now()) {
+  return Math.floor(now / 86400000) % 2 ? [...list].reverse() : list;
+}
+
+// Fetches the boards, saves what is open and recent, marks roles that left a board (or aged past 30 days) as
+// closed, and deletes roles closed for over 30 days. A board that fails keeps its roles as they were.
+// Each pass saves and closes its own boards as soon as it ends, and Workday saves each company as it is read, so a
+// slow Workday day never holds back the other job systems, and a fetch cut short keeps everything read so far.
+// `wait` is how Workday's pauses and retries wait, and `clock` tells the time for the Workday budget (tests pass
+// their own).
+export async function refreshPostings(boards = hostedStarter(), {
+  env = process.env, fetchImpl = fetch, now = Date.now(), onBoard, wait, clock = Date.now, workdayBudgetMs = WORKDAY_BUDGET_MS
+} = {}) {
+  const started = clock();
+  const list = boards.filter((b) => HOSTED_ATS.includes(b.ats));
+  let done = 0;
+  let saved = 0;
+  const tick = (r) => {
+    done++;
+    if (onBoard) onBoard(done, list.length);
+    return r;
+  };
+  const save = async (results) => {
+    const rows = results.filter((r) => !r.error).flatMap((r) => toRows(r, now));
+    await upsertPostings(rows, { env, fetchImpl });
+    saved += rows.length;
+  };
+  const finish = async (results, { alreadySaved = false } = {}) => {
+    if (!alreadySaved) await save(results);
+    await closeMissing(results, { env, fetchImpl, now });
+    return results;
+  };
+  const gate = { refused: 0 };
+  const readWorkday = async (b) => {
+    if (clock() - started > workdayBudgetMs) return tick({ entry: b, postings: [], error: WORKDAY_NOT_REACHED, notReached: true });
+    const r = await workdaySitemapBoard(b, fetchImpl, { gate, ...(wait ? { wait } : {}) });
+    await save([r]);
+    return tick(r);
+  };
+  const passes = await Promise.all([
+    fetchAll(list.filter((b) => LISTED_WHOLE.includes(b.ats)), fetchImpl, 8, { onBoard: () => tick() }).then((r) => finish(r)),
+    pool(workdayOrder(list.filter((b) => b.ats === "workday"), now), WORKDAY_CONCURRENCY, readWorkday).then((r) => finish(r, { alreadySaved: true })),
+    pool(list.filter((b) => b.ats === "smartrecruiters"), 2, (b) => smartRecruitersList(b, fetchImpl).then(tick)).then((r) => finish(r))
+  ]);
+  const results = passes.flat();
+
   const forget = new Date(now - KEEP_DAYS * 86400000).toISOString();
   await ok(await asServer(`/rest/v1/postings?closed_at=lt.${encodeURIComponent(forget)}`, {
     method: "DELETE", prefer: "return=minimal", env, fetchImpl
   }), "Removing old postings");
 
-  const errors = results.filter((r) => r.error).map((r) => ({ company: r.entry.company, error: r.error }));
+  const errors = results.filter((r) => r.error && !r.notReached).map((r) => ({ company: r.entry.company, error: r.error }));
   return {
     boards: list.length,
     boardsFailed: errors.length,
+    notReached: results.filter((r) => r.notReached).length,
     errors: errors.slice(0, 20),
     found: results.reduce((n, r) => n + r.postings.length, 0),
-    saved: rows.length,
-    seconds: Math.round((Date.now() - started) / 1000)
+    saved,
+    seconds: Math.round((clock() - started) / 1000)
   };
 }

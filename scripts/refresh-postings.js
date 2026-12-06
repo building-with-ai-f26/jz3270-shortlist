@@ -28,5 +28,6 @@ const summary = await refreshPostings(boards, {
   }
 });
 console.log(`Done in ${summary.seconds} seconds: ${summary.found.toLocaleString("en-US")} open roles found, ` +
-  `${summary.saved.toLocaleString("en-US")} posted in the last 30 days saved, ${summary.boardsFailed} boards failed.`);
+  `${summary.saved.toLocaleString("en-US")} posted in the last 30 days saved, ${summary.boardsFailed} boards failed` +
+  (summary.notReached ? `, ${summary.notReached} Workday companies not reached in time.` : "."));
 for (const e of summary.errors) console.log(`  ${e.company}: ${e.error}`);

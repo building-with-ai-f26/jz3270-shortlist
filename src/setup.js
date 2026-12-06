@@ -73,7 +73,11 @@ export const STARTER_SECTORS = {
   climate: "Energy and climate",
   supplyChain: "Supply chain and logistics",
   fintech: "Fintech and financial services",
+  banking: "Banking and investing",
+  consulting: "Consulting",
   consumer: "Consumer and marketplaces",
+  consumerGoods: "Consumer goods and retail",
+  media: "Media, sports and entertainment",
   health: "Health",
   realEstate: "Real estate and proptech"
 };

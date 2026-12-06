@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import {
   workdaySitemapBoard, smartRecruitersList, workdayFetch, detailUrlOf, fillDetails, WORKDAY_THROTTLED, WORKDAY_GIVE_UP_AFTER, SR_PAGE
 } from "../src/sources.js";
-import { refreshPostings, toRows, hostedStarter, HOSTED_ATS, WORKDAY_CLOSE_DAYS } from "../src/cloud/postings.js";
+import { refreshPostings, toRows, hostedStarter, HOSTED_ATS, WORKDAY_CLOSE_DAYS, workdayOrder, WORKDAY_NOT_REACHED } from "../src/cloud/postings.js";
 
 const NOW = Date.parse("2026-12-05T15:00:00Z");
 const DAY = 86400000;
@@ -161,4 +161,52 @@ test("Workday roles close only after 2 days out of the sitemap, since it lists t
   const [close] = cloud.writes.filter((w) => w.method === "PATCH");
   assert.match(close.query, /ats=eq\.workday/);
   assert.ok(close.query.includes(`last_seen=lt.${new Date(NOW - WORKDAY_CLOSE_DAYS * DAY).toISOString()}`), close.query);
+});
+
+// Five Workday companies, each with its own careers site.
+const workdayBoards = (n) => Array.from({ length: n }, (_, i) => ({ ...WD, company: `Acme ${i}`, board: `acme/C${i}`, url: `https://acme.wd5.myworkdayjobs.com/C${i}` }));
+const GH_BOARD = { company: "Acme GH", ats: "greenhouse", board: "acmegh", sector: "ai" };
+const GH_JOBS = { jobs: [{ id: 1, title: "Strategy Analyst", location: { name: "New York" }, absolute_url: "https://boards.greenhouse.io/acmegh/jobs/1", updated_at: new Date(NOW - DAY).toISOString() }] };
+
+test("each pass saves when it ends, so Greenhouse roles are saved while Workday is still being read", async () => {
+  let cloud = null;
+  let greenhouseSavedFirst = false;
+  const greenhouseSaved = () => cloud.writes.some((w) => w.method === "POST" && w.body.some((r) => r.ats === "greenhouse"));
+  cloud = recordingSupabase(async (url) => {
+    if (url.includes("greenhouse.io")) return reply(GH_JOBS);
+    // Workday answers slowly: it waits up to half a second for the Greenhouse roles to be saved.
+    for (let i = 0; i < 100 && !greenhouseSaved(); i++) await new Promise((r) => setTimeout(r, 5));
+    greenhouseSavedFirst = greenhouseSaved();
+    return reply(sitemap(PATHS));
+  });
+  const summary = await refreshPostings([GH_BOARD, WD], { env: ENV, fetchImpl: cloud.fetchImpl, now: NOW, wait: async () => {} });
+  assert.ok(greenhouseSavedFirst, "the Greenhouse roles did not wait for Workday");
+  assert.equal(summary.saved, 3, "1 Greenhouse role and 2 Workday roles");
+});
+
+test("the Workday pass starts no company after its time budget; those keep their roles and wait for tomorrow", async () => {
+  // Each look at the clock is a minute later, so with a budget of 200 seconds the first 3 companies start.
+  let minutes = 0;
+  const clock = () => (minutes++) * 60000;
+  const asked = [];
+  const cloud = recordingSupabase(async (url) => { asked.push(new URL(url).pathname); return reply(sitemap(PATHS)); });
+  const boards = workdayBoards(5);
+  const summary = await refreshPostings(boards, { env: ENV, fetchImpl: cloud.fetchImpl, now: NOW, wait: async () => {}, clock, workdayBudgetMs: 200000 });
+  const started = workdayOrder(boards, NOW).slice(0, 3).map((b) => b.board);
+  assert.deepEqual(asked.sort(), started.map((b) => `/${b.split("/")[1]}/siteMap.xml`).sort());
+  assert.equal(summary.notReached, 2);
+  assert.equal(summary.boardsFailed, 0, "a company not reached is not a failure");
+  assert.equal(summary.saved, 3 * PATHS.length, "each company's roles were saved as it was read");
+  const closing = cloud.writes.filter((w) => w.method === "PATCH").map((w) => w.query).join(" ");
+  for (const b of boards) assert.equal(closing.includes(`"${b.board}"`), started.includes(b.board), `${b.board} closes only if it was read`);
+  assert.match(WORKDAY_NOT_REACHED, /ran out of time/);
+});
+
+test("the Workday order flips each day, so a company a short fetch missed goes first the next day", () => {
+  const boards = workdayBoards(4);
+  const today = workdayOrder(boards, NOW);
+  const tomorrow = workdayOrder(boards, NOW + DAY);
+  assert.deepEqual([...today].reverse(), tomorrow);
+  assert.ok([today, tomorrow].some((o) => o === boards || o.every((b, i) => b === boards[i])), "one of the two days keeps the list order");
+  assert.deepEqual(workdayOrder(boards, NOW + 2 * DAY), today);
 });
