@@ -389,7 +389,6 @@ Mondelez | https://mdlz.wd3.myworkdayjobs.com/External
 Kraft Heinz | https://heinz.wd1.myworkdayjobs.com/KraftHeinz_Careers
 General Mills | https://genmills.wd1.myworkdayjobs.com/GMI_External_Careers
 Clorox | https://clorox.wd1.myworkdayjobs.com/Clorox
-Mars | https://mars.wd3.myworkdayjobs.com/ExternalPrivate1
 Anheuser-Busch | https://abinbev.wd1.myworkdayjobs.com/USA
 Diageo | https://diageo.wd3.myworkdayjobs.com/Diageo_Careers
 Tapestry | https://tapestry.wd108.myworkdayjobs.com/Tapestry_Careers
@@ -423,7 +422,6 @@ Warner Music Group | https://wmg.wd1.myworkdayjobs.com/WMGUS
 Live Nation | https://livenation.wd503.myworkdayjobs.com/LNExternalSite
 WME | https://wmeimg.wd1.myworkdayjobs.com/WME
 Creative Artists Agency | https://caa.wd1.myworkdayjobs.com/Careers
-Conde Nast | https://condenast.wd5.myworkdayjobs.com/CondeCareers
 The Atlantic | https://atlanticmedia.wd1.myworkdayjobs.com/Careers
 NBA | https://nba.wd108.myworkdayjobs.com/nbacareers
 DraftKings | https://draftkings.wd1.myworkdayjobs.com/draftkings
@@ -439,3 +437,5 @@ TKO Group | https://wwecorp.wd5.myworkdayjobs.com/TKO
 # and Jefferies. On iCIMS: Analysis Group, Cornerstone Research and MSCI. On others: L.E.K. (tal.net), Kearney,
 # Simon-Kucher, Clarkston (Workable), L'Oreal (Radancy), Universal Music (Jobvite), and the NHL and MLS (TeamWork Online).
 # Left out because the board found by name belongs to a different company: Archer Aviation, Apex Space, Palmetto.
+# Left out because their Workday links did not answer the daily fetch on Dec 6 (the site names need finding again):
+# Conde Nast and Mars.

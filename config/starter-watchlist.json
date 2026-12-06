@@ -1785,13 +1785,6 @@
       "sector": "consumerGoods"
     },
     {
-      "company": "Mars",
-      "ats": "workday",
-      "board": "mars/ExternalPrivate1",
-      "url": "https://mars.wd3.myworkdayjobs.com/ExternalPrivate1",
-      "sector": "consumerGoods"
-    },
-    {
       "company": "Anheuser-Busch",
       "ats": "workday",
       "board": "abinbev/USA",
@@ -1992,13 +1985,6 @@
       "ats": "workday",
       "board": "caa/Careers",
       "url": "https://caa.wd1.myworkdayjobs.com/Careers",
-      "sector": "media"
-    },
-    {
-      "company": "Conde Nast",
-      "ats": "workday",
-      "board": "condenast/CondeCareers",
-      "url": "https://condenast.wd5.myworkdayjobs.com/CondeCareers",
       "sector": "media"
     },
     {

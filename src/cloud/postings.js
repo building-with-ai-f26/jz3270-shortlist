@@ -2,7 +2,7 @@
 // everyone, so the hosted site fetches them once a day into the postings table, and each person's check only
 // reads from it. Only the server writes postings (row level security lets signed-in people read them).
 //
-// It reads every starter company with a working board (324), in three separate passes so one job system's trouble
+// It reads every starter company with a working board (322), in three separate passes so one job system's trouble
 // never touches the others:
 //   * Greenhouse, Lever and Ashby: each board's whole list, 8 boards at a time.
 //   * Workday: only each company's sitemap (usually its newest 100 jobs, though a few big employers list
