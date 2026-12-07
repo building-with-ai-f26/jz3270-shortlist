@@ -17,7 +17,9 @@ export function liveDemoPage(html) {
     [SUPABASE_TAG, '<script src="/livedemo.js" defer></script>'],
     ["<title>Rolehop</title>", '<title>Rolehop live demo</title>\n  <meta name="robots" content="noindex" />'],
     ['<meta property="og:url" content="https://rolehop.ai/" />', '<meta property="og:url" content="https://rolehop.ai/livedemo" />'],
-    ["<body>", `<body>\n  ${BANNER}`]
+    // Inside the header, not before it: the body is a three-row grid (header, the page, footer), and an extra
+    // first row would make the header the row that stretches to fill the window.
+    ["<header>", `<header>\n    ${BANNER}`]
   ];
   let out = html;
   for (const [from, to] of swaps) {
