@@ -8,7 +8,7 @@
 //
 // POST /api/setup with { auto: true } is "Find roles for me": the server reads the resume, picks the kinds of role
 // and cities (src/cloud/picks.js: one AI question, or free word matching), and saves them with every sector and
-// AUTO_AGE_DAYS, keeping the school and "What I'm looking for". The reason for the picks goes back to the page but
+// AUTO_AGE_DAYS, keeping the school, the past companies and "What I'm looking for". The reason for the picks goes back to the page but
 // is not saved, since it is drawn from the resume, which is stored only encrypted.
 import { asUser, asServer, ok } from "../src/cloud/supabase.js";
 import { ROLE_FAMILIES, CITIES, AGE_CHOICES, STARTER_SECTORS, buildPreferences } from "../src/setup.js";
@@ -23,6 +23,8 @@ import { handle, json, requireUser, readJsonBody, HttpError } from "../src/cloud
 
 const q = encodeURIComponent;
 const MAX_LOOKING_FOR = 2000;
+// "Microsoft, Deloitte": one line, split on commas; src/setup.js keeps at most 3 names.
+const MAX_PAST_COMPANIES = 200;
 // A per-person rate limit on saving, from the time of the last save.
 const SAVE_GAP_MS = 2000;
 export const AUTO_AGE_DAYS = 14;
@@ -63,6 +65,7 @@ export const GET = handle(async (request) => {
       everyCompany: Boolean(prefs.setup.everyCompany),
       maxAgeDays: prefs.maxAgeDays || 14,
       school: (prefs.networkSchools || [])[0] || "",
+      pastCompanies: prefs.pastCompanies || [],
       lookingFor,
       auto: prefs.setup.auto || null
     } : null
@@ -107,7 +110,7 @@ async function chooseForMe(user) {
   return {
     saved: true,
     companies: everyCompany ? everyCompanyCount() : hostedStarter().length,
-    picked: { recruiting, roles: picks.roles, cities: picks.cities, sectors, everyCompany, maxAgeDays: AUTO_AGE_DAYS, school: (prefs.networkSchools || [])[0] || "", lookingFor, auto: picks.by },
+    picked: { recruiting, roles: picks.roles, cities: picks.cities, sectors, everyCompany, maxAgeDays: AUTO_AGE_DAYS, school: (prefs.networkSchools || [])[0] || "", pastCompanies: prefs.pastCompanies || [], lookingFor, auto: picks.by },
     chosen: { by: picks.by, why: picks.why, paused: picks.paused, costUsd: Number(picks.costUsd.toFixed(6)) },
     ai: await aiStatus(user).catch(() => null)
   };
@@ -125,6 +128,8 @@ export const POST = handle(async (request) => {
   if (!sectors.length) throw new HttpError("Pick at least one sector of companies.");
   const lookingFor = String(body.lookingFor || "").trim();
   if (lookingFor.length > MAX_LOOKING_FOR) throw new HttpError(`Keep "What I'm looking for" under ${MAX_LOOKING_FOR} characters.`);
+  if (body.pastCompanies !== undefined && typeof body.pastCompanies !== "string") throw new HttpError("Past companies are one line of names, split by commas.");
+  if ((body.pastCompanies || "").length > MAX_PAST_COMPANIES) throw new HttpError(`Keep past companies under ${MAX_PAST_COMPANIES} characters.`);
 
   const { prefs: saved, updatedAt, lookingFor: savedLookingFor } = await current(user);
   const existing = keptSettings(saved);
@@ -138,6 +143,8 @@ export const POST = handle(async (request) => {
       cities: body.cities || [],
       maxAgeDays: body.maxAgeDays ?? 14,
       schools: body.school ? [String(body.school)] : [],
+      // Not sent (an older page) keeps the saved list; sent empty clears it.
+      ...(body.pastCompanies === undefined ? {} : { pastCompanies: body.pastCompanies.split(",") }),
       scoring: "keywords"
     }, existing);
   } catch (err) {

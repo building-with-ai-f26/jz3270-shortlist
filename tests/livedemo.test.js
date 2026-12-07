@@ -59,6 +59,16 @@ test("a school on the demo board gives every role an alumni link, built with the
   assert.ok(liveDemoBoard(sample()).board.results.every((r) => !r.people.some((p) => /alumni/.test(p.label))));
 });
 
+test("past companies on the demo board give former colleague links, and the panel gets every link", () => {
+  const board = liveDemoBoard(sample(), { school: "NYU Stern", pastCompanies: ["Microsoft"] });
+  assert.deepEqual(board.setup.picked.pastCompanies, ["Microsoft"]);
+  for (const r of board.board.results) {
+    assert.deepEqual(r.people.slice(0, 2).map((p) => p.kind), ["alumni", "colleague"]);
+    assert.equal(r.people[1].label, "Ex-Microsoft");
+    assert.ok(r.people.at(-1).kind === "mbas", "past the card's 5, the panel still has MBAs there");
+  }
+});
+
 test("the demo board refuses roles without an AI fit, an email address, or a sign-in token", () => {
   const waiting = sample();
   waiting.check.latest.results[2].method = "keywords";

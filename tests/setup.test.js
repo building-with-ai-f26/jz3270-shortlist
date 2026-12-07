@@ -62,6 +62,14 @@ test("schools are trimmed, blanks and repeats dropped", () => {
   assert.deepEqual(p.networkSchools, ["Wharton", "Booth"]);
 });
 
+test("past companies are trimmed to 3 short names without repeats, kept when not sent, and cleared when sent empty", () => {
+  const p = buildPreferences({ pastCompanies: [" Microsoft ", "", "microsoft", "Deloitte  Consulting", "Bain", "Google", "x".repeat(80)] });
+  assert.deepEqual(p.pastCompanies, ["Microsoft", "Deloitte Consulting", "Bain"]);
+  assert.deepEqual(buildPreferences({ roles: ["product"] }, p).pastCompanies, ["Microsoft", "Deloitte Consulting", "Bain"]);
+  assert.deepEqual(buildPreferences({ pastCompanies: [] }, p).pastCompanies, []);
+  assert.equal(buildPreferences({ pastCompanies: ["y".repeat(80)] }).pastCompanies[0].length, 60);
+});
+
 test("settings setup does not ask about are kept, and unknown choices are refused", () => {
   const p = buildPreferences({ roles: ["finance"] }, { maxToScore: 10, maxAgeDays: 30, titleInclude: ["Old"] });
   assert.equal(p.maxToScore, 10);

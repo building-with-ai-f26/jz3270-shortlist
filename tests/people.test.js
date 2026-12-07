@@ -66,6 +66,20 @@ test("each role gets 4 or 5 links built from my schools", () => {
   assert.deepEqual(peopleLinks({ company: "" }, {}), []);
 });
 
+test("past companies give former colleague links after alumni, never the role's own company, and the card keeps 5", () => {
+  const prefs = { networkSchools: ["NYU Stern"], pastCompanies: ["Microsoft", "Deloitte", "Bain"] };
+  const role = { company: "Datadog", title: "Product Manager II", cohort: "Open now" };
+  const card = peopleLinks(role, prefs);
+  assert.deepEqual(card.map((l) => l.label), ["NYU Stern alumni", "Ex-Microsoft", "Ex-Deloitte", "2nd-degree connections", "Recruiters"]);
+  assert.equal(new URL(card[1].url).searchParams.get("keywords"), "Microsoft Datadog");
+  const panel = peopleLinks(role, prefs, { limit: 8 });
+  assert.deepEqual(panel.map((l) => l.kind), ["alumni", "colleague", "colleague", "network", "recruiters", "team", "mbas"]);
+  assert.ok(!panel.some((l) => l.label === "Ex-Bain"), "two past companies at most");
+  // Someone who worked at Microsoft, looking at a Microsoft role, gets no "Ex-Microsoft at Microsoft" link.
+  assert.deepEqual(peopleLinks({ company: "Microsoft", title: "Analyst", cohort: "Open now" }, { pastCompanies: ["microsoft"] }, { limit: 8 }).map((l) => l.kind),
+    ["network", "recruiters", "mbas"]);
+});
+
 test("with no schools set, there are no alumni links instead of a guessed school", () => {
   const open = peopleLinks({ company: "Acme", title: "Analyst", cohort: "Open now" }, {});
   assert.deepEqual(open.map((l) => l.label), ["2nd-degree connections", "Recruiters", "MBAs there"]);

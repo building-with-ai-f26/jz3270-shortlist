@@ -96,6 +96,16 @@ const DEFAULTS = {
 
 const unique = (list) => [...new Set(list)];
 
+// Companies the person worked at, for "Ex-Microsoft" Reach out links (src/people.js): at most 3, each a short name.
+export const PAST_COMPANIES_MAX = 3;
+export function cleanPastCompanies(list) {
+  const seen = new Set();
+  return (Array.isArray(list) ? list : [])
+    .map((c) => String(c).replace(/\s+/g, " ").trim().slice(0, 60))
+    .filter((c) => c && !seen.has(c.toLowerCase()) && seen.add(c.toLowerCase()))
+    .slice(0, PAST_COMPANIES_MAX);
+}
+
 function pick(keys, table, what) {
   const list = Array.isArray(keys) ? keys : [];
   // Object.hasOwn, not "in": "toString" or "constructor" are not choices.
@@ -106,8 +116,8 @@ function pick(keys, table, what) {
 
 // answers = { roles: ["strategy", ...], cities: ["newYork", ...], schools: ["NYU Stern", ...] }
 // No cities means no location filter. No roles means only the 2027 and MBA title words.
-// Setup owns titleInclude, locations, workdaySearch, networkSchools, scoring and (when sent) maxAgeDays;
-// everything else in `existing` is kept.
+// Setup owns titleInclude, locations, workdaySearch, networkSchools, scoring and (when sent) maxAgeDays and
+// pastCompanies; everything else in `existing` is kept.
 export function buildPreferences(answers = {}, existing = {}) {
   const roles = pick(answers.roles, ROLE_FAMILIES, "role type");
   const cities = pick(answers.cities, CITIES, "city");
@@ -115,6 +125,7 @@ export function buildPreferences(answers = {}, existing = {}) {
   const scoring = answers.scoring === undefined ? (existing.scoring || "ai") : answers.scoring;
   if (answers.maxAgeDays !== undefined && !AGE_CHOICES.includes(Number(answers.maxAgeDays))) throw new Error(`Pick ${AGE_CHOICES.join(", ")} days`);
   const age = answers.maxAgeDays === undefined ? {} : { maxAgeDays: Number(answers.maxAgeDays) };
+  const past = answers.pastCompanies === undefined ? {} : { pastCompanies: cleanPastCompanies(answers.pastCompanies) };
   if (!["ai", "keywords"].includes(scoring)) throw new Error(`Unknown scoring: ${scoring}`);
   const schools = unique((Array.isArray(answers.schools) ? answers.schools : [])
     .map((s) => String(s).trim().slice(0, 80))
@@ -136,6 +147,7 @@ export function buildPreferences(answers = {}, existing = {}) {
     networkSchools: schools,
     scoring,
     ...age,
+    ...past,
     ...(recruiting ? { tracks: recruiting.tracks } : {}),
     // The choices themselves, so the setup screen can show them again later.
     setup: { roles, cities, ...(recruiting ? { recruiting: recruitingKey } : {}) }

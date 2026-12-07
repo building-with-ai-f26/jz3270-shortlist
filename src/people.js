@@ -54,19 +54,25 @@ export function searchUrl(keywords, network) {
   return `${SEARCH}?${q.toString()}`;
 }
 
-export function peopleLinks(posting, prefs = {}) {
+// Each link has a kind, so the hosted Reach out panel can group them and pick who a note is written to:
+// alumni, colleague (worked at one of the person's past companies), network (2nd-degree), recruiters, team, mbas.
+// `limit` keeps the first few: 5 for a card (the laptop app and the hosted board), more for the hosted panel.
+export function peopleLinks(posting, prefs = {}, { limit = 5 } = {}) {
   const company = peopleCompanyName(posting.company);
   if (!company) return [];
-  // No schools set means no alumni links, rather than guessing someone's school.
+  // No schools or past companies set means no alumni or former colleague links, rather than a guess.
   const schools = (prefs.networkSchools || []).slice(0, 2);
+  const past = (prefs.pastCompanies || []).filter((c) => c.toLowerCase() !== company.toLowerCase()).slice(0, 2);
   const isGrad = posting.cohort === "2027 grad";
   const team = teamFor(posting.title);
 
-  const links = schools.map((school) => ({ label: `${schoolLabel(school)} alumni`, url: searchUrl(`${school} ${company}`) }));
-  links.push({ label: "2nd-degree connections", url: searchUrl(company, ["S"]) });
-  links.push({ label: isGrad ? "University recruiters" : "Recruiters", url: searchUrl(`${company} ${isGrad ? "university recruiting" : "recruiter"}`) });
-  if (team) links.push({ label: `${team[0].toUpperCase()}${team.slice(1)} team`, url: searchUrl(`${company} ${team}`) });
+  const links = schools.map((school) => ({ kind: "alumni", label: `${schoolLabel(school)} alumni`, url: searchUrl(`${school} ${company}`) }));
+  // People whose profiles name both companies: mostly people at this company who once worked at the past one.
+  for (const p of past) links.push({ kind: "colleague", label: `Ex-${p}`, url: searchUrl(`${p} ${company}`) });
+  links.push({ kind: "network", label: "2nd-degree connections", url: searchUrl(company, ["S"]) });
+  links.push({ kind: "recruiters", label: isGrad ? "University recruiters" : "Recruiters", url: searchUrl(`${company} ${isGrad ? "university recruiting" : "recruiter"}`) });
+  if (team) links.push({ kind: "team", label: `${team[0].toUpperCase()}${team.slice(1)} team`, url: searchUrl(`${company} ${team}`) });
   // MBAs who joined the company are the next-best shared background, and keep every role at 4 or more links.
-  links.push({ label: "MBAs there", url: searchUrl(`${company} MBA`) });
-  return links.slice(0, 5);
+  links.push({ kind: "mbas", label: "MBAs there", url: searchUrl(`${company} MBA`) });
+  return links.slice(0, limit);
 }

@@ -222,7 +222,10 @@
    "maxAgeDays": 7,
    "school": "NYU Stern",
    "lookingFor": "",
-   "auto": null
+   "auto": null,
+   "pastCompanies": [
+    "Microsoft"
+   ]
   }
  },
  "board": {
@@ -268,22 +271,32 @@
     "method": "ai",
     "people": [
      {
+      "kind": "alumni",
       "label": "NYU Stern alumni",
       "url": "https://www.linkedin.com/search/results/people/?keywords=NYU+Stern+Anthropic&origin=GLOBAL_SEARCH_HEADER"
      },
      {
+      "kind": "colleague",
+      "label": "Ex-Microsoft",
+      "url": "https://www.linkedin.com/search/results/people/?keywords=Microsoft+Anthropic&origin=GLOBAL_SEARCH_HEADER"
+     },
+     {
+      "kind": "network",
       "label": "2nd-degree connections",
       "url": "https://www.linkedin.com/search/results/people/?keywords=Anthropic&origin=FACETED_SEARCH&network=%5B%22S%22%5D"
      },
      {
+      "kind": "recruiters",
       "label": "Recruiters",
       "url": "https://www.linkedin.com/search/results/people/?keywords=Anthropic+recruiter&origin=GLOBAL_SEARCH_HEADER"
      },
      {
+      "kind": "team",
       "label": "Product team",
       "url": "https://www.linkedin.com/search/results/people/?keywords=Anthropic+product&origin=GLOBAL_SEARCH_HEADER"
      },
      {
+      "kind": "mbas",
       "label": "MBAs there",
       "url": "https://www.linkedin.com/search/results/people/?keywords=Anthropic+MBA&origin=GLOBAL_SEARCH_HEADER"
      }
@@ -306,22 +319,32 @@
     "method": "ai",
     "people": [
      {
+      "kind": "alumni",
       "label": "NYU Stern alumni",
       "url": "https://www.linkedin.com/search/results/people/?keywords=NYU+Stern+Datadog&origin=GLOBAL_SEARCH_HEADER"
      },
      {
+      "kind": "colleague",
+      "label": "Ex-Microsoft",
+      "url": "https://www.linkedin.com/search/results/people/?keywords=Microsoft+Datadog&origin=GLOBAL_SEARCH_HEADER"
+     },
+     {
+      "kind": "network",
       "label": "2nd-degree connections",
       "url": "https://www.linkedin.com/search/results/people/?keywords=Datadog&origin=FACETED_SEARCH&network=%5B%22S%22%5D"
      },
      {
+      "kind": "recruiters",
       "label": "Recruiters",
       "url": "https://www.linkedin.com/search/results/people/?keywords=Datadog+recruiter&origin=GLOBAL_SEARCH_HEADER"
      },
      {
+      "kind": "team",
       "label": "Product team",
       "url": "https://www.linkedin.com/search/results/people/?keywords=Datadog+product&origin=GLOBAL_SEARCH_HEADER"
      },
      {
+      "kind": "mbas",
       "label": "MBAs there",
       "url": "https://www.linkedin.com/search/results/people/?keywords=Datadog+MBA&origin=GLOBAL_SEARCH_HEADER"
      }
@@ -344,22 +367,32 @@
     "method": "ai",
     "people": [
      {
+      "kind": "alumni",
       "label": "NYU Stern alumni",
       "url": "https://www.linkedin.com/search/results/people/?keywords=NYU+Stern+Decagon&origin=GLOBAL_SEARCH_HEADER"
      },
      {
+      "kind": "colleague",
+      "label": "Ex-Microsoft",
+      "url": "https://www.linkedin.com/search/results/people/?keywords=Microsoft+Decagon&origin=GLOBAL_SEARCH_HEADER"
+     },
+     {
+      "kind": "network",
       "label": "2nd-degree connections",
       "url": "https://www.linkedin.com/search/results/people/?keywords=Decagon&origin=FACETED_SEARCH&network=%5B%22S%22%5D"
      },
      {
+      "kind": "recruiters",
       "label": "Recruiters",
       "url": "https://www.linkedin.com/search/results/people/?keywords=Decagon+recruiter&origin=GLOBAL_SEARCH_HEADER"
      },
      {
+      "kind": "team",
       "label": "Product team",
       "url": "https://www.linkedin.com/search/results/people/?keywords=Decagon+product&origin=GLOBAL_SEARCH_HEADER"
      },
      {
+      "kind": "mbas",
       "label": "MBAs there",
       "url": "https://www.linkedin.com/search/results/people/?keywords=Decagon+MBA&origin=GLOBAL_SEARCH_HEADER"
      }
@@ -382,22 +415,32 @@
     "method": "ai",
     "people": [
      {
+      "kind": "alumni",
       "label": "NYU Stern alumni",
       "url": "https://www.linkedin.com/search/results/people/?keywords=NYU+Stern+Attentive&origin=GLOBAL_SEARCH_HEADER"
      },
      {
+      "kind": "colleague",
+      "label": "Ex-Microsoft",
+      "url": "https://www.linkedin.com/search/results/people/?keywords=Microsoft+Attentive&origin=GLOBAL_SEARCH_HEADER"
+     },
+     {
+      "kind": "network",
       "label": "2nd-degree connections",
       "url": "https://www.linkedin.com/search/results/people/?keywords=Attentive&origin=FACETED_SEARCH&network=%5B%22S%22%5D"
      },
      {
+      "kind": "recruiters",
       "label": "Recruiters",
       "url": "https://www.linkedin.com/search/results/people/?keywords=Attentive+recruiter&origin=GLOBAL_SEARCH_HEADER"
      },
      {
+      "kind": "team",
       "label": "Finance team",
       "url": "https://www.linkedin.com/search/results/people/?keywords=Attentive+finance&origin=GLOBAL_SEARCH_HEADER"
      },
      {
+      "kind": "mbas",
       "label": "MBAs there",
       "url": "https://www.linkedin.com/search/results/people/?keywords=Attentive+MBA&origin=GLOBAL_SEARCH_HEADER"
      }
@@ -420,22 +463,32 @@
     "method": "ai",
     "people": [
      {
+      "kind": "alumni",
       "label": "NYU Stern alumni",
       "url": "https://www.linkedin.com/search/results/people/?keywords=NYU+Stern+Hex&origin=GLOBAL_SEARCH_HEADER"
      },
      {
+      "kind": "colleague",
+      "label": "Ex-Microsoft",
+      "url": "https://www.linkedin.com/search/results/people/?keywords=Microsoft+Hex&origin=GLOBAL_SEARCH_HEADER"
+     },
+     {
+      "kind": "network",
       "label": "2nd-degree connections",
       "url": "https://www.linkedin.com/search/results/people/?keywords=Hex&origin=FACETED_SEARCH&network=%5B%22S%22%5D"
      },
      {
+      "kind": "recruiters",
       "label": "Recruiters",
       "url": "https://www.linkedin.com/search/results/people/?keywords=Hex+recruiter&origin=GLOBAL_SEARCH_HEADER"
      },
      {
+      "kind": "team",
       "label": "Product team",
       "url": "https://www.linkedin.com/search/results/people/?keywords=Hex+product&origin=GLOBAL_SEARCH_HEADER"
      },
      {
+      "kind": "mbas",
       "label": "MBAs there",
       "url": "https://www.linkedin.com/search/results/people/?keywords=Hex+MBA&origin=GLOBAL_SEARCH_HEADER"
      }
@@ -458,18 +511,27 @@
     "method": "ai",
     "people": [
      {
+      "kind": "alumni",
       "label": "NYU Stern alumni",
       "url": "https://www.linkedin.com/search/results/people/?keywords=NYU+Stern+SpaceX&origin=GLOBAL_SEARCH_HEADER"
      },
      {
+      "kind": "colleague",
+      "label": "Ex-Microsoft",
+      "url": "https://www.linkedin.com/search/results/people/?keywords=Microsoft+SpaceX&origin=GLOBAL_SEARCH_HEADER"
+     },
+     {
+      "kind": "network",
       "label": "2nd-degree connections",
       "url": "https://www.linkedin.com/search/results/people/?keywords=SpaceX&origin=FACETED_SEARCH&network=%5B%22S%22%5D"
      },
      {
+      "kind": "recruiters",
       "label": "Recruiters",
       "url": "https://www.linkedin.com/search/results/people/?keywords=SpaceX+recruiter&origin=GLOBAL_SEARCH_HEADER"
      },
      {
+      "kind": "mbas",
       "label": "MBAs there",
       "url": "https://www.linkedin.com/search/results/people/?keywords=SpaceX+MBA&origin=GLOBAL_SEARCH_HEADER"
      }
@@ -492,22 +554,32 @@
     "method": "ai",
     "people": [
      {
+      "kind": "alumni",
       "label": "NYU Stern alumni",
       "url": "https://www.linkedin.com/search/results/people/?keywords=NYU+Stern+CoreWeave&origin=GLOBAL_SEARCH_HEADER"
      },
      {
+      "kind": "colleague",
+      "label": "Ex-Microsoft",
+      "url": "https://www.linkedin.com/search/results/people/?keywords=Microsoft+CoreWeave&origin=GLOBAL_SEARCH_HEADER"
+     },
+     {
+      "kind": "network",
       "label": "2nd-degree connections",
       "url": "https://www.linkedin.com/search/results/people/?keywords=CoreWeave&origin=FACETED_SEARCH&network=%5B%22S%22%5D"
      },
      {
+      "kind": "recruiters",
       "label": "Recruiters",
       "url": "https://www.linkedin.com/search/results/people/?keywords=CoreWeave+recruiter&origin=GLOBAL_SEARCH_HEADER"
      },
      {
+      "kind": "team",
       "label": "Product team",
       "url": "https://www.linkedin.com/search/results/people/?keywords=CoreWeave+product&origin=GLOBAL_SEARCH_HEADER"
      },
      {
+      "kind": "mbas",
       "label": "MBAs there",
       "url": "https://www.linkedin.com/search/results/people/?keywords=CoreWeave+MBA&origin=GLOBAL_SEARCH_HEADER"
      }
@@ -530,22 +602,32 @@
     "method": "ai",
     "people": [
      {
+      "kind": "alumni",
       "label": "NYU Stern alumni",
       "url": "https://www.linkedin.com/search/results/people/?keywords=NYU+Stern+Hex&origin=GLOBAL_SEARCH_HEADER"
      },
      {
+      "kind": "colleague",
+      "label": "Ex-Microsoft",
+      "url": "https://www.linkedin.com/search/results/people/?keywords=Microsoft+Hex&origin=GLOBAL_SEARCH_HEADER"
+     },
+     {
+      "kind": "network",
       "label": "2nd-degree connections",
       "url": "https://www.linkedin.com/search/results/people/?keywords=Hex&origin=FACETED_SEARCH&network=%5B%22S%22%5D"
      },
      {
+      "kind": "recruiters",
       "label": "Recruiters",
       "url": "https://www.linkedin.com/search/results/people/?keywords=Hex+recruiter&origin=GLOBAL_SEARCH_HEADER"
      },
      {
+      "kind": "team",
       "label": "Product team",
       "url": "https://www.linkedin.com/search/results/people/?keywords=Hex+product&origin=GLOBAL_SEARCH_HEADER"
      },
      {
+      "kind": "mbas",
       "label": "MBAs there",
       "url": "https://www.linkedin.com/search/results/people/?keywords=Hex+MBA&origin=GLOBAL_SEARCH_HEADER"
      }
@@ -568,18 +650,27 @@
     "method": "ai",
     "people": [
      {
+      "kind": "alumni",
       "label": "NYU Stern alumni",
       "url": "https://www.linkedin.com/search/results/people/?keywords=NYU+Stern+Anthropic&origin=GLOBAL_SEARCH_HEADER"
      },
      {
+      "kind": "colleague",
+      "label": "Ex-Microsoft",
+      "url": "https://www.linkedin.com/search/results/people/?keywords=Microsoft+Anthropic&origin=GLOBAL_SEARCH_HEADER"
+     },
+     {
+      "kind": "network",
       "label": "2nd-degree connections",
       "url": "https://www.linkedin.com/search/results/people/?keywords=Anthropic&origin=FACETED_SEARCH&network=%5B%22S%22%5D"
      },
      {
+      "kind": "recruiters",
       "label": "Recruiters",
       "url": "https://www.linkedin.com/search/results/people/?keywords=Anthropic+recruiter&origin=GLOBAL_SEARCH_HEADER"
      },
      {
+      "kind": "mbas",
       "label": "MBAs there",
       "url": "https://www.linkedin.com/search/results/people/?keywords=Anthropic+MBA&origin=GLOBAL_SEARCH_HEADER"
      }
@@ -602,22 +693,32 @@
     "method": "ai",
     "people": [
      {
+      "kind": "alumni",
       "label": "NYU Stern alumni",
       "url": "https://www.linkedin.com/search/results/people/?keywords=NYU+Stern+OpenAI&origin=GLOBAL_SEARCH_HEADER"
      },
      {
+      "kind": "colleague",
+      "label": "Ex-Microsoft",
+      "url": "https://www.linkedin.com/search/results/people/?keywords=Microsoft+OpenAI&origin=GLOBAL_SEARCH_HEADER"
+     },
+     {
+      "kind": "network",
       "label": "2nd-degree connections",
       "url": "https://www.linkedin.com/search/results/people/?keywords=OpenAI&origin=FACETED_SEARCH&network=%5B%22S%22%5D"
      },
      {
+      "kind": "recruiters",
       "label": "Recruiters",
       "url": "https://www.linkedin.com/search/results/people/?keywords=OpenAI+recruiter&origin=GLOBAL_SEARCH_HEADER"
      },
      {
+      "kind": "team",
       "label": "Strategy team",
       "url": "https://www.linkedin.com/search/results/people/?keywords=OpenAI+strategy&origin=GLOBAL_SEARCH_HEADER"
      },
      {
+      "kind": "mbas",
       "label": "MBAs there",
       "url": "https://www.linkedin.com/search/results/people/?keywords=OpenAI+MBA&origin=GLOBAL_SEARCH_HEADER"
      }

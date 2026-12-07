@@ -184,6 +184,32 @@
     .decide button:hover { border-color: var(--ink); }
     .decide button.linkish { min-height: 0; padding: 0; border: 0; background: none; }
     .decide button[disabled] { opacity: 0.55; cursor: progress; }
+    /* Reach out: the button on each role, and the panel it opens (one dialog, filled for that role). */
+    .reachbtn { min-height: 26px; padding: 0 8px; border: 1px solid var(--ink); background: var(--strip); font-size: 12px; font-weight: 700; }
+    .reachbtn:hover { background: var(--ink); color: var(--strip); }
+    dialog.reach { width: min(640px, calc(100vw - 32px)); max-height: calc(100vh - 48px); padding: 0; border: 1px solid var(--ink); background: var(--strip); color: var(--ink); }
+    dialog.reach::backdrop { background: rgba(20, 22, 24, 0.55); }
+    .reach-in { padding: 0 22px 22px; }
+    /* The title bar stays put while the panel scrolls, so Close is always in reach on a phone. */
+    .reach-top { position: sticky; top: 0; z-index: 1; display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0 0 14px; padding: 16px 0 8px; background: var(--strip); border-bottom: 3px solid var(--ink); }
+    .reach-top b { font-family: var(--display); font-weight: 900; font-size: 28px; line-height: 1; text-transform: uppercase; }
+    .reach-role { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 14px; }
+    .reach-role h3 { margin: 0 0 4px; font-size: 17px; line-height: 1.3; }
+    .reach h4 { margin: 20px 0 8px; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+    .reach-sub { margin: 10px 0 6px; font-size: 12px; font-weight: 700; color: var(--ink-3); }
+    .reach-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+    .reach-links a { font-size: 15px; font-weight: 700; }
+    .reach-links small { display: block; font-size: 13px; color: var(--ink-2); }
+    .reach .chips { margin-bottom: 10px; }
+    .reach textarea { min-height: 112px; margin: 0 0 4px; font: 15px/1.5 var(--text); resize: vertical; }
+    .reach-count { margin: 0; font-size: 12px; color: var(--ink-3); }
+    .reach-count.over { color: var(--stop); font-weight: 700; }
+    .reach-end { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 12px; }
+    .reach-end .fine { margin: 0; flex: 1 1 220px; }
+    @media (max-width: 480px) {
+      dialog.reach { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; border: 0; }
+      .reach-in { padding: 0 16px 24px; }
+    }
     .dtag { padding: 2px 8px; background: var(--ink); color: var(--strip); font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
     .dtag.applied { background: var(--strong); }
     .dtag.passed { background: var(--ink-3); }
@@ -351,6 +377,8 @@
             <p class="note">Every sector above, plus about 9,700 more companies from an open directory of Greenhouse, Lever and Ashby job boards, mostly tech startups. Each check reads many more roles, so it takes longer.</p></fieldset>
           <label class="field" for="school">Your school, for alumni links (optional)</label>
           <input id="school" type="text" maxlength="80" placeholder="NYU Stern" autocomplete="organization" />
+          <label class="field" for="pastCompanies">Past companies, for former colleague links (optional)</label>
+          <input id="pastCompanies" type="text" maxlength="200" placeholder="Microsoft, Deloitte" autocomplete="off" />
           <label class="field" for="lookingFor">What I'm looking for (optional)</label>
           <textarea id="lookingFor" maxlength="2000" placeholder="Strategy or operations at a growing company in New York; no sales roles."></textarea>
           <div class="form-end">
@@ -433,6 +461,12 @@
     <span class="note" id="checkingNote"></span>
   </div>
   <p class="toast" id="toast" hidden role="status" aria-live="polite"></p>
+  <dialog class="reach" id="reachOut" aria-labelledby="reachTitle">
+    <div class="reach-in">
+      <div class="reach-top"><b>Reach out</b><button class="linkish" id="reachClose" type="button">Close</button></div>
+      <div id="reachBody"></div>
+    </div>
+  </dialog>
 
   <footer><div class="wrap">Built for MBA students recruiting off-cycle. · <a href="mailto:zhu@rolehop.ai?subject=Rolehop%20feedback" data-feedback="footer">Send feedback</a> · <a href="/privacy">Privacy</a></div></footer>
   <script src="/vendor/supabase.js" defer></script>
