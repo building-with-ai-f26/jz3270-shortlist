@@ -307,10 +307,11 @@ This repository is public. Never put resume content, keys, emails or anything fr
 - **Open:** postings close over time, so click through rolehop.ai/livedemo the day before demo day and re-export if links have closed. The demo runs on any computer, since Jordan will not present from his own laptop.
 - **Live (Dec 6, 9:31 pm):** both pull requests merged (#28 and #29). Jordan's screenshot of the live page showed a large gap under the logo on a tall window: the body is a three-row grid, and the banner as a new first row made the header the stretching row. Fixed by moving the banner inside the header (branch `site/livedemo-banner`).
 
-### Dec 7: a bigger AI budget for demo day (branch `cloud/demo-day-cap`)
+### Dec 6: a bigger AI budget for demo day (branch `cloud/demo-day-cap`)
 - **What Jordan asked:** raise the site's daily AI budget so it does not stall the demo when classmates try their own resumes on Tuesday, Dec 8.
 - **Decided:** $20 for the day instead of $5 (the agent suggested $15 first). The reason for $20 is the hold: each running check holds $0.002 a role until it settles, so many checks started at once can reach the budget well before the real spend does. Per-person limits stay. Lower it back to $5 after demo day.
-- **Open:** the production OpenRouter key's own credit limit (Jordan set $10 and $5 limits on Nov 22) has to be above what the day spends, or AI calls fail whatever the site's budget says; Jordan checks it on OpenRouter.
+- **Live (Dec 6, 9:56 pm):** Jordan merged it (#32, merge `6c84e39`); rolehop.ai showed the merge with AI on, and `check-secrets` was clean. He also raised the two OpenRouter keys' credit limits from $5 to $10 and from $10 to $20, since a key's own limit stops AI calls whatever the site's budget says.
+- **Open:** confirm the key at $20 is the one production uses (production's spend showed under "Dev Key" on Dec 5), and, if the limit is a total rather than a daily one, that enough of it is left. Lower `SITE_DAILY_USD` back to 5 on Dec 9. The untrack commit for `site/livedemo.html` from `site/livedemo-banner` never reached `main` (#30 merged before it), so it rides on `docs/demo-day-live`.
 
 ## Open questions
 
