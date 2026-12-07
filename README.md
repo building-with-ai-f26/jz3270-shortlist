@@ -3,9 +3,11 @@
 > **One-line pitch:** For MBA students recruiting off-cycle, Rolehop checks the job boards of every company on your list in one run, drops the roles you cannot get, and ranks the rest against your resume with a reason for each.
 
 - **Builder:** Jordan Zhu (`@jz3270`)
-- **Pod:** [Pod 9]
+- **Pod:** Pod 9
 - **Product Page & Living PRD:** https://building-with-ai-f26.github.io/jz3270-shortlist/
-- **App:** runs locally through Week 4; add a cloud URL in Build 5.
+- **App:** https://rolehop.ai (sign in with Google or an email link). The old address, https://jz3270-shortlist.vercel.app, sends visitors there.
+- **Demo, no sign-in:** https://building-with-ai-f26.github.io/jz3270-shortlist/demo/ (real roles from a saved check, ranked against a fictional MBA resume)
+- **2-minute video:** https://drive.google.com/file/d/1uygeWjuRtEB6a-ioNK5ORIYJ4VqUOltE/view?usp=sharing
 
 ## Start here: Build 1
 
@@ -43,7 +45,7 @@ cd jz3270-shortlist
 npm install         # two small packages for reading PDF and Word resumes
 
 npm run demo        # demo mode: fictional postings, no API calls, opens on http://localhost:3000
-npm test            # 89 automated tests
+npm test            # 265 automated tests
 ```
 
 ### Run it on your own search

@@ -1,0 +1,786 @@
+{
+ "exportedAt": "2026-12-06T18:00:00.000Z",
+ "me": {
+  "resumeUploadedAt": "2026-12-06T17:40:00.000Z"
+ },
+ "setup": {
+  "choices": {
+   "roles": [
+    {
+     "key": "strategy",
+     "label": "Strategy and operations"
+    },
+    {
+     "key": "product",
+     "label": "Product management"
+    },
+    {
+     "key": "finance",
+     "label": "Finance and corporate development"
+    },
+    {
+     "key": "banking",
+     "label": "Banking and capital markets"
+    },
+    {
+     "key": "investing",
+     "label": "Venture capital and investing"
+    },
+    {
+     "key": "consulting",
+     "label": "Consulting"
+    },
+    {
+     "key": "bizDev",
+     "label": "Business development and partnerships"
+    },
+    {
+     "key": "goToMarket",
+     "label": "Go-to-market and revenue strategy"
+    },
+    {
+     "key": "marketing",
+     "label": "Marketing"
+    },
+    {
+     "key": "analytics",
+     "label": "Analytics and insights"
+    },
+    {
+     "key": "generalManagement",
+     "label": "General management"
+    },
+    {
+     "key": "supplyChain",
+     "label": "Supply chain"
+    },
+    {
+     "key": "realEstate",
+     "label": "Real estate"
+    },
+    {
+     "key": "sustainability",
+     "label": "Sustainability and impact"
+    },
+    {
+     "key": "people",
+     "label": "People and HR strategy"
+    },
+    {
+     "key": "programs",
+     "label": "Rotational and leadership programs"
+    }
+   ],
+   "cities": [
+    {
+     "key": "newYork",
+     "label": "New York"
+    },
+    {
+     "key": "bayArea",
+     "label": "San Francisco Bay Area"
+    },
+    {
+     "key": "losAngeles",
+     "label": "Los Angeles"
+    },
+    {
+     "key": "boston",
+     "label": "Boston"
+    },
+    {
+     "key": "chicago",
+     "label": "Chicago"
+    },
+    {
+     "key": "seattle",
+     "label": "Seattle"
+    },
+    {
+     "key": "dc",
+     "label": "Washington, DC"
+    },
+    {
+     "key": "austin",
+     "label": "Austin"
+    },
+    {
+     "key": "dallas",
+     "label": "Dallas"
+    },
+    {
+     "key": "atlanta",
+     "label": "Atlanta"
+    },
+    {
+     "key": "denver",
+     "label": "Denver"
+    },
+    {
+     "key": "miami",
+     "label": "Miami"
+    },
+    {
+     "key": "remote",
+     "label": "Remote"
+    }
+   ],
+   "ages": [
+    7,
+    14,
+    30
+   ],
+   "recruiting": [
+    {
+     "key": "fulltime-2027",
+     "label": "A full-time role after graduating in 2027"
+    },
+    {
+     "key": "internship-2027",
+     "label": "A summer 2027 internship (first-years)"
+    }
+   ],
+   "sectors": [
+    {
+     "key": "ai",
+     "label": "AI and software",
+     "companies": 60
+    },
+    {
+     "key": "hardtech",
+     "label": "Aerospace, defense and hard tech",
+     "companies": 45
+    },
+    {
+     "key": "climate",
+     "label": "Energy and climate",
+     "companies": 21
+    },
+    {
+     "key": "supplyChain",
+     "label": "Supply chain and logistics",
+     "companies": 14
+    },
+    {
+     "key": "fintech",
+     "label": "Fintech and financial services",
+     "companies": 28
+    },
+    {
+     "key": "banking",
+     "label": "Banking and investing",
+     "companies": 29
+    },
+    {
+     "key": "consulting",
+     "label": "Consulting",
+     "companies": 7
+    },
+    {
+     "key": "consumer",
+     "label": "Consumer and marketplaces",
+     "companies": 38
+    },
+    {
+     "key": "consumerGoods",
+     "label": "Consumer goods and retail",
+     "companies": 20
+    },
+    {
+     "key": "media",
+     "label": "Media, sports and entertainment",
+     "companies": 28
+    },
+    {
+     "key": "health",
+     "label": "Health",
+     "companies": 11
+    },
+    {
+     "key": "realEstate",
+     "label": "Real estate and proptech",
+     "companies": 21
+    }
+   ],
+   "everyCompanies": 10032
+  },
+  "picked": {
+   "recruiting": "fulltime-2027",
+   "roles": [
+    "strategy"
+   ],
+   "cities": [
+    "newYork"
+   ],
+   "sectors": [
+    "ai"
+   ],
+   "everyCompany": false,
+   "maxAgeDays": 7,
+   "school": "",
+   "lookingFor": "",
+   "auto": null
+  }
+ },
+ "check": {
+  "latest": {
+   "summary": {
+    "runAt": "2026-12-06T18:00:00.000Z",
+    "method": "ai",
+    "model": "anthropic/claude-haiku-5.5",
+    "companies": 24,
+    "everyCompany": false,
+    "ownCompanies": 0,
+    "found": 4210,
+    "passedFilter": 8,
+    "scored": 8,
+    "aiScored": 8,
+    "gradCount": 2,
+    "columns": [
+     {
+      "title": "2027 and new grad",
+      "note": "New grad, campus, MBA 2027 and rotational programs."
+     },
+     {
+      "title": "Full-time, open now",
+      "note": "Other full-time roles that passed your filters."
+     }
+    ],
+    "maxAgeDays": 7,
+    "costUsd": 0.0012
+   },
+   "results": [
+    {
+     "id": "greenhouse:900100",
+     "title": "Product Manager, Fleet Software",
+     "company": "Northwind Robotics",
+     "location": "New York, NY",
+     "url": "https://boards.greenhouse.io/example/jobs/900100",
+     "postedAt": "2026-12-06T18:00:00.000Z",
+     "ageDays": 0,
+     "track": "Full-time",
+     "cohort": "2027 grad",
+     "fit": 78,
+     "why": "Four years of shipped PM work at Microsoft matches the platform scope.",
+     "gap": "No robotics background.",
+     "dealbreaker": false,
+     "method": "ai",
+     "isNew": false,
+     "people": [
+      {
+       "label": "2nd-degree connections",
+       "url": "https://www.linkedin.com/search/results/people/?keywords=Northwind+Robotics&origin=FACETED_SEARCH&network=%5B%22S%22%5D"
+      },
+      {
+       "label": "University recruiters",
+       "url": "https://www.linkedin.com/search/results/people/?keywords=Northwind+Robotics+university+recruiting&origin=GLOBAL_SEARCH_HEADER"
+      },
+      {
+       "label": "Product team",
+       "url": "https://www.linkedin.com/search/results/people/?keywords=Northwind+Robotics+product&origin=GLOBAL_SEARCH_HEADER"
+      },
+      {
+       "label": "MBAs there",
+       "url": "https://www.linkedin.com/search/results/people/?keywords=Northwind+Robotics+MBA&origin=GLOBAL_SEARCH_HEADER"
+      }
+     ]
+    },
+    {
+     "id": "greenhouse:900101",
+     "title": "Associate Product Manager, MBA 2027",
+     "company": "Halcyon Grid",
+     "location": "New York, NY",
+     "url": "https://boards.greenhouse.io/example/jobs/900101",
+     "postedAt": "2026-12-06T18:00:00.000Z",
+     "ageDays": 1,
+     "track": "Full-time",
+     "cohort": "2027 grad",
+     "fit": 74,
+     "why": "An MBA program role that asks for prior product experience.",
+     "gap": "Energy markets are new to this resume.",
+     "dealbreaker": false,
+     "method": "ai",
+     "isNew": false,
+     "people": [
+      {
+       "label": "2nd-degree connections",
+       "url": "https://www.linkedin.com/search/results/people/?keywords=Halcyon+Grid&origin=FACETED_SEARCH&network=%5B%22S%22%5D"
+      },
+      {
+       "label": "University recruiters",
+       "url": "https://www.linkedin.com/search/results/people/?keywords=Halcyon+Grid+university+recruiting&origin=GLOBAL_SEARCH_HEADER"
+      },
+      {
+       "label": "Product team",
+       "url": "https://www.linkedin.com/search/results/people/?keywords=Halcyon+Grid+product&origin=GLOBAL_SEARCH_HEADER"
+      },
+      {
+       "label": "MBAs there",
+       "url": "https://www.linkedin.com/search/results/people/?keywords=Halcyon+Grid+MBA&origin=GLOBAL_SEARCH_HEADER"
+      }
+     ]
+    },
+    {
+     "id": "greenhouse:900102",
+     "title": "Senior Product Manager, Mobility",
+     "company": "Atlas Urban Labs",
+     "location": "New York, NY",
+     "url": "https://boards.greenhouse.io/example/jobs/900102",
+     "postedAt": "2026-12-06T18:00:00.000Z",
+     "ageDays": 2,
+     "track": "Full-time",
+     "cohort": "Open now",
+     "fit": 69,
+     "why": "Strong fit on discovery and roadmap work.",
+     "gap": "Asks for 6+ years; the resume shows 4.",
+     "dealbreaker": false,
+     "method": "ai",
+     "isNew": false,
+     "people": [
+      {
+       "label": "2nd-degree connections",
+       "url": "https://www.linkedin.com/search/results/people/?keywords=Atlas+Urban+Labs&origin=FACETED_SEARCH&network=%5B%22S%22%5D"
+      },
+      {
+       "label": "Recruiters",
+       "url": "https://www.linkedin.com/search/results/people/?keywords=Atlas+Urban+Labs+recruiter&origin=GLOBAL_SEARCH_HEADER"
+      },
+      {
+       "label": "Product team",
+       "url": "https://www.linkedin.com/search/results/people/?keywords=Atlas+Urban+Labs+product&origin=GLOBAL_SEARCH_HEADER"
+      },
+      {
+       "label": "MBAs there",
+       "url": "https://www.linkedin.com/search/results/people/?keywords=Atlas+Urban+Labs+MBA&origin=GLOBAL_SEARCH_HEADER"
+      }
+     ]
+    },
+    {
+     "id": "greenhouse:900103",
+     "title": "Product Manager, Warehouse Systems",
+     "company": "Meridian Logistics",
+     "location": "New York, NY",
+     "url": "https://boards.greenhouse.io/example/jobs/900103",
+     "postedAt": "2026-12-06T18:00:00.000Z",
+     "ageDays": 3,
+     "track": "Full-time",
+     "cohort": "Open now",
+     "fit": 63,
+     "why": "Good overlap on B2B tools and data work.",
+     "gap": "Supply chain domain is missing.",
+     "dealbreaker": false,
+     "method": "ai",
+     "isNew": false,
+     "people": [
+      {
+       "label": "2nd-degree connections",
+       "url": "https://www.linkedin.com/search/results/people/?keywords=Meridian+Logistics&origin=FACETED_SEARCH&network=%5B%22S%22%5D"
+      },
+      {
+       "label": "Recruiters",
+       "url": "https://www.linkedin.com/search/results/people/?keywords=Meridian+Logistics+recruiter&origin=GLOBAL_SEARCH_HEADER"
+      },
+      {
+       "label": "Product team",
+       "url": "https://www.linkedin.com/search/results/people/?keywords=Meridian+Logistics+product&origin=GLOBAL_SEARCH_HEADER"
+      },
+      {
+       "label": "MBAs there",
+       "url": "https://www.linkedin.com/search/results/people/?keywords=Meridian+Logistics+MBA&origin=GLOBAL_SEARCH_HEADER"
+      }
+     ]
+    },
+    {
+     "id": "greenhouse:900104",
+     "title": "Product Lead, Investor Tools",
+     "company": "Kestrel Capital",
+     "location": "New York, NY",
+     "url": "https://boards.greenhouse.io/example/jobs/900104",
+     "postedAt": "2026-12-06T18:00:00.000Z",
+     "ageDays": 4,
+     "track": "Full-time",
+     "cohort": "Open now",
+     "fit": 58,
+     "why": "The fintech product scope fits.",
+     "gap": "Wants a finance license the resume does not show.",
+     "dealbreaker": false,
+     "method": "ai",
+     "isNew": false,
+     "people": [
+      {
+       "label": "2nd-degree connections",
+       "url": "https://www.linkedin.com/search/results/people/?keywords=Kestrel+Capital&origin=FACETED_SEARCH&network=%5B%22S%22%5D"
+      },
+      {
+       "label": "Recruiters",
+       "url": "https://www.linkedin.com/search/results/people/?keywords=Kestrel+Capital+recruiter&origin=GLOBAL_SEARCH_HEADER"
+      },
+      {
+       "label": "Product team",
+       "url": "https://www.linkedin.com/search/results/people/?keywords=Kestrel+Capital+product&origin=GLOBAL_SEARCH_HEADER"
+      },
+      {
+       "label": "MBAs there",
+       "url": "https://www.linkedin.com/search/results/people/?keywords=Kestrel+Capital+MBA&origin=GLOBAL_SEARCH_HEADER"
+      }
+     ]
+    },
+    {
+     "id": "greenhouse:900105",
+     "title": "Product Manager, Learning Platform",
+     "company": "Riverbend Institute",
+     "location": "New York, NY",
+     "url": "https://boards.greenhouse.io/example/jobs/900105",
+     "postedAt": "2026-12-06T18:00:00.000Z",
+     "ageDays": 0,
+     "track": "Full-time",
+     "cohort": "Open now",
+     "fit": 52,
+     "why": "Education product work is adjacent.",
+     "gap": "Prefers K-12 experience.",
+     "dealbreaker": false,
+     "method": "ai",
+     "isNew": false,
+     "people": [
+      {
+       "label": "2nd-degree connections",
+       "url": "https://www.linkedin.com/search/results/people/?keywords=Riverbend+Institute&origin=FACETED_SEARCH&network=%5B%22S%22%5D"
+      },
+      {
+       "label": "Recruiters",
+       "url": "https://www.linkedin.com/search/results/people/?keywords=Riverbend+Institute+recruiter&origin=GLOBAL_SEARCH_HEADER"
+      },
+      {
+       "label": "Product team",
+       "url": "https://www.linkedin.com/search/results/people/?keywords=Riverbend+Institute+product&origin=GLOBAL_SEARCH_HEADER"
+      },
+      {
+       "label": "MBAs there",
+       "url": "https://www.linkedin.com/search/results/people/?keywords=Riverbend+Institute+MBA&origin=GLOBAL_SEARCH_HEADER"
+      }
+     ]
+    },
+    {
+     "id": "greenhouse:900106",
+     "title": "Technical Product Manager, Perception",
+     "company": "Northwind Robotics",
+     "location": "New York, NY",
+     "url": "https://boards.greenhouse.io/example/jobs/900106",
+     "postedAt": "2026-12-06T18:00:00.000Z",
+     "ageDays": 1,
+     "track": "Full-time",
+     "cohort": "Open now",
+     "fit": 41,
+     "why": "Some platform overlap.",
+     "gap": "Requires a computer vision degree.",
+     "dealbreaker": false,
+     "method": "ai",
+     "isNew": false,
+     "people": [
+      {
+       "label": "2nd-degree connections",
+       "url": "https://www.linkedin.com/search/results/people/?keywords=Northwind+Robotics&origin=FACETED_SEARCH&network=%5B%22S%22%5D"
+      },
+      {
+       "label": "Recruiters",
+       "url": "https://www.linkedin.com/search/results/people/?keywords=Northwind+Robotics+recruiter&origin=GLOBAL_SEARCH_HEADER"
+      },
+      {
+       "label": "Product team",
+       "url": "https://www.linkedin.com/search/results/people/?keywords=Northwind+Robotics+product&origin=GLOBAL_SEARCH_HEADER"
+      },
+      {
+       "label": "MBAs there",
+       "url": "https://www.linkedin.com/search/results/people/?keywords=Northwind+Robotics+MBA&origin=GLOBAL_SEARCH_HEADER"
+      }
+     ]
+    },
+    {
+     "id": "greenhouse:900107",
+     "title": "Product Manager, Utility Partnerships",
+     "company": "Halcyon Grid",
+     "location": "New York, NY",
+     "url": "https://boards.greenhouse.io/example/jobs/900107",
+     "postedAt": "2026-12-06T18:00:00.000Z",
+     "ageDays": 2,
+     "track": "Full-time",
+     "cohort": "Open now",
+     "fit": 33,
+     "why": "Partnership work is close.",
+     "gap": "Requires 8 years in utilities.",
+     "dealbreaker": true,
+     "method": "ai",
+     "isNew": false,
+     "people": [
+      {
+       "label": "2nd-degree connections",
+       "url": "https://www.linkedin.com/search/results/people/?keywords=Halcyon+Grid&origin=FACETED_SEARCH&network=%5B%22S%22%5D"
+      },
+      {
+       "label": "Recruiters",
+       "url": "https://www.linkedin.com/search/results/people/?keywords=Halcyon+Grid+recruiter&origin=GLOBAL_SEARCH_HEADER"
+      },
+      {
+       "label": "Product team",
+       "url": "https://www.linkedin.com/search/results/people/?keywords=Halcyon+Grid+product&origin=GLOBAL_SEARCH_HEADER"
+      },
+      {
+       "label": "MBAs there",
+       "url": "https://www.linkedin.com/search/results/people/?keywords=Halcyon+Grid+MBA&origin=GLOBAL_SEARCH_HEADER"
+      }
+     ]
+    }
+   ],
+   "droppedByReason": [
+    {
+     "reason": "No target keyword in title",
+     "count": 3512
+    },
+    {
+     "reason": "Older than your max age",
+     "count": 541
+    },
+    {
+     "reason": "Location not on your list",
+     "count": 121
+    },
+    {
+     "reason": "Excluded word in title",
+     "count": 28
+    }
+   ]
+  }
+ },
+ "scoring": {
+  "weights": {},
+  "context": {
+   "families": [
+    {
+     "key": "strategy",
+     "label": "Strategy and operations",
+     "signals": [
+      "Strategy",
+      "Strategist",
+      "Strategic",
+      "Operations",
+      "BizOps",
+      "Chief of Staff"
+     ],
+     "chosen": true
+    },
+    {
+     "key": "product",
+     "label": "Product management",
+     "signals": [
+      "Product Manager",
+      "Product Management",
+      "Product Lead"
+     ],
+     "chosen": false
+    },
+    {
+     "key": "finance",
+     "label": "Finance and corporate development",
+     "signals": [
+      "Finance",
+      "Financial",
+      "Corporate Development",
+      "Corp Dev",
+      "FP&A",
+      "Investment"
+     ],
+     "chosen": false
+    },
+    {
+     "key": "banking",
+     "label": "Banking and capital markets",
+     "signals": [
+      "Investment Banking",
+      "Investment Banker",
+      "M&A",
+      "Mergers",
+      "Capital Markets",
+      "Leveraged Finance"
+     ],
+     "chosen": false
+    },
+    {
+     "key": "investing",
+     "label": "Venture capital and investing",
+     "signals": [
+      "Venture Capital",
+      "Venture Partner",
+      "Venture Associate",
+      "Venture Investor",
+      "Private Equity",
+      "Growth Equity",
+      "Investor Relations",
+      "Investing"
+     ],
+     "chosen": false
+    },
+    {
+     "key": "consulting",
+     "label": "Consulting",
+     "signals": [
+      "Consultant",
+      "Consulting",
+      "Advisory",
+      "Transformation"
+     ],
+     "chosen": false
+    },
+    {
+     "key": "bizDev",
+     "label": "Business development and partnerships",
+     "signals": [
+      "Business Development",
+      "Strategic Partnerships",
+      "Partnerships",
+      "Alliances",
+      "Partner Manager"
+     ],
+     "chosen": false
+    },
+    {
+     "key": "goToMarket",
+     "label": "Go-to-market and revenue strategy",
+     "signals": [
+      "Go-to-Market",
+      "Go to Market",
+      "GTM",
+      "Revenue Operations",
+      "RevOps",
+      "Sales Strategy",
+      "Commercial Strategy",
+      "Monetization"
+     ],
+     "chosen": false
+    },
+    {
+     "key": "marketing",
+     "label": "Marketing",
+     "signals": [
+      "Marketing",
+      "Brand Manager",
+      "Growth Marketing"
+     ],
+     "chosen": false
+    },
+    {
+     "key": "analytics",
+     "label": "Analytics and insights",
+     "signals": [
+      "Business Analytics",
+      "Analytics Manager",
+      "Analytics Lead",
+      "Product Analytics",
+      "Marketing Analytics",
+      "Business Intelligence",
+      "Consumer Insights",
+      "Pricing Strategy",
+      "Data Strategy"
+     ],
+     "chosen": false
+    },
+    {
+     "key": "generalManagement",
+     "label": "General management",
+     "signals": [
+      "General Manager",
+      "General Management",
+      "Business Lead",
+      "Founder's Associate",
+      "Entrepreneur in Residence",
+      "Launch Manager"
+     ],
+     "chosen": false
+    },
+    {
+     "key": "supplyChain",
+     "label": "Supply chain",
+     "signals": [
+      "Supply Chain",
+      "Sourcing",
+      "Procurement",
+      "Logistics",
+      "Fulfillment"
+     ],
+     "chosen": false
+    },
+    {
+     "key": "realEstate",
+     "label": "Real estate",
+     "signals": [
+      "Real Estate",
+      "Acquisitions",
+      "Development Manager",
+      "Asset Management",
+      "Site Selection"
+     ],
+     "chosen": false
+    },
+    {
+     "key": "sustainability",
+     "label": "Sustainability and impact",
+     "signals": [
+      "Sustainability",
+      "ESG",
+      "Climate",
+      "Social Impact",
+      "Impact Investing",
+      "Decarbonization",
+      "Energy Transition"
+     ],
+     "chosen": false
+    },
+    {
+     "key": "people",
+     "label": "People and HR strategy",
+     "signals": [
+      "People Operations",
+      "People Strategy",
+      "People Partner",
+      "HR Business Partner",
+      "HRBP",
+      "Talent Management",
+      "Organizational Development"
+     ],
+     "chosen": false
+    },
+    {
+     "key": "programs",
+     "label": "Rotational and leadership programs",
+     "signals": [
+      "Rotational",
+      "Rotation",
+      "Leadership Development",
+      "Leadership Program"
+     ],
+     "chosen": false
+    }
+   ],
+   "topCity": {
+    "label": "New York",
+    "words": [
+     "New York",
+     "NY",
+     "New Jersey",
+     "NJ",
+     "Brooklyn",
+     "Jersey City",
+     "Stamford"
+    ]
+   },
+   "programs": {
+    "label": "2027 and new grad",
+    "part": "2027 or new grad role"
+   }
+  }
+ },
+ "watchlist": {
+  "companies": [],
+  "max": 25,
+  "systems": "Greenhouse, Lever, Ashby, Workday or SmartRecruiters"
+ }
+}

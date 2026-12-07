@@ -50,7 +50,8 @@ window.rolehopAnalytics = (() => {
       },
       before_send: (event) => (event && (EVENTS[event.event] || SYSTEM_EVENTS.includes(event.event)) ? event : null)
     });
-    window.posthog.register({ app: "hosted", environment: cfg.environment });
+    // The live demo (rolehop.ai/livedemo) is tagged apart, so visitors trying it stay out of real use.
+    window.posthog.register({ app: cfg.app === "live_demo" ? "live_demo" : "hosted", environment: cfg.environment });
   }
 
   function track(event, props = {}) {
