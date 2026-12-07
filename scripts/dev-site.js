@@ -59,6 +59,8 @@ http.createServer(async (req, res) => {
     let file = path.normalize(path.join(SITE, decodeURIComponent(url.pathname)));
     if (file !== SITE && !file.startsWith(SITE + path.sep)) { res.writeHead(403); return res.end(); }
     if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, "index.html");
+    // vercel.json's cleanUrls: /livedemo and /privacy serve livedemo.html and privacy.html.
+    if (!fs.existsSync(file) && fs.existsSync(`${file}.html`)) file = `${file}.html`;
     if (!fs.existsSync(file)) { res.writeHead(404); return res.end("Not found"); }
     res.writeHead(200, { "Content-Type": TYPES[path.extname(file)] || "application/octet-stream" });
     res.end(fs.readFileSync(file));

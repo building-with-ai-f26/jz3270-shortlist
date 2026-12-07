@@ -36,3 +36,4 @@ data/
 
 # Supabase's browser library, copied in by scripts/build-site.js at build time
 site/vendor/
+site/livedemo.html
