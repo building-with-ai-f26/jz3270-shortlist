@@ -20,7 +20,7 @@ import { asServer, ok } from "./supabase.js";
 
 export const AI_ROLES_PER_DAY = 300;
 export const AI_ROLES_PER_CHECK = 150;
-// $20 for demo day (Tuesday, Dec 8; Jordan approved on Dec 7), so a room of classmates trying it at once is not
+// $20 for demo day (Tuesday, Dec 8; Jordan approved on Dec 6), so a room of classmates trying it at once is not
 // paused by the holds below (150 roles held at $0.002 is $0.30 a check while it runs). Put it back to 5 after.
 export const SITE_DAILY_USD = 20;
 export const RESERVE_USD_PER_ROLE = 0.002;
