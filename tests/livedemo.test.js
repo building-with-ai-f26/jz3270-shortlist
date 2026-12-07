@@ -17,6 +17,8 @@ test("the demo page is the real page, with the stand-in loading before app.js an
   assert.ok(at("/livedemo.js") > -1 && at("/livedemo.js") < at("/analytics.js") && at("/analytics.js") < at("/app.js"));
   assert.match(page, /<meta name="robots" content="noindex" \/>/);
   assert.match(page, /Live demo: a made-up resume/);
+  // The banner sits inside the header, so the body's three grid rows stay header, page and footer.
+  assert.ok(page.indexOf("<header>") < page.indexOf("demo-banner") && page.indexOf("demo-banner") < page.indexOf("</header>"));
   assert.match(page, /<title>Rolehop live demo<\/title>/);
   // No inline script: the security headers allow scripts from the site's own files only.
   assert.equal((page.match(/<script(?![^>]*\ssrc=)/g) || []).length, 0);
