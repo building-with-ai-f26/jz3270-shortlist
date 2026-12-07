@@ -14,6 +14,8 @@ window.rolehopAnalytics = (() => {
     check_run: ["ranked", "new_count", "scoring", "ai_scored", "ai_paused"],
     posting_opened: ["column"],
     people_link_opened: ["link_type"],
+    reach_out_opened: [],
+    note_copied: ["to"],
     role_saved: [],
     role_applied: [],
     role_passed: ["reason"],

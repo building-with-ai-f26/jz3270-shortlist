@@ -95,9 +95,13 @@ try {
   const stored = rows(await rest("GET", `/rest/v1/profiles?select=resume_ciphertext&user_id=eq.${a.id}`, { key: SECRET }))[0];
   check("the database holds only ciphertext", Boolean(stored?.resume_ciphertext?.startsWith("v1:")) && !/Rivera|supplier/i.test(stored.resume_ciphertext));
 
-  res = await site(a.token, "POST", "setup", { body: JSON.stringify({ roles: ["strategy", "supplyChain"], cities: ["newYork", "remote"], sectors: ["supplyChain", "ai", "consumer"], maxAgeDays: 14, school: "Example Business School", lookingFor: "Strategy and operations roles in New York or remote." }) });
+  res = await site(a.token, "POST", "setup", { body: JSON.stringify({ roles: ["strategy", "supplyChain"], cities: ["newYork", "remote"], sectors: ["supplyChain", "ai", "consumer"], maxAgeDays: 14, school: "Example Business School", pastCompanies: "Microsoft, Deloitte", lookingFor: "Strategy and operations roles in New York or remote." }) });
   const setup = await res.json();
   check("A saves choices", res.status === 200, `${setup.companies} companies`);
+  const pastBack = (await (await site(a.token, "GET", "setup")).json()).picked?.pastCompanies || [];
+  check("A's past companies come back as saved", JSON.stringify(pastBack) === '["Microsoft","Deloitte"]', pastBack.join(", "));
+  res = await site(a.token, "POST", "setup", { body: JSON.stringify({ sectors: ["ai"], pastCompanies: "x".repeat(201) }) });
+  check("past companies over 200 characters are refused", res.status === 400, `HTTP ${res.status}`);
 
   // While the first check runs, the page asks how far it has got; B asks too, and should see nothing of A's.
   let started = Date.now();
@@ -123,6 +127,10 @@ try {
     console.log(`      top 3: ${top}`);
   }
   check("every role links to a web page or nothing", (first.results || []).every((r) => r.url === "" || /^https:\/\//.test(r.url)));
+  check("every role has an Ex-Microsoft link for the Reach out panel, and at most 8 links",
+    (first.results || []).length > 0 && first.results.every((r) => r.people.length <= 8 && r.people.every((p) => p.url.startsWith("https://www.linkedin.com/")) &&
+      (/^(microsoft|deloitte)$/i.test(r.company) || r.people.some((p) => p.kind === "colleague" && p.label === "Ex-Microsoft"))),
+    `${first.results?.[0]?.people?.map((p) => p.label).join(", ")}`);
   const stages = [...new Set(seen.map((p) => p.stage))];
   const lastAI = seen.filter((p) => p.stage === "ai").at(-1);
   check("while it ran, A could read how far it had got", seen.length > 0 && seen.every((p) => ["details", "ai"].includes(p.stage) && p.total > 0 && p.done <= p.total),

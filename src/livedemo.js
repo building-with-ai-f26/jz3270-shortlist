@@ -4,6 +4,8 @@
 //   liveDemoPage(html)       turns site/index.html into site/livedemo.html (scripts/build-site.js, at every build)
 //   liveDemoBoard(exported)  turns a board exported from a signed-in browser into site/livedemo-board.json
 //                            (npm run build-livedemo), keeping only what the page shows and nothing about the account
+import { peopleLinks } from "./people.js";
+import { cleanPastCompanies } from "./setup.js";
 
 const SUPABASE_TAG = '<script src="/vendor/supabase.js" defer></script>';
 const BANNER = '<p class="demo-banner" style="margin:0;padding:9px 16px;background:var(--ink);color:#fff;font-size:14px;line-height:1.4;text-align:center">' +
@@ -45,7 +47,10 @@ export const LEFT_OUT_OF_DEMO = "Left out of the live demo to keep the board sho
 // saves it. Returns the demo board, or throws with what to fix. `weights` are the dials a visitor starts from.
 // `top` keeps only that many roles with the highest AI fits; the rest, scored or not, are counted under Filtered out
 // as LEFT_OUT_OF_DEMO, and the counts on the board follow, so found = passed + filtered out still holds.
-export function liveDemoBoard(exported, { weights, top } = {}) {
+// `school` and `pastCompanies` set the alumni and former colleague links. Every role's Reach out links are built
+// again with the current src/people.js (up to 8, as a hosted check keeps them), so a fix there reaches the demo
+// without a new export.
+export function liveDemoBoard(exported, { weights, top, school, pastCompanies } = {}) {
   const latest = exported?.check?.latest;
   const picked = exported?.setup?.picked;
   if (!latest?.results?.length) throw new Error("The export has no board. Run Check my list on rolehop.ai first, then export again.");
@@ -56,7 +61,9 @@ export function liveDemoBoard(exported, { weights, top } = {}) {
   if (waiting) throw new Error(`${waiting} role(s) on the board have no AI fit yet. Run Check my list again until every role has one, then export.`);
   const leftOut = latest.results.length - kept.length;
 
-  const results = kept.map((r) => pick(r, ROLE_FIELDS));
+  const schoolFor = (school ?? picked.school ?? "").trim();
+  const pastFor = cleanPastCompanies(pastCompanies ?? picked.pastCompanies ?? []);
+  const results = kept.map((r) => ({ ...pick(r, ROLE_FIELDS), people: peopleLinks(r, { networkSchools: schoolFor ? [schoolFor] : [], pastCompanies: pastFor }, { limit: 8 }) }));
   const summary = pick(latest.summary, SUMMARY_FIELDS);
   let droppedByReason = latest.droppedByReason || [];
   if (leftOut) {
@@ -66,7 +73,7 @@ export function liveDemoBoard(exported, { weights, top } = {}) {
   const board = {
     checkedAt: latest.summary?.runAt || null,
     resume: { fileName: "taylor-brooks-resume.md", uploadedAt: exported.me?.resumeUploadedAt || latest.summary?.runAt || null },
-    setup: { choices: exported.setup.choices, picked: { ...picked } },
+    setup: { choices: exported.setup.choices, picked: { ...picked, school: schoolFor, pastCompanies: pastFor } },
     board: { summary, results, droppedByReason },
     scoring: { weights: weights || exported.scoring?.weights || {}, context: exported.scoring?.context || null },
     watchlist: {

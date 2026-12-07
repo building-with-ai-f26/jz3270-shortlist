@@ -136,7 +136,7 @@ export async function checkProgress(user, { env = process.env, fetchImpl = fetch
 
 // Saved choices are written by /api/setup after validation, but they are checked again here, so damaged or
 // hand-made choices (huge word lists, wrong types) cannot slow every check or break it.
-const SHORT_LISTS = ["titleInclude", "titleExclude", "locations", "tracks", "networkSchools", "workdaySearch"];
+const SHORT_LISTS = ["titleInclude", "titleExclude", "locations", "tracks", "networkSchools", "pastCompanies", "workdaySearch"];
 export function checkPrefs(prefs) {
   const shortList = (v) => Array.isArray(v) && v.length <= 200 && v.every((x) => typeof x === "string" && x.length <= 100);
   const bad = SHORT_LISTS.some((k) => prefs[k] !== undefined && !shortList(prefs[k])) ||
@@ -447,7 +447,8 @@ async function check(user, { env, fetchImpl, now, clock, progress, wait }) {
         ageDays: k.ageDays, track: s.track || k.track, cohort: s.cohort || k.cohort, fit: s.fit, why: s.why, gap: s.gap,
         dealbreaker: s.dealbreaker, method, isNew: !lastRunAt || Date.parse(k.firstSeen) > Date.parse(lastRunAt)
       };
-      return { ...role, people: peopleLinks(role, prefs) };
+      // Up to 8 links: the card shows the first 5, and the Reach out panel shows them all.
+      return { ...role, people: peopleLinks(role, prefs, { limit: 8 }) };
     })
     .sort((a, b) => (a.method === b.method ? 0 : a.method === "ai" ? -1 : 1) || (b.fit ?? -1) - (a.fit ?? -1))
     .map((r) => (r.method === "ai" ? r : { ...r, fit: null, why: null, gap: null }));

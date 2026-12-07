@@ -15,7 +15,11 @@
   // Product analytics (site/analytics.js): counts and kinds only, never resume text, titles or choices.
   const track = (event, props) => window.rolehopAnalytics?.track(event, props);
   const fileType = (name) => (/\.pdf$/i.test(name) ? "pdf" : /\.docx$/i.test(name) ? "docx" : "text");
-  const linkType = (label) => (/alumni/i.test(label) ? "alumni" : /2nd-degree/i.test(label) ? "connections" : /recruit/i.test(label) ? "recruiters" : /MBAs/i.test(label) ? "mbas" : "team");
+  // Who a Reach out link finds (src/people.js gives each link a kind; boards from before Dec 7 have only labels).
+  const kindOf = (p) => p.kind || (/alumni/i.test(p.label) ? "alumni" : /^Ex-/.test(p.label) ? "colleague" : /2nd-degree/i.test(p.label) ? "network"
+    : /recruit/i.test(p.label) ? "recruiters" : /MBAs/i.test(p.label) ? "mbas" : "team");
+  // The link type PostHog has counted since Build 2 ("connections" for 2nd-degree).
+  const linkType = (p) => (kindOf(p) === "network" ? "connections" : kindOf(p));
   const SHOW_FIRST = 20;
 
   let toastTimer;
@@ -186,6 +190,7 @@
     const p = setup.picked;
     picks = { recruiting: p?.recruiting || "fulltime-2027", roles: new Set(p?.roles || []), cities: new Set(p?.cities || []), sectors: new Set(p?.sectors || []), every: Boolean(p?.everyCompany), age: p?.maxAgeDays || 14 };
     $("school").value = p?.school || "";
+    $("pastCompanies").value = (p?.pastCompanies || []).join(", ");
     $("lookingFor").value = p?.lookingFor || "";
     editing = false;
   }
@@ -356,11 +361,11 @@
     try {
       const body = {
         recruiting: picks.recruiting, roles: [...picks.roles], cities: [...picks.cities], sectors: [...picks.sectors], everyCompany: picks.every, maxAgeDays: picks.age,
-        school: $("school").value.trim(), lookingFor: $("lookingFor").value.trim()
+        school: $("school").value.trim(), pastCompanies: $("pastCompanies").value.trim(), lookingFor: $("lookingFor").value.trim()
       };
       const r = await api("/api/setup", { method: "POST", body });
       track("setup_saved", { roles_count: body.roles.length, cities_count: body.cities.length, sectors_count: body.sectors.length, first_time: !setup.picked, from: "advanced" });
-      setup.picked = { ...body, auto: null };
+      setup.picked = { ...body, pastCompanies: body.pastCompanies.split(",").map((c) => c.trim()).filter(Boolean).slice(0, 3), auto: null };
       editing = false;
       renderWants();
       updateGo();
@@ -517,8 +522,9 @@
     const column = r.cohort === GRAD ? "grad" : "open";
     const links = el("p", { className: "rlinks" },
       r.url ? el("a", { href: r.url, target: "_blank", rel: "noopener noreferrer", text: "Open posting ↗", onclick: () => track("posting_opened", { column }) }) : null,
-      people.length ? el("span", { text: "Reach out:" }) : null,
-      people.map((p) => el("a", { href: p.url, target: "_blank", rel: "noopener noreferrer", text: p.label, onclick: () => track("people_link_opened", { link_type: linkType(p.label) }) })));
+      people.length ? el("button", { type: "button", className: "reachbtn", text: "Reach out", "aria-haspopup": "dialog", onclick: () => openReachOut(r) }) : null,
+      // The card keeps its first 5 links; the Reach out panel shows them all.
+      people.slice(0, 5).map((p) => el("a", { href: p.url, target: "_blank", rel: "noopener noreferrer", text: p.label, onclick: () => track("people_link_opened", { link_type: linkType(p) }) })));
     const byAI = r.method === "ai";
     const tunedRole = byAI && r.parts?.length > 0;
     const shownScore = r.score ?? r.fit ?? 0;
@@ -539,6 +545,122 @@
         // A role passed on leaves the open board at once; Undo in "Passed on" brings it back.
         decisionSlot(r.id, (decision) => { if (decision === "passed" && view === "open") dropCard(card); })));
     return card;
+  }
+
+  // ---------- Reach out ----------
+  // One dialog for every role: the role again, every LinkedIn search for who to talk to (built by src/people.js when
+  // the check ran; Rolehop never fetches or stores anyone's name or profile), and a short note to copy. The note is
+  // made here from the person's own school and past companies, and is never saved or sent anywhere.
+  const NOTE_LIMIT = 200;
+  const REACH_GROUPS = [
+    ["Shared background", ["alumni", "colleague", "mbas"]],
+    ["The team and hiring", ["team", "recruiters"]],
+    ["Your network", ["network"]]
+  ];
+  const NOTE_TO = { alumni: "Alumni", colleague: "A former colleague", team: "Someone on the team", recruiter: "A recruiter" };
+  // "Deal Desk Analyst - Americas" reads better in a note as "Deal Desk Analyst".
+  const shortTitle = (t = "") => (t.split(/\s+[-\u2013|]\s+|\s*\(/)[0] || t).trim().slice(0, 70);
+
+  function linkHint(kind, label, company) {
+    return {
+      alumni: `People at ${company} who went to ${label.replace(/ alumni$/, "")}. A shared school is the easiest way in.`,
+      colleague: `People at ${company} who also worked at ${label.replace(/^Ex-/, "")}.`,
+      mbas: `People at ${company} with an MBA, who made the same move you are making.`,
+      team: `People on the team this role sits in.`,
+      recruiters: `The people who run hiring at ${company}. Best for questions about the process.`,
+      network: `People at ${company} your connections know, who could introduce you.`
+    }[kind] || "";
+  }
+
+  function draftNote(to, r, links) {
+    const school = (setup?.picked?.school || "").trim();
+    const past = (links.find((p) => kindOf(p) === "colleague")?.label || "").replace(/^Ex-/, "");
+    const me = school ? `an MBA student at ${school}` : "an MBA student";
+    const role = `the ${shortTitle(r.title)} role at ${r.company}`;
+    if (to === "alumni") return `Hi, I'm ${me} and saw you went there too. I'm interested in ${role}. Would you be open to a 15-minute chat about your path there?`;
+    if (to === "colleague") return `Hi, I'm ${me}, and I worked at ${past} too. I'm interested in ${role}. Would you be open to a 15-minute chat about your move there?`;
+    if (to === "recruiter") return `Hi, I'm ${me} and plan to apply for ${role}. Could I ask you a couple of quick questions about the process?`;
+    return `Hi, I'm ${me} and interested in ${role}. Would you be open to a 15-minute chat about the team and the work?`;
+  }
+
+  function openReachOut(r) {
+    const dialog = $("reachOut");
+    const links = (r.people || []).filter((p) => /^https:\/\//.test(p.url));
+    const has = (k) => links.some((p) => kindOf(p) === k);
+    const tos = Object.keys(NOTE_TO).filter((k) => (k === "alumni" ? has("alumni") : k === "colleague" ? has("colleague") : true));
+    let to = tos[0];
+    const note = el("textarea", { id: "reachNote", rows: "5", "aria-describedby": "reachCount" });
+    const count = el("p", { className: "reach-count", id: "reachCount" });
+    const copy = el("button", { type: "button", className: "btn solid", text: "Copy note" });
+    const counted = () => {
+      const n = note.value.length;
+      count.className = `reach-count${n > NOTE_LIMIT ? " over" : ""}`;
+      count.textContent = n > NOTE_LIMIT
+        ? `${n} of ${NOTE_LIMIT}: too long for a connection note on a free LinkedIn account. Fine for a message.`
+        : `${n} of ${NOTE_LIMIT}. LinkedIn allows ${NOTE_LIMIT} characters in a connection note on a free account.`;
+      copy.textContent = "Copy note";
+    };
+    const chips = el("div", { className: "chips", role: "group", "aria-label": "Who the note is for" });
+    const pickTo = (k) => {
+      to = k;
+      for (const b of chips.children) b.setAttribute("aria-pressed", String(b.dataset.to === k));
+      note.value = draftNote(k, r, links);
+      counted();
+    };
+    chips.append(...tos.map((k) => {
+      const b = el("button", { type: "button", className: "chip", "aria-pressed": "false", text: NOTE_TO[k], onclick: () => pickTo(k) });
+      b.dataset.to = k;
+      return b;
+    }));
+    note.addEventListener("input", counted);
+    copy.addEventListener("click", async () => {
+      // The clipboard API can be refused (some browsers, embedded views); the older copy command often still works.
+      let copied = false;
+      try {
+        await navigator.clipboard.writeText(note.value);
+        copied = true;
+      } catch {
+        note.select();
+        try { copied = document.execCommand("copy"); } catch { copied = false; }
+      }
+      copy.textContent = copied ? "Copied" : "Press Command+C or Ctrl+C";
+      track("note_copied", { to });
+    });
+
+    const t = tier(r);
+    const byAI = r.method === "ai";
+    const missing = !has("alumni") || !has("colleague");
+    // replaceChildren would print an empty group or a missing hint as "null", so those are taken out first.
+    $("reachBody").replaceChildren(...[
+      el("div", { className: "reach-role" },
+        byAI ? el("div", { className: `fit ${t}`, "aria-label": `AI fit ${r.fit ?? 0}` }, el("b", { text: String(r.score ?? r.fit ?? 0) }), el("small", { text: r.parts?.length ? "score" : "fit" }))
+          : el("div", { className: "fit waiting", "aria-label": "Not AI-scored yet" }, el("small", { text: "waiting" })),
+        el("div", {},
+          el("h3", { id: "reachTitle", text: r.title }),
+          el("p", { className: "meta" }, el("b", { text: r.company }), r.location ? el("span", { text: r.location }) : null, posted(r.ageDays) ? el("span", { text: posted(r.ageDays) }) : null),
+          byAI && r.why ? el("p", { className: "why", text: r.why }) : null,
+          r.url ? el("p", { className: "rlinks" }, el("a", { href: r.url, target: "_blank", rel: "noopener noreferrer", text: "Open posting ↗" })) : null)),
+      el("h4", { text: "Who to talk to" }),
+      ...REACH_GROUPS.map(([title, kinds]) => {
+        const group = links.filter((p) => kinds.includes(kindOf(p)));
+        return group.length ? el("div", { className: "reach-group" },
+          el("p", { className: "reach-sub", text: title }),
+          el("ul", { className: "reach-links" }, group.map((p) => el("li", {},
+            el("a", { href: p.url, target: "_blank", rel: "noopener noreferrer", text: `${p.label} ↗`, onclick: () => track("people_link_opened", { link_type: linkType(p) }) }),
+            el("small", { text: linkHint(kindOf(p), p.label, r.company) }))))) : null;
+      }),
+      missing ? el("p", { className: "fine", text: "Add your school and past companies under What you want, then check again, for alumni and former colleague links." }) : null,
+      el("p", { className: "fine", text: "Each link is a LinkedIn search that opens in your own signed-in LinkedIn. Rolehop never looks anyone up or keeps their names." }),
+      el("h4", { text: "Draft a note" }),
+      chips,
+      note,
+      count,
+      el("div", { className: "reach-end" }, copy, el("span", { className: "fine", text: "Add their first name after Hi. The note stays on this page; Rolehop never saves or sends it." }))
+    ].filter(Boolean));
+    pickTo(to);
+    if (!dialog.open) dialog.showModal();
+    $("reachBody").scrollTop = 0;
+    track("reach_out_opened");
   }
 
   // Takes a passed role off the board without redrawing it, so "Show all" and the scroll position stay. A tier
@@ -959,6 +1081,9 @@
     });
 
     $("tuneReset").addEventListener("click", resetDials);
+    // The Reach out panel closes with its Close button, Esc (the browser's own), or a click outside it.
+    $("reachClose").addEventListener("click", () => $("reachOut").close());
+    $("reachOut").addEventListener("click", (e) => { if (e.target === $("reachOut")) $("reachOut").close(); });
     $("signOut").addEventListener("click", async () => {
       await client.auth.signOut();
       say("Signed out.");

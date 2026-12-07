@@ -10,16 +10,32 @@ export function peopleCompanyName(company = "") {
   return company.replace(/\s+(university|campus|college|early career)$/i, "").trim();
 }
 
+// The first match wins, so the narrow teams come before the broad words (strategy, operations, finance, product)
+// that many titles share: "Product Manager, GTM Agents" is the product team, "Business Development Manager" is
+// partnerships and not real estate, and "Analyst, GTM FP&A" is finance.
 const TEAMS = [
   [/supply chain|sourcing|procurement|logistics|fulfillment/i, "supply chain"],
-  [/real estate|acquisitions|site selection|development manager|portfolio/i, "real estate"],
   [/deployment|forward deployed/i, "deployment strategist"],
-  [/strateg/i, "strategy"],
+  [/product manag/i, "product"],
+  [/investment bank|\bm&a\b|mergers|capital markets|leveraged finance|restructuring/i, "investment banking"],
+  [/investor relations/i, "investor relations"],
+  [/venture|private equity|growth equity|investing|\binvestor\b/i, "investing"],
+  [/corporate development|corp dev/i, "corporate development"],
+  [/fp&a|treasury/i, "finance"],
+  [/consult|advisory|transformation/i, "consulting"],
+  [/business development|partnerships?\b|alliances|partner manager/i, "partnerships"],
+  [/go-to-market|go to market|\bgtm\b|revenue operations|revops|sales strategy|sales operations|commercial strategy|monetization/i, "go-to-market"],
+  [/real estate|acquisitions|site selection|development manager|portfolio/i, "real estate"],
+  [/people (operations|strategy|partner)|hr business partner|\bhrbp\b|human resources|talent management|organizational development/i, "people operations"],
+  [/sustainab|\besg\b|climate|social impact|decarboni|energy transition/i, "sustainability"],
+  [/analytics|insights|business intelligence|pricing|data strategy/i, "analytics"],
+  [/marketing|brand manag/i, "marketing"],
+  [/general manag|business lead|entrepreneur in residence/i, "general management"],
+  [/strateg|chief of staff/i, "strategy"],
   [/operations|\bops\b/i, "operations"],
-  [/finance|fp&a|treasury/i, "finance"],
+  [/finance/i, "finance"],
   [/product/i, "product"],
-  [/rotation|leadership (development )?program/i, "rotational program"],
-  [/business development|partnerships/i, "partnerships"]
+  [/rotation|leadership (development )?program/i, "rotational program"]
 ];
 
 // "Columbia University" reads long on a link; the search itself still uses the full name.
@@ -38,19 +54,25 @@ export function searchUrl(keywords, network) {
   return `${SEARCH}?${q.toString()}`;
 }
 
-export function peopleLinks(posting, prefs = {}) {
+// Each link has a kind, so the hosted Reach out panel can group them and pick who a note is written to:
+// alumni, colleague (worked at one of the person's past companies), network (2nd-degree), recruiters, team, mbas.
+// `limit` keeps the first few: 5 for a card (the laptop app and the hosted board), more for the hosted panel.
+export function peopleLinks(posting, prefs = {}, { limit = 5 } = {}) {
   const company = peopleCompanyName(posting.company);
   if (!company) return [];
-  // No schools set means no alumni links, rather than guessing someone's school.
+  // No schools or past companies set means no alumni or former colleague links, rather than a guess.
   const schools = (prefs.networkSchools || []).slice(0, 2);
+  const past = (prefs.pastCompanies || []).filter((c) => c.toLowerCase() !== company.toLowerCase()).slice(0, 2);
   const isGrad = posting.cohort === "2027 grad";
   const team = teamFor(posting.title);
 
-  const links = schools.map((school) => ({ label: `${schoolLabel(school)} alumni`, url: searchUrl(`${school} ${company}`) }));
-  links.push({ label: "2nd-degree connections", url: searchUrl(company, ["S"]) });
-  links.push({ label: isGrad ? "University recruiters" : "Recruiters", url: searchUrl(`${company} ${isGrad ? "university recruiting" : "recruiter"}`) });
-  if (team) links.push({ label: `${team[0].toUpperCase()}${team.slice(1)} team`, url: searchUrl(`${company} ${team}`) });
+  const links = schools.map((school) => ({ kind: "alumni", label: `${schoolLabel(school)} alumni`, url: searchUrl(`${school} ${company}`) }));
+  // People whose profiles name both companies: mostly people at this company who once worked at the past one.
+  for (const p of past) links.push({ kind: "colleague", label: `Ex-${p}`, url: searchUrl(`${p} ${company}`) });
+  links.push({ kind: "network", label: "2nd-degree connections", url: searchUrl(company, ["S"]) });
+  links.push({ kind: "recruiters", label: isGrad ? "University recruiters" : "Recruiters", url: searchUrl(`${company} ${isGrad ? "university recruiting" : "recruiter"}`) });
+  if (team) links.push({ kind: "team", label: `${team[0].toUpperCase()}${team.slice(1)} team`, url: searchUrl(`${company} ${team}`) });
   // MBAs who joined the company are the next-best shared background, and keep every role at 4 or more links.
-  links.push({ label: "MBAs there", url: searchUrl(`${company} MBA`) });
-  return links.slice(0, 5);
+  links.push({ kind: "mbas", label: "MBAs there", url: searchUrl(`${company} MBA`) });
+  return links.slice(0, limit);
 }
