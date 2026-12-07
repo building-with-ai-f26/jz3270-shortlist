@@ -48,6 +48,17 @@ test("the demo board keeps only what the page shows", () => {
   assert.ok(!("costUsd" in board.board.summary), "the replay never shows the export's cost as its own");
 });
 
+test("a school on the demo board gives every role an alumni link, built with the current Reach out rules", () => {
+  const board = liveDemoBoard(sample(), { school: "NYU Stern" });
+  assert.equal(board.setup.picked.school, "NYU Stern");
+  for (const r of board.board.results) {
+    assert.equal(r.people[0].label, "NYU Stern alumni");
+    assert.ok(r.people.every((p) => p.url.startsWith("https://www.linkedin.com/search/results/people/")));
+  }
+  // Without one, the export's own school is kept, and an empty school gives no alumni link.
+  assert.ok(liveDemoBoard(sample()).board.results.every((r) => !r.people.some((p) => /alumni/.test(p.label))));
+});
+
 test("the demo board refuses roles without an AI fit, an email address, or a sign-in token", () => {
   const waiting = sample();
   waiting.check.latest.results[2].method = "keywords";
@@ -85,6 +96,7 @@ test("a short demo board keeps the highest AI fits and accounts for every other 
 test("the committed demo board is public-safe: every role AI-scored, no email address or token", () => {
   const board = JSON.parse(read("../site/livedemo-board.json"));
   assert.ok(board.board.results.length >= 1 && board.board.results.length <= 150);
+  assert.ok(board.board.results.every((r) => r.people.length >= 3 && r.people.every((p) => p.url.startsWith("https://www.linkedin.com/"))));
   assert.ok(board.board.results.every((r) => r.method === "ai" && typeof r.fit === "number"));
   assert.ok(board.setup.picked && board.setup.choices.roles.length);
   const text = JSON.stringify(board);

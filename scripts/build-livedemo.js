@@ -8,7 +8,8 @@
 //      sign-in token only to ask the site for this account's own board, and never prints it.
 //   3. npm run build-livedemo -- --from ~/Downloads/rolehop-livedemo-export.json
 //      Add `--top 10` to keep only the 10 highest AI fits; the rest are counted under Filtered out as "Left out of
-//      the live demo to keep the board short", so nothing disappears without a reason.
+//      the live demo to keep the board short", so nothing disappears without a reason. Add `--school "NYU Stern"`
+//      for alumni links on every role (the fictional resume's school would find nobody on LinkedIn).
 // The demo is public: the build keeps only what the page shows, starts the dials at zero, and refuses a board with
 // an email address or a sign-in token in it. Review the choices it prints before committing.
 import fs from "node:fs";
@@ -49,7 +50,10 @@ try {
   const t = process.argv.indexOf("--top");
   const top = t > -1 ? Number(process.argv[t + 1]) : null;
   if (t > -1 && !(Number.isInteger(top) && top > 0)) throw new Error("--top takes a whole number, like --top 10.");
-  board = liveDemoBoard(JSON.parse(fs.readFileSync(from, "utf8")), { weights: cleanWeights({}), top });
+  const sc = process.argv.indexOf("--school");
+  const school = sc > -1 ? String(process.argv[sc + 1] || "").trim() : undefined;
+  if (sc > -1 && !school) throw new Error('--school takes a name, like --school "NYU Stern".');
+  board = liveDemoBoard(JSON.parse(fs.readFileSync(from, "utf8")), { weights: cleanWeights({}), top, school });
 } catch (err) {
   console.error(`Could not build the live demo board: ${err.message}`);
   process.exit(1);

@@ -313,6 +313,12 @@ This repository is public. Never put resume content, keys, emails or anything fr
 - **Live (Dec 6, 9:56 pm):** Jordan merged it (#32, merge `6c84e39`); rolehop.ai showed the merge with AI on, and `check-secrets` was clean. He also raised the two OpenRouter keys' credit limits from $5 to $10 and from $10 to $20, since a key's own limit stops AI calls whatever the site's budget says.
 - **Open:** confirm the key at $20 is the one production uses (production's spend showed under "Dev Key" on Dec 5), and, if the limit is a total rather than a daily one, that enough of it is left. Lower `SITE_DAILY_USD` back to 5 on Dec 9. The untrack commit for `site/livedemo.html` from `site/livedemo-banner` never reached `main` (#30 merged before it), so it rides on `docs/demo-day-live`.
 
+### Dec 6: Reach out, small fixes first (branch `cloud/reach-out-fixes`)
+- **What Jordan asked:** whether the coffee chat side (the LinkedIn Reach out links) could grow, since he sees it as a differentiator next to TrueFit, which he sees as a complement. Then: the two small fixes now, and after them coffee chats in the tracker, former colleagues, and a short note, in "a nice little popup" that shows the role again, a note to draft and the links to who to speak to, without muddying the board.
+- **What went in:** team links for every kind of role, narrow teams before broad words, and the live demo rebuilt with NYU Stern alumni links (`--school` on `npm run build-livedemo`, which also rebuilds every role's links with the current rules, so no new export is needed).
+- **The line that stays:** Rolehop never fetches, guesses or stores anyone's name or profile from LinkedIn (AGENTS.md rule 10; LinkedIn's terms forbid automated collection). Every Reach out link is a search the person opens while signed in.
+- **Open:** the one outside session on Dec 6 opened no Reach out link, so `people_link_opened` in PostHog is the measure of whether the panel gets used. On a borrowed computer LinkedIn is signed out, so clicking a Reach out link in the demo lands on LinkedIn's sign-in page.
+
 ## Open questions
 
 - **Vercel and Supabase design:** how checks that take minutes run in the cloud (background jobs rather than a single web request). Sign-in, row level security, resume encryption and the AI caps are decided.

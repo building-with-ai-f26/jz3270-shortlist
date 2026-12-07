@@ -10,16 +10,32 @@ export function peopleCompanyName(company = "") {
   return company.replace(/\s+(university|campus|college|early career)$/i, "").trim();
 }
 
+// The first match wins, so the narrow teams come before the broad words (strategy, operations, finance, product)
+// that many titles share: "Product Manager, GTM Agents" is the product team, "Business Development Manager" is
+// partnerships and not real estate, and "Analyst, GTM FP&A" is finance.
 const TEAMS = [
   [/supply chain|sourcing|procurement|logistics|fulfillment/i, "supply chain"],
-  [/real estate|acquisitions|site selection|development manager|portfolio/i, "real estate"],
   [/deployment|forward deployed/i, "deployment strategist"],
-  [/strateg/i, "strategy"],
+  [/product manag/i, "product"],
+  [/investment bank|\bm&a\b|mergers|capital markets|leveraged finance|restructuring/i, "investment banking"],
+  [/investor relations/i, "investor relations"],
+  [/venture|private equity|growth equity|investing|\binvestor\b/i, "investing"],
+  [/corporate development|corp dev/i, "corporate development"],
+  [/fp&a|treasury/i, "finance"],
+  [/consult|advisory|transformation/i, "consulting"],
+  [/business development|partnerships?\b|alliances|partner manager/i, "partnerships"],
+  [/go-to-market|go to market|\bgtm\b|revenue operations|revops|sales strategy|sales operations|commercial strategy|monetization/i, "go-to-market"],
+  [/real estate|acquisitions|site selection|development manager|portfolio/i, "real estate"],
+  [/people (operations|strategy|partner)|hr business partner|\bhrbp\b|human resources|talent management|organizational development/i, "people operations"],
+  [/sustainab|\besg\b|climate|social impact|decarboni|energy transition/i, "sustainability"],
+  [/analytics|insights|business intelligence|pricing|data strategy/i, "analytics"],
+  [/marketing|brand manag/i, "marketing"],
+  [/general manag|business lead|entrepreneur in residence/i, "general management"],
+  [/strateg|chief of staff/i, "strategy"],
   [/operations|\bops\b/i, "operations"],
-  [/finance|fp&a|treasury/i, "finance"],
+  [/finance/i, "finance"],
   [/product/i, "product"],
-  [/rotation|leadership (development )?program/i, "rotational program"],
-  [/business development|partnerships/i, "partnerships"]
+  [/rotation|leadership (development )?program/i, "rotational program"]
 ];
 
 // "Columbia University" reads long on a link; the search itself still uses the full name.

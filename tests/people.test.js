@@ -20,6 +20,33 @@ test("teamFor maps titles to a team to search", () => {
   assert.equal(teamFor("Software Engineer"), null);
 });
 
+test("every kind of role finds its own team, and the narrow team wins over a shared word", () => {
+  const cases = {
+    "Investment Banking Associate": "investment banking",
+    "Capital Markets Specialist I": "investment banking",
+    "Venture Associate": "investing",
+    "Private Equity Associate": "investing",
+    "Investor Relations Manager": "investor relations",
+    "Corporate Development Manager": "corporate development",
+    "Strategy Consultant": "consulting",
+    "Business Development Manager": "partnerships",
+    "Strategic Partnerships Lead": "partnerships",
+    "Revenue Operations Manager": "go-to-market",
+    "Product Manager, GTM Agents": "product",
+    "Analyst, GTM FP&A": "finance",
+    "Senior Analyst, Product Analytics": "analytics",
+    "Product Marketing Manager": "marketing",
+    "General Manager, New Markets": "general management",
+    "Sustainability Strategy Lead": "sustainability",
+    "People Operations Partner": "people operations",
+    "Chief of Staff to the CEO": "strategy",
+    "Business Operations Associate": "operations"
+  };
+  for (const [title, team] of Object.entries(cases)) assert.equal(teamFor(title), team, title);
+  const banking = peopleLinks({ company: "Moelis", title: "Investment Banking Associate", cohort: "Open now" }, {});
+  assert.ok(banking.some((l) => l.label === "Investment banking team" && /Moelis\+investment\+banking/.test(l.url)));
+});
+
 test("search links are LinkedIn people searches and nothing else", () => {
   const url = new URL(searchUrl("NYU Stern Prologis"));
   assert.equal(url.origin + url.pathname, "https://www.linkedin.com/search/results/people/");
