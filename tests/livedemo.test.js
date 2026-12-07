@@ -5,7 +5,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import vm from "node:vm";
-import { liveDemoPage, liveDemoBoard } from "../src/livedemo.js";
+import { liveDemoPage, liveDemoBoard, LEFT_OUT_OF_DEMO } from "../src/livedemo.js";
 
 const read = (p) => fs.readFileSync(new URL(p, import.meta.url), "utf8");
 const sample = () => JSON.parse(read("../fixtures/livedemo-export.sample.json"));
@@ -57,6 +57,27 @@ test("the demo board refuses roles without an AI fit, an email address, or a sig
   token.check.latest.results[0].why = `eyJ${"a".repeat(30)}`;
   assert.throws(() => liveDemoBoard(token), /token/);
   assert.throws(() => liveDemoBoard({ setup: {}, check: { latest: null } }), /no board/);
+});
+
+test("a short demo board keeps the highest AI fits and accounts for every other role under Filtered out", () => {
+  const exported = sample();
+  const latest = exported.check.latest;
+  latest.results[7].method = "keywords";
+  latest.results[7].fit = null;
+  const filteredBefore = latest.droppedByReason.reduce((n, d) => n + d.count, 0);
+  const board = liveDemoBoard(exported, { top: 5 });
+  const { summary, results, droppedByReason } = board.board;
+  assert.deepEqual(results.map((r) => r.fit), [78, 74, 69, 63, 58]);
+  assert.equal(summary.passedFilter, 5);
+  assert.equal(summary.aiScored, 5);
+  assert.equal(summary.gradCount, 2);
+  const cut = droppedByReason.find((d) => d.reason === LEFT_OUT_OF_DEMO);
+  assert.equal(cut.count, 3, "two AI-scored roles and one still waiting");
+  assert.equal(droppedByReason.reduce((n, d) => n + d.count, 0), filteredBefore + 3);
+  assert.deepEqual(droppedByReason.map((d) => d.count), [...droppedByReason.map((d) => d.count)].sort((a, b) => b - a));
+  // A waiting role on the board itself is still refused, and a board already short enough is left alone.
+  assert.throws(() => liveDemoBoard(exported, { top: 8 }), /no AI fit yet/);
+  assert.ok(!liveDemoBoard(sample(), { top: 20 }).board.droppedByReason.some((d) => d.reason === LEFT_OUT_OF_DEMO));
 });
 
 test("the committed demo board is public-safe: every role AI-scored, no email address or token", () => {

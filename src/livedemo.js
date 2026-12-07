@@ -35,22 +35,37 @@ const SUMMARY_FIELDS = ["runAt", "method", "model", "companies", "everyCompany",
 const pick = (obj, keys) => Object.fromEntries(keys.filter((k) => obj?.[k] !== undefined).map((k) => [k, obj[k]]));
 const EMAIL = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/;
 
+// The line under Filtered out for the roles a short demo board leaves out, so every role that passed is still
+// accounted for with a reason.
+export const LEFT_OUT_OF_DEMO = "Left out of the live demo to keep the board short";
+
 // exported: { me, setup, check: { latest }, scoring, watchlist } as the console snippet in scripts/build-livedemo.js
 // saves it. Returns the demo board, or throws with what to fix. `weights` are the dials a visitor starts from.
-export function liveDemoBoard(exported, { weights } = {}) {
+// `top` keeps only that many roles with the highest AI fits; the rest, scored or not, are counted under Filtered out
+// as LEFT_OUT_OF_DEMO, and the counts on the board follow, so found = passed + filtered out still holds.
+export function liveDemoBoard(exported, { weights, top } = {}) {
   const latest = exported?.check?.latest;
   const picked = exported?.setup?.picked;
   if (!latest?.results?.length) throw new Error("The export has no board. Run Check my list on rolehop.ai first, then export again.");
   if (!picked || !exported.setup.choices) throw new Error("The export has no saved choices.");
-  const waiting = latest.results.filter((r) => r.method !== "ai").length;
+  const byFit = [...latest.results].sort((a, b) => (a.method === "ai" ? 0 : 1) - (b.method === "ai" ? 0 : 1) || (b.fit ?? -1) - (a.fit ?? -1));
+  const kept = top ? byFit.slice(0, top) : latest.results;
+  const waiting = kept.filter((r) => r.method !== "ai").length;
   if (waiting) throw new Error(`${waiting} role(s) on the board have no AI fit yet. Run Check my list again until every role has one, then export.`);
+  const leftOut = latest.results.length - kept.length;
 
-  const results = latest.results.map((r) => pick(r, ROLE_FIELDS));
+  const results = kept.map((r) => pick(r, ROLE_FIELDS));
+  const summary = pick(latest.summary, SUMMARY_FIELDS);
+  let droppedByReason = latest.droppedByReason || [];
+  if (leftOut) {
+    Object.assign(summary, { passedFilter: results.length, scored: results.length, aiScored: results.length, gradCount: results.filter((r) => r.cohort === "2027 grad").length });
+    droppedByReason = [...droppedByReason, { reason: LEFT_OUT_OF_DEMO, count: leftOut }].sort((a, b) => b.count - a.count);
+  }
   const board = {
     checkedAt: latest.summary?.runAt || null,
     resume: { fileName: "taylor-brooks-resume.md", uploadedAt: exported.me?.resumeUploadedAt || latest.summary?.runAt || null },
     setup: { choices: exported.setup.choices, picked: { ...picked } },
-    board: { summary: pick(latest.summary, SUMMARY_FIELDS), results, droppedByReason: latest.droppedByReason || [] },
+    board: { summary, results, droppedByReason },
     scoring: { weights: weights || exported.scoring?.weights || {}, context: exported.scoring?.context || null },
     watchlist: {
       companies: (exported.watchlist?.companies || []).map((c, i) => ({ ...pick(c, ["company", "ats", "system", "board", "addedAt"]), id: i + 1 })),

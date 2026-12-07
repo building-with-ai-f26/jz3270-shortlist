@@ -1,0 +1,872 @@
+{
+ "checkedAt": "2026-12-07T02:26:05.331Z",
+ "resume": {
+  "fileName": "taylor-brooks-resume.md",
+  "uploadedAt": "2026-12-06T19:42:12.463+00:00"
+ },
+ "setup": {
+  "choices": {
+   "roles": [
+    {
+     "key": "strategy",
+     "label": "Strategy and operations"
+    },
+    {
+     "key": "product",
+     "label": "Product management"
+    },
+    {
+     "key": "finance",
+     "label": "Finance and corporate development"
+    },
+    {
+     "key": "banking",
+     "label": "Banking and capital markets"
+    },
+    {
+     "key": "investing",
+     "label": "Venture capital and investing"
+    },
+    {
+     "key": "consulting",
+     "label": "Consulting"
+    },
+    {
+     "key": "bizDev",
+     "label": "Business development and partnerships"
+    },
+    {
+     "key": "goToMarket",
+     "label": "Go-to-market and revenue strategy"
+    },
+    {
+     "key": "marketing",
+     "label": "Marketing"
+    },
+    {
+     "key": "analytics",
+     "label": "Analytics and insights"
+    },
+    {
+     "key": "generalManagement",
+     "label": "General management"
+    },
+    {
+     "key": "supplyChain",
+     "label": "Supply chain"
+    },
+    {
+     "key": "realEstate",
+     "label": "Real estate"
+    },
+    {
+     "key": "sustainability",
+     "label": "Sustainability and impact"
+    },
+    {
+     "key": "people",
+     "label": "People and HR strategy"
+    },
+    {
+     "key": "programs",
+     "label": "Rotational and leadership programs"
+    }
+   ],
+   "cities": [
+    {
+     "key": "newYork",
+     "label": "New York"
+    },
+    {
+     "key": "bayArea",
+     "label": "San Francisco Bay Area"
+    },
+    {
+     "key": "losAngeles",
+     "label": "Los Angeles"
+    },
+    {
+     "key": "boston",
+     "label": "Boston"
+    },
+    {
+     "key": "chicago",
+     "label": "Chicago"
+    },
+    {
+     "key": "seattle",
+     "label": "Seattle"
+    },
+    {
+     "key": "dc",
+     "label": "Washington, DC"
+    },
+    {
+     "key": "austin",
+     "label": "Austin"
+    },
+    {
+     "key": "dallas",
+     "label": "Dallas"
+    },
+    {
+     "key": "atlanta",
+     "label": "Atlanta"
+    },
+    {
+     "key": "denver",
+     "label": "Denver"
+    },
+    {
+     "key": "miami",
+     "label": "Miami"
+    },
+    {
+     "key": "remote",
+     "label": "Remote"
+    }
+   ],
+   "ages": [
+    7,
+    14,
+    30
+   ],
+   "recruiting": [
+    {
+     "key": "fulltime-2027",
+     "label": "A full-time role after graduating in 2027"
+    },
+    {
+     "key": "internship-2027",
+     "label": "A summer 2027 internship (first-years)"
+    }
+   ],
+   "sectors": [
+    {
+     "key": "ai",
+     "label": "AI and software",
+     "companies": 60
+    },
+    {
+     "key": "hardtech",
+     "label": "Aerospace, defense and hard tech",
+     "companies": 45
+    },
+    {
+     "key": "climate",
+     "label": "Energy and climate",
+     "companies": 21
+    },
+    {
+     "key": "supplyChain",
+     "label": "Supply chain and logistics",
+     "companies": 14
+    },
+    {
+     "key": "fintech",
+     "label": "Fintech and financial services",
+     "companies": 28
+    },
+    {
+     "key": "banking",
+     "label": "Banking and investing",
+     "companies": 29
+    },
+    {
+     "key": "consulting",
+     "label": "Consulting",
+     "companies": 7
+    },
+    {
+     "key": "consumer",
+     "label": "Consumer and marketplaces",
+     "companies": 38
+    },
+    {
+     "key": "consumerGoods",
+     "label": "Consumer goods and retail",
+     "companies": 20
+    },
+    {
+     "key": "media",
+     "label": "Media, sports and entertainment",
+     "companies": 28
+    },
+    {
+     "key": "health",
+     "label": "Health",
+     "companies": 11
+    },
+    {
+     "key": "realEstate",
+     "label": "Real estate and proptech",
+     "companies": 21
+    }
+   ],
+   "everyCompanies": 10032
+  },
+  "picked": {
+   "recruiting": "fulltime-2027",
+   "roles": [
+    "product"
+   ],
+   "cities": [
+    "newYork"
+   ],
+   "sectors": [
+    "hardtech",
+    "ai",
+    "climate"
+   ],
+   "everyCompany": false,
+   "maxAgeDays": 7,
+   "school": "",
+   "lookingFor": "",
+   "auto": null
+  }
+ },
+ "board": {
+  "summary": {
+   "runAt": "2026-12-07T02:26:05.331Z",
+   "method": "ai",
+   "model": "anthropic/claude-haiku-5.5",
+   "companies": 126,
+   "everyCompany": false,
+   "ownCompanies": 1,
+   "found": 14610,
+   "passedFilter": 10,
+   "scored": 10,
+   "aiScored": 10,
+   "gradCount": 0,
+   "columns": [
+    {
+     "note": "New grad, campus, MBA 2027 and rotational programs.",
+     "title": "2027 and new grad"
+    },
+    {
+     "note": "Other full-time roles that passed your filters.",
+     "title": "Full-time, open now"
+    }
+   ],
+   "maxAgeDays": 7
+  },
+  "results": [
+   {
+    "id": "greenhouse:anthropic:5497327008",
+    "title": "Product Manager, GTM Agents",
+    "company": "Anthropic",
+    "location": "New York City, NY; San Francisco, CA; Seattle, WA",
+    "url": "https://job-boards.greenhouse.io/anthropic/jobs/5497327008",
+    "postedAt": "2026-12-01T23:01:30+00:00",
+    "ageDays": 5,
+    "track": "Full-time",
+    "cohort": "Open now",
+    "fit": 55,
+    "why": "Your launch of meeting recaps, which you led with a 14-person engineering and design team to 30 million monthly users, matches the 0-to-1 product ownership this role requires.",
+    "gap": "Your profile shows no work building products on LLMs or agents, and about six years of PM experience falls short of the preferred 8+ years.",
+    "dealbreaker": null,
+    "method": "ai",
+    "people": [
+     {
+      "url": "https://www.linkedin.com/search/results/people/?keywords=Anthropic&origin=FACETED_SEARCH&network=%5B%22S%22%5D",
+      "label": "2nd-degree connections"
+     },
+     {
+      "url": "https://www.linkedin.com/search/results/people/?keywords=Anthropic+recruiter&origin=GLOBAL_SEARCH_HEADER",
+      "label": "Recruiters"
+     },
+     {
+      "url": "https://www.linkedin.com/search/results/people/?keywords=Anthropic+product&origin=GLOBAL_SEARCH_HEADER",
+      "label": "Product team"
+     },
+     {
+      "url": "https://www.linkedin.com/search/results/people/?keywords=Anthropic+MBA&origin=GLOBAL_SEARCH_HEADER",
+      "label": "MBAs there"
+     }
+    ]
+   },
+   {
+    "id": "greenhouse:datadog:8438412",
+    "title": "Product Manager II, Open Telemetry",
+    "company": "Datadog",
+    "location": "New York, New York, USA",
+    "url": "https://careers.datadoghq.com/detail/8438412/?gh_jid=8438412",
+    "postedAt": "2026-12-02T17:48:35+00:00",
+    "ageDays": 4,
+    "track": "Full-time",
+    "cohort": "Open now",
+    "fit": 55,
+    "why": "Your Microsoft Product Manager II role (2021 to 2025) included owning the roadmap for an admin analytics dashboard used by 40,000 IT teams, which maps to the posting's ownership of DDOT deployment and onboarding for enterprise customers.",
+    "gap": "Your profile shows no observability, infrastructure, or developer-platform work and no experience with collectors or Kubernetes deployments, and it does not say when you could start given your MBA runs through 2027.",
+    "dealbreaker": null,
+    "method": "ai",
+    "people": [
+     {
+      "url": "https://www.linkedin.com/search/results/people/?keywords=Datadog&origin=FACETED_SEARCH&network=%5B%22S%22%5D",
+      "label": "2nd-degree connections"
+     },
+     {
+      "url": "https://www.linkedin.com/search/results/people/?keywords=Datadog+recruiter&origin=GLOBAL_SEARCH_HEADER",
+      "label": "Recruiters"
+     },
+     {
+      "url": "https://www.linkedin.com/search/results/people/?keywords=Datadog+product&origin=GLOBAL_SEARCH_HEADER",
+      "label": "Product team"
+     },
+     {
+      "url": "https://www.linkedin.com/search/results/people/?keywords=Datadog+MBA&origin=GLOBAL_SEARCH_HEADER",
+      "label": "MBAs there"
+     }
+    ]
+   },
+   {
+    "id": "ashby:decagon:04ecd31d-338c-443a-8937-4ce371e5fa55",
+    "title": "Agent Product Manager",
+    "company": "Decagon",
+    "location": "New York City",
+    "url": "https://jobs.ashbyhq.com/decagon/04ecd31d-338c-443a-8937-4ce371e5fa55",
+    "postedAt": "2026-12-04T16:53:09.67+00:00",
+    "ageDays": 2,
+    "track": "Full-time",
+    "cohort": "Open now",
+    "fit": 55,
+    "why": "Your Microsoft PM II role, where you led a 14-person team to launch meeting recaps to 30 million monthly users and wrote quarterly business reviews for the general manager, matches the posting's call for owning enterprise outcomes and earning executive trust.",
+    "gap": "Your profile shows no AI agent, conversational AI, or customer-facing deployment work, and the posting centers on building production agents for Fortune 500 C-suites.",
+    "dealbreaker": null,
+    "method": "ai",
+    "people": [
+     {
+      "url": "https://www.linkedin.com/search/results/people/?keywords=Decagon&origin=FACETED_SEARCH&network=%5B%22S%22%5D",
+      "label": "2nd-degree connections"
+     },
+     {
+      "url": "https://www.linkedin.com/search/results/people/?keywords=Decagon+recruiter&origin=GLOBAL_SEARCH_HEADER",
+      "label": "Recruiters"
+     },
+     {
+      "url": "https://www.linkedin.com/search/results/people/?keywords=Decagon+product&origin=GLOBAL_SEARCH_HEADER",
+      "label": "Product team"
+     },
+     {
+      "url": "https://www.linkedin.com/search/results/people/?keywords=Decagon+MBA&origin=GLOBAL_SEARCH_HEADER",
+      "label": "MBAs there"
+     }
+    ]
+   },
+   {
+    "id": "greenhouse:attentive:4516928009",
+    "title": "Analyst, GTM FP&A",
+    "company": "Attentive",
+    "location": "New York, NY (Hybrid)",
+    "url": "https://job-boards.greenhouse.io/attentive/jobs/4516928009",
+    "postedAt": "2026-12-04T17:48:20+00:00",
+    "ageDays": 2,
+    "track": "Full-time",
+    "cohort": "Open now",
+    "fit": 45,
+    "why": "Your Microsoft work building a SQL and Power BI pipeline that replaced a weekly manual report for 12 product teams matches the posting's duty to improve and automate recurring reporting and planning workflows.",
+    "gap": "The profile shows no FP&A work, such as owning headcount or opex models, forecasting, or Excel and Google Sheets financial modeling; your experience is product management rather than finance.",
+    "dealbreaker": null,
+    "method": "ai",
+    "people": [
+     {
+      "url": "https://www.linkedin.com/search/results/people/?keywords=Attentive&origin=FACETED_SEARCH&network=%5B%22S%22%5D",
+      "label": "2nd-degree connections"
+     },
+     {
+      "url": "https://www.linkedin.com/search/results/people/?keywords=Attentive+recruiter&origin=GLOBAL_SEARCH_HEADER",
+      "label": "Recruiters"
+     },
+     {
+      "url": "https://www.linkedin.com/search/results/people/?keywords=Attentive+finance&origin=GLOBAL_SEARCH_HEADER",
+      "label": "Finance team"
+     },
+     {
+      "url": "https://www.linkedin.com/search/results/people/?keywords=Attentive+MBA&origin=GLOBAL_SEARCH_HEADER",
+      "label": "MBAs there"
+     }
+    ]
+   },
+   {
+    "id": "ashby:hex:974dd244-24f8-4b1a-b799-2c7d93e33bc6",
+    "title": "Product Manager, Agent Product",
+    "company": "Hex",
+    "location": "San Francisco, New York (Remote)",
+    "url": "https://jobs.ashbyhq.com/hex/974dd244-24f8-4b1a-b799-2c7d93e33bc6",
+    "postedAt": "2026-12-03T21:58:26.674+00:00",
+    "ageDays": 3,
+    "track": "Full-time",
+    "cohort": "Open now",
+    "fit": 45,
+    "why": "Your Microsoft work leading a 14-person team to launch meeting recaps to 30 million monthly users matches the posting's duty to own product delivery end-to-end, including launches and adoption.",
+    "gap": "Your profile shows no work on agentic, AI research, or developer-tools products; your PM experience is in collaboration and admin analytics software.",
+    "dealbreaker": null,
+    "method": "ai",
+    "people": [
+     {
+      "url": "https://www.linkedin.com/search/results/people/?keywords=Hex&origin=FACETED_SEARCH&network=%5B%22S%22%5D",
+      "label": "2nd-degree connections"
+     },
+     {
+      "url": "https://www.linkedin.com/search/results/people/?keywords=Hex+recruiter&origin=GLOBAL_SEARCH_HEADER",
+      "label": "Recruiters"
+     },
+     {
+      "url": "https://www.linkedin.com/search/results/people/?keywords=Hex+product&origin=GLOBAL_SEARCH_HEADER",
+      "label": "Product team"
+     },
+     {
+      "url": "https://www.linkedin.com/search/results/people/?keywords=Hex+MBA&origin=GLOBAL_SEARCH_HEADER",
+      "label": "MBAs there"
+     }
+    ]
+   },
+   {
+    "id": "greenhouse:spacex:8967220002",
+    "title": "Deal Desk Analyst - Americas ",
+    "company": "SpaceX",
+    "location": "New York City, NY",
+    "url": "https://boards.greenhouse.io/spacex/jobs/8967220002?gh_jid=8967220002",
+    "postedAt": "2026-12-01T17:49:22+00:00",
+    "ageDays": 5,
+    "track": "Full-time",
+    "cohort": "Open now",
+    "fit": 35,
+    "why": "You ran 25 pricing and packaging experiments with finance and sales at Microsoft, and a new bundle lifted enterprise upgrades by 11%, which overlaps with the posting's pricing and deal-structuring duties.",
+    "gap": "Your work is product management rather than deal desk, consulting, or commercial strategy, and your profile shows no direct $1M+ ACV deal experience or high-volume deal cycles.",
+    "dealbreaker": null,
+    "method": "ai",
+    "people": [
+     {
+      "url": "https://www.linkedin.com/search/results/people/?keywords=SpaceX&origin=FACETED_SEARCH&network=%5B%22S%22%5D",
+      "label": "2nd-degree connections"
+     },
+     {
+      "url": "https://www.linkedin.com/search/results/people/?keywords=SpaceX+recruiter&origin=GLOBAL_SEARCH_HEADER",
+      "label": "Recruiters"
+     },
+     {
+      "url": "https://www.linkedin.com/search/results/people/?keywords=SpaceX+MBA&origin=GLOBAL_SEARCH_HEADER",
+      "label": "MBAs there"
+     }
+    ]
+   },
+   {
+    "id": "greenhouse:coreweave:4730531006",
+    "title": "Senior Product Manager, Billing Platform",
+    "company": "CoreWeave",
+    "location": "New York, NY, Sunnyvale, CA, Bellevue, WA",
+    "url": "https://coreweave.com/careers/job?4730531006&board=coreweave&gh_jid=4730531006",
+    "postedAt": "2026-11-30T17:25:38+00:00",
+    "ageDays": 6,
+    "track": "Full-time",
+    "cohort": "Open now",
+    "fit": 22,
+    "why": "Your SQL and Power BI pipeline that replaced a weekly manual report for 12 product teams, and your pricing experiments with finance and sales, partly match the posting's hands-on data work and its pricing and packaging collaboration.",
+    "gap": "Your profile shows no ownership of a billing, metering, or invoicing system, and no cloud or infrastructure product work, both of which this senior role requires.",
+    "dealbreaker": "Owned a billing, metering, payments, or revenue system for a usage-based product",
+    "method": "ai",
+    "people": [
+     {
+      "url": "https://www.linkedin.com/search/results/people/?keywords=CoreWeave&origin=FACETED_SEARCH&network=%5B%22S%22%5D",
+      "label": "2nd-degree connections"
+     },
+     {
+      "url": "https://www.linkedin.com/search/results/people/?keywords=CoreWeave+recruiter&origin=GLOBAL_SEARCH_HEADER",
+      "label": "Recruiters"
+     },
+     {
+      "url": "https://www.linkedin.com/search/results/people/?keywords=CoreWeave+product&origin=GLOBAL_SEARCH_HEADER",
+      "label": "Product team"
+     },
+     {
+      "url": "https://www.linkedin.com/search/results/people/?keywords=CoreWeave+MBA&origin=GLOBAL_SEARCH_HEADER",
+      "label": "MBAs there"
+     }
+    ]
+   },
+   {
+    "id": "ashby:hex:0b305b41-f094-4a97-9bbd-7e793227de89",
+    "title": "Product Manager, Agent Governance ",
+    "company": "Hex",
+    "location": "San Francisco, New York (Remote)",
+    "url": "https://jobs.ashbyhq.com/hex/0b305b41-f094-4a97-9bbd-7e793227de89",
+    "postedAt": "2026-12-03T21:58:00.827+00:00",
+    "ageDays": 3,
+    "track": "Full-time",
+    "cohort": "Open now",
+    "fit": 20,
+    "why": "Your Microsoft admin analytics dashboard work for 40,000 IT teams, with onboarding and alerts that tripled weekly active admins, touches the enterprise admin side of the posting's product-ownership duties.",
+    "gap": "Your profile shows about six years of product work (2019 to 2025), short of the 7+ years required, and it does not show agent identity, access control, or data governance experience.",
+    "dealbreaker": "7+ years of hands-on experience in product management, software engineering, or solutions/sales engineering",
+    "method": "ai",
+    "people": [
+     {
+      "url": "https://www.linkedin.com/search/results/people/?keywords=Hex&origin=FACETED_SEARCH&network=%5B%22S%22%5D",
+      "label": "2nd-degree connections"
+     },
+     {
+      "url": "https://www.linkedin.com/search/results/people/?keywords=Hex+recruiter&origin=GLOBAL_SEARCH_HEADER",
+      "label": "Recruiters"
+     },
+     {
+      "url": "https://www.linkedin.com/search/results/people/?keywords=Hex+product&origin=GLOBAL_SEARCH_HEADER",
+      "label": "Product team"
+     },
+     {
+      "url": "https://www.linkedin.com/search/results/people/?keywords=Hex+MBA&origin=GLOBAL_SEARCH_HEADER",
+      "label": "MBAs there"
+     }
+    ]
+   },
+   {
+    "id": "greenhouse:anthropic:5503213008",
+    "title": "Safeguards Enforcement Analyst, Elections",
+    "company": "Anthropic",
+    "location": "Boston, MA; New York City, NY; San Francisco, CA; Seattle, WA; Washington, DC",
+    "url": "https://job-boards.greenhouse.io/anthropic/jobs/5503213008",
+    "postedAt": "2026-12-05T01:03:24+00:00",
+    "ageDays": 2,
+    "track": "Full-time",
+    "cohort": "Open now",
+    "fit": 15,
+    "why": "Your SQL and Power BI pipeline that replaced a weekly manual report for 12 product teams matches the posting's need for SQL-based analysis of large datasets.",
+    "gap": "You have no trust & safety, policy enforcement, threat intelligence, or election integrity experience, and the role requires standing up enforcement or content review workflows.",
+    "dealbreaker": "Trust & safety, policy enforcement, or threat intelligence experience with election integrity focus",
+    "method": "ai",
+    "people": [
+     {
+      "url": "https://www.linkedin.com/search/results/people/?keywords=Anthropic&origin=FACETED_SEARCH&network=%5B%22S%22%5D",
+      "label": "2nd-degree connections"
+     },
+     {
+      "url": "https://www.linkedin.com/search/results/people/?keywords=Anthropic+recruiter&origin=GLOBAL_SEARCH_HEADER",
+      "label": "Recruiters"
+     },
+     {
+      "url": "https://www.linkedin.com/search/results/people/?keywords=Anthropic+MBA&origin=GLOBAL_SEARCH_HEADER",
+      "label": "MBAs there"
+     }
+    ]
+   },
+   {
+    "id": "ashby:openai:01544f6d-d9df-4c89-8e82-3e096db4a48b",
+    "title": "Strategic Intelligence Analyst, Weapons and Violent Activities",
+    "company": "OpenAI",
+    "location": "San Francisco, New York City, Washington, DC (Remote)",
+    "url": "https://jobs.ashbyhq.com/openai/01544f6d-d9df-4c89-8e82-3e096db4a48b",
+    "postedAt": "2026-12-04T19:57:09.72+00:00",
+    "ageDays": 2,
+    "track": "Full-time",
+    "cohort": "Open now",
+    "fit": 15,
+    "why": "Your Microsoft work on an admin analytics dashboard and a SQL and Power BI reporting pipeline touches data analysis, which overlaps loosely with the analytical side of this role.",
+    "gap": "Your profile shows product management and business work with no government, national security, trust and safety, weapons, or threat intelligence background, which is the core of this analyst role.",
+    "dealbreaker": null,
+    "method": "ai",
+    "people": [
+     {
+      "url": "https://www.linkedin.com/search/results/people/?keywords=OpenAI&origin=FACETED_SEARCH&network=%5B%22S%22%5D",
+      "label": "2nd-degree connections"
+     },
+     {
+      "url": "https://www.linkedin.com/search/results/people/?keywords=OpenAI+recruiter&origin=GLOBAL_SEARCH_HEADER",
+      "label": "Recruiters"
+     },
+     {
+      "url": "https://www.linkedin.com/search/results/people/?keywords=OpenAI+strategy&origin=GLOBAL_SEARCH_HEADER",
+      "label": "Strategy team"
+     },
+     {
+      "url": "https://www.linkedin.com/search/results/people/?keywords=OpenAI+MBA&origin=GLOBAL_SEARCH_HEADER",
+      "label": "MBAs there"
+     }
+    ]
+   }
+  ],
+  "droppedByReason": [
+   {
+    "count": 11941,
+    "reason": "No target keyword in title"
+   },
+   {
+    "count": 1328,
+    "reason": "Excluded word in title"
+   },
+   {
+    "count": 1180,
+    "reason": "Location not on your list"
+   },
+   {
+    "count": 126,
+    "reason": "Track is Internship"
+   },
+   {
+    "reason": "Left out of the live demo to keep the board short",
+    "count": 16
+   },
+   {
+    "count": 5,
+    "reason": "For another year"
+   },
+   {
+    "count": 3,
+    "reason": "Track is Fellowship"
+   },
+   {
+    "count": 1,
+    "reason": "Track is Pre-doc"
+   }
+  ]
+ },
+ "scoring": {
+  "weights": {
+   "roles": {},
+   "size": 0,
+   "topCity": 0,
+   "junior": 0,
+   "programs": 0,
+   "freshness": 0,
+   "dream": [],
+   "avoid": []
+  },
+  "context": {
+   "families": [
+    {
+     "key": "strategy",
+     "label": "Strategy and operations",
+     "signals": [
+      "Strategy",
+      "Strategist",
+      "Strategic",
+      "Operations",
+      "BizOps",
+      "Chief of Staff"
+     ],
+     "chosen": false
+    },
+    {
+     "key": "product",
+     "label": "Product management",
+     "signals": [
+      "Product Manager",
+      "Product Management",
+      "Product Lead"
+     ],
+     "chosen": true
+    },
+    {
+     "key": "finance",
+     "label": "Finance and corporate development",
+     "signals": [
+      "Finance",
+      "Financial",
+      "Corporate Development",
+      "Corp Dev",
+      "FP&A",
+      "Investment"
+     ],
+     "chosen": false
+    },
+    {
+     "key": "banking",
+     "label": "Banking and capital markets",
+     "signals": [
+      "Investment Banking",
+      "Investment Banker",
+      "M&A",
+      "Mergers",
+      "Capital Markets",
+      "Leveraged Finance"
+     ],
+     "chosen": false
+    },
+    {
+     "key": "investing",
+     "label": "Venture capital and investing",
+     "signals": [
+      "Venture Capital",
+      "Venture Partner",
+      "Venture Associate",
+      "Venture Investor",
+      "Private Equity",
+      "Growth Equity",
+      "Investor Relations",
+      "Investing"
+     ],
+     "chosen": false
+    },
+    {
+     "key": "consulting",
+     "label": "Consulting",
+     "signals": [
+      "Consultant",
+      "Consulting",
+      "Advisory",
+      "Transformation"
+     ],
+     "chosen": false
+    },
+    {
+     "key": "bizDev",
+     "label": "Business development and partnerships",
+     "signals": [
+      "Business Development",
+      "Strategic Partnerships",
+      "Partnerships",
+      "Alliances",
+      "Partner Manager"
+     ],
+     "chosen": false
+    },
+    {
+     "key": "goToMarket",
+     "label": "Go-to-market and revenue strategy",
+     "signals": [
+      "Go-to-Market",
+      "Go to Market",
+      "GTM",
+      "Revenue Operations",
+      "RevOps",
+      "Sales Strategy",
+      "Commercial Strategy",
+      "Monetization"
+     ],
+     "chosen": false
+    },
+    {
+     "key": "marketing",
+     "label": "Marketing",
+     "signals": [
+      "Marketing",
+      "Brand Manager",
+      "Growth Marketing"
+     ],
+     "chosen": false
+    },
+    {
+     "key": "analytics",
+     "label": "Analytics and insights",
+     "signals": [
+      "Business Analytics",
+      "Analytics Manager",
+      "Analytics Lead",
+      "Product Analytics",
+      "Marketing Analytics",
+      "Business Intelligence",
+      "Consumer Insights",
+      "Pricing Strategy",
+      "Data Strategy"
+     ],
+     "chosen": false
+    },
+    {
+     "key": "generalManagement",
+     "label": "General management",
+     "signals": [
+      "General Manager",
+      "General Management",
+      "Business Lead",
+      "Founder's Associate",
+      "Entrepreneur in Residence",
+      "Launch Manager"
+     ],
+     "chosen": false
+    },
+    {
+     "key": "supplyChain",
+     "label": "Supply chain",
+     "signals": [
+      "Supply Chain",
+      "Sourcing",
+      "Procurement",
+      "Logistics",
+      "Fulfillment"
+     ],
+     "chosen": false
+    },
+    {
+     "key": "realEstate",
+     "label": "Real estate",
+     "signals": [
+      "Real Estate",
+      "Acquisitions",
+      "Development Manager",
+      "Asset Management",
+      "Site Selection"
+     ],
+     "chosen": false
+    },
+    {
+     "key": "sustainability",
+     "label": "Sustainability and impact",
+     "signals": [
+      "Sustainability",
+      "ESG",
+      "Climate",
+      "Social Impact",
+      "Impact Investing",
+      "Decarbonization",
+      "Energy Transition"
+     ],
+     "chosen": false
+    },
+    {
+     "key": "people",
+     "label": "People and HR strategy",
+     "signals": [
+      "People Operations",
+      "People Strategy",
+      "People Partner",
+      "HR Business Partner",
+      "HRBP",
+      "Talent Management",
+      "Organizational Development"
+     ],
+     "chosen": false
+    },
+    {
+     "key": "programs",
+     "label": "Rotational and leadership programs",
+     "signals": [
+      "Rotational",
+      "Rotation",
+      "Leadership Development",
+      "Leadership Program"
+     ],
+     "chosen": false
+    }
+   ],
+   "topCity": {
+    "label": "New York",
+    "words": [
+     "New York",
+     "NY",
+     "New Jersey",
+     "NJ",
+     "Brooklyn",
+     "Jersey City",
+     "Stamford"
+    ]
+   },
+   "programs": {
+    "label": "2027 and new grad",
+    "part": "2027 or new grad role"
+   }
+  }
+ },
+ "watchlist": {
+  "companies": [
+   {
+    "company": "Nvidia",
+    "ats": "workday",
+    "system": "Workday",
+    "board": "nvidia/NVIDIAExternalCareerSite",
+    "addedAt": "2026-12-06T19:45:39.218+00:00",
+    "id": 1
+   }
+  ],
+  "max": 25,
+  "systems": "Greenhouse, Lever, Ashby, Workday or SmartRecruiters"
+ }
+}

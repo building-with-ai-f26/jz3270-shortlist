@@ -7,13 +7,15 @@
 //      `npm run build-livedemo` prints, and press Return. It downloads rolehop-livedemo-export.json. It reads the
 //      sign-in token only to ask the site for this account's own board, and never prints it.
 //   3. npm run build-livedemo -- --from ~/Downloads/rolehop-livedemo-export.json
+//      Add `--top 10` to keep only the 10 highest AI fits; the rest are counted under Filtered out as "Left out of
+//      the live demo to keep the board short", so nothing disappears without a reason.
 // The demo is public: the build keeps only what the page shows, starts the dials at zero, and refuses a board with
 // an email address or a sign-in token in it. Review the choices it prints before committing.
 import fs from "node:fs";
 import path from "node:path";
 import os from "node:os";
 import { fileURLToPath } from "node:url";
-import { liveDemoBoard } from "../src/livedemo.js";
+import { liveDemoBoard, LEFT_OUT_OF_DEMO } from "../src/livedemo.js";
 import { cleanWeights } from "../src/setup.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -44,7 +46,10 @@ if (i === -1 || !process.argv[i + 1]) {
 const from = path.resolve(process.argv[i + 1].replace(/^~(?=\/)/, os.homedir()));
 let board;
 try {
-  board = liveDemoBoard(JSON.parse(fs.readFileSync(from, "utf8")), { weights: cleanWeights({}) });
+  const t = process.argv.indexOf("--top");
+  const top = t > -1 ? Number(process.argv[t + 1]) : null;
+  if (t > -1 && !(Number.isInteger(top) && top > 0)) throw new Error("--top takes a whole number, like --top 10.");
+  board = liveDemoBoard(JSON.parse(fs.readFileSync(from, "utf8")), { weights: cleanWeights({}), top });
 } catch (err) {
   console.error(`Could not build the live demo board: ${err.message}`);
   process.exit(1);
@@ -68,3 +73,5 @@ console.log(`  Added companies: ${board.watchlist.companies.map((c) => c.company
 console.log(`  Top roles:      ${results.slice(0, 3).map((r) => `${r.company} ${r.fit}`).join(", ")}`);
 if (results.length < 5 || results.length > 10) console.log(`\nNote: ${results.length} roles on the board. Narrow or widen the choices on rolehop.ai for 5 to 10, then export again.`);
 if (summary.passedFilter !== results.length) console.log(`Note: ${summary.passedFilter} roles passed the filters but ${results.length} are on the board.`);
+const cut = droppedByReason.find((d) => d.reason === LEFT_OUT_OF_DEMO);
+if (cut) console.log(`\n${cut.count} more roles passed and are listed under Filtered out as "${cut.reason}".`);
